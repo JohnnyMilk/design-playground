@@ -1,0 +1,232 @@
+{
+  "version": "1.0",
+  "date": "2026-12-10",
+  "status": "PROPOSED",
+  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一章已實作，第二章已有獨立提案，其餘尚待選用。初始怒氣為提案，null 表示待定。",
+  "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。",
+  "items": [
+    {
+      "id": "SC-001",
+      "title": "消失的工作進度",
+      "focus": "彙整報告時程、全篇審閱、團隊交付",
+      "background": "彙整負責人未提前追蹤，最後才發現資料錯誤及遲交。",
+      "goal": "交付經全篇覆核且可供會議使用的團隊報告。",
+      "initialAnger": 25,
+      "status": "IMPLEMENTED",
+      "chapter": "CH01",
+      "ruleIds": [
+        "MGR-011",
+        "MGR-012",
+        "MGR-013"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "title": "永遠等不到的回覆",
+      "focus": "主動追蹤、跨部門協調、結果當責",
+      "background": "寄出 Mail 後未跟進，其他部門尚未回覆或相互等待。",
+      "goal": "確認可行性、執行時程與資源，取得可驗證的跨部門結果。",
+      "initialAnger": 35,
+      "status": "PROPOSED",
+      "chapter": "CH02",
+      "ruleIds": [
+        "MGR-011",
+        "MGR-013",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "title": "到底誰在負責？",
+      "focus": "責任界線與跨部門合作",
+      "background": "多個部門互指對方負責，任務無人持續推進。",
+      "goal": "釐清負責人與分工，協調並驗證共同任務完成。",
+      "initialAnger": 40,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-013"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "title": "討論了半天，沒有結論",
+      "focus": "會議效率、決策與執行",
+      "background": "Teams 群組與會議反覆討論，缺少決策、負責人及期限。",
+      "goal": "整理事實和選項，取得適當決策並完成必要行動與交接。",
+      "initialAnger": 30,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "title": "你確定已經完成了嗎？",
+      "focus": "成果驗證與品質責任",
+      "background": "某項階段性作業已完成，卻被回報為整體任務完成。",
+      "goal": "釐清驗收條件，完成尚缺項目並驗證實際成果。",
+      "initialAnger": 45,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "title": "這個風險為什麼現在才說？",
+      "focus": "預判、提前回報及風險管理",
+      "background": "已知可能影響交期的風險未查證或提前回報，直到期限逼近才提出。",
+      "goal": "核實風險、控制影響、協調替代方案並完成約定交付。",
+      "initialAnger": 50,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "title": "主管不在就不會做事",
+      "focus": "自主判斷與授權界線",
+      "background": "主管暫時無法即時回覆，員工停下原本可自行處理的工作。",
+      "goal": "在授權範圍內推進任務，必要事項及時升級，完成可驗證交付。",
+      "initialAnger": 35,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011"
+      ]
+    },
+    {
+      "id": "SC-008",
+      "title": "數據都有了，然後呢？",
+      "focus": "分析能力、第一性原理與決策價值",
+      "background": "提供大量數字卻沒有分析目的、重要發現或可執行建議。",
+      "goal": "釐清決策需求，驗證數據並交付有依據的分析及建議。",
+      "initialAnger": 30,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-012"
+      ]
+    },
+    {
+      "id": "SC-009",
+      "title": "同樣的問題又發生了",
+      "focus": "根因分析與持續改善",
+      "background": "同一問題反覆出現，每次只做暫時修補。",
+      "goal": "控制當前問題、找出根因、實施改善並驗證效果。",
+      "initialAnger": 60,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011"
+      ]
+    },
+    {
+      "id": "SC-010",
+      "title": "明天就要交件了",
+      "focus": "優先順序、執行與承諾管理",
+      "background": "多項工作撞期，負責人沒有核對依賴與可行時程。",
+      "goal": "確認關鍵路徑與資源，取得必要授權並完成約定交付。",
+      "initialAnger": 35,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-011",
+      "title": "這不是我的工作",
+      "focus": "主動當責與合理分工",
+      "background": "員工發現明顯障礙，但因非自身職責而不處理也不通知。",
+      "goal": "在權限內協助或通知正確窗口，追蹤障礙獲得處理。",
+      "initialAnger": 40,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-013"
+      ]
+    },
+    {
+      "id": "SC-012",
+      "title": "同事出包，誰來收拾？",
+      "focus": "團隊榮譽與危機處理",
+      "background": "同事犯錯影響共同交付，團隊陷入究責與自保。",
+      "goal": "控制損害、共同修正、驗證成果並釐清責任與改善事項。",
+      "initialAnger": 45,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-012",
+        "MGR-013"
+      ]
+    },
+    {
+      "id": "SC-013",
+      "title": "客戶客訴大爆發",
+      "focus": "客戶影響、危機應變與對外溝通",
+      "background": "客戶反映交付成果有問題，內部尚未查清原因與影響。",
+      "goal": "確認影響、提出可執行補救並完成經驗證的處理與回覆。",
+      "initialAnger": 60,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-013",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-014",
+      "title": "主管的決策有問題",
+      "focus": "合理異議與向上管理",
+      "background": "員工發現既有決策可能與事實或限制不符。",
+      "goal": "提出可驗證證據、替代方案與風險，取得必要決策並完成任務。",
+      "initialAnger": null,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011"
+      ]
+    },
+    {
+      "id": "SC-015",
+      "title": "突如其來的系統異常",
+      "focus": "緊急應變與風險管理",
+      "background": "系統異常影響正常營運，資訊不足且須協調多人處理。",
+      "goal": "控制影響、依授權修復並驗證恢復，完成必要通報。",
+      "initialAnger": null,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-011",
+        "MGR-013",
+        "MGR-014"
+      ]
+    },
+    {
+      "id": "SC-016",
+      "title": "看起來很忙的員工",
+      "focus": "成果導向與工作效率",
+      "background": "員工回報大量活動與工時，卻沒有可驗證成果。",
+      "goal": "釐清優先任務與交付標準，完成實質成果。",
+      "initialAnger": null,
+      "status": "PROPOSED",
+      "chapter": null,
+      "ruleIds": [
+        "MGR-014"
+      ]
+    }
+  ]
+}
