@@ -1,5 +1,5 @@
 {
-  "version": "0.7",
+  "version": "0.8",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "note": "使用者同意先保存草案；不代表逐項數值定稿。虛構主管設定，不描述真實個人。",
@@ -327,7 +327,7 @@
       "implementation": {
         "status": "IMPLEMENTED",
         "chapter": "CH02",
-        "version": "0.7",
+        "version": "0.7.1",
         "nodes": [
           "start",
           "A",
@@ -337,6 +337,32 @@
           "C",
           "C2",
           "D4"
+        ]
+      }
+    },
+    {
+      "id": "MGR-015",
+      "status": "CONFIRMED",
+      "date": "2026-12-10",
+      "title": "主管直接溝通與例行會議交辦",
+      "principle": "主管對下屬交辦工作以例行會議當面交代為主，後續透過當面溝通或 Teams 直接確認與決策，不使用 Mail 對下屬交辦、催辦或往返溝通。避免以非即時郵件來回等待拖慢事情；員工應主動直接聯繫相關窗口，必要時短會或通話，並回報實質結果。",
+      "boundary": "員工與其他部門或外部窗口仍可能使用 Mail；正式通知或紀錄留存不等於主管以 Mail 管理下屬。不是要求員工不分情境地頻繁催促。",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "chapter": "CH02",
+        "version": "0.7.1",
+        "nodes": [
+          "start",
+          "A",
+          "A1",
+          "A4",
+          "A5",
+          "B7",
+          "C",
+          "C2",
+          "C4",
+          "C5",
+          "C7"
         ]
       }
     }
@@ -367,6 +393,15 @@
         "資源窗口"
       ],
       "style": "自然口語、真實職場感、適度黑色幽默；避免可辨識真實人名、過度刻板或影射個人。"
+    },
+    "supervisorCommunication": {
+      "status": "CONFIRMED",
+      "assignment": "例行會議當面交辦",
+      "followup": "當面或 Teams 直接溝通",
+      "excludedForSupervisor": [
+        "Mail"
+      ],
+      "employeeMail": "可用於員工與其他窗口的溝通，但不得以寄信代替實際追蹤。"
     }
   }
 }
