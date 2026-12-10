@@ -1,5 +1,5 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至四章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -168,9 +168,9 @@
     {
       "id": "SC-006",
       "title": "這個風險為什麼現在才說？",
-      "focus": "預判、提前回報及風險管理",
-      "background": "例行會議交辦內部展示設備，零件、測試及人力風險早已出現，直到交期前一天才回報。",
-      "goal": "核實關鍵路徑，取得必要授權及資源，完成全部驗收交接；若經雙方同意調整交期，仍須實際履行全部階段。",
+      "focus": "數據趨勢、風險分級、自主控制與必要升級",
+      "background": "製程連續五批首次檢驗不合格率由1%升至6%，處理時間由8增至11小時；負責人只關注最終結果，未以趨勢管理風險。",
+      "goal": "核實數據及影響，依核准程序分級與控制、完成批次處置及代表性驗證，建立剩餘風險、持續監測與必要升級條件。",
       "initialAnger": 50,
       "status": "IMPLEMENTED",
       "chapter": "CH04",
@@ -178,26 +178,26 @@
         "MGR-011",
         "MGR-013",
         "MGR-014",
-        "MGR-015"
+        "MGR-015",
+        "MGR-016"
       ],
       "implementation": {
-        "version": "0.9",
+        "version": "0.9.1",
         "path": "play-ch04.html",
         "validation": {
-          "nodes": 40,
-          "reached": 40,
-          "wins": 96,
-          "losses": 81,
+          "nodes": 38,
+          "reached": 38,
+          "wins": 90,
+          "losses": 78,
           "min": 3,
           "max": 8,
           "endingCounts": {
             "winA": 8,
-            "winF": 31,
-            "winB": 9,
+            "winF": 45,
+            "winB": 7,
             "winC": 8,
-            "winD": 3,
-            "winScope": 34,
-            "winE": 3
+            "winD": 15,
+            "winE": 7
           },
           "firstBranches": {
             "A": {
@@ -205,16 +205,16 @@
               "losses": 14
             },
             "B": {
-              "wins": 18,
-              "losses": 15
+              "wins": 14,
+              "losses": 13
             },
             "C": {
               "wins": 16,
               "losses": 14
             },
             "D": {
-              "wins": 32,
-              "losses": 25
+              "wins": 30,
+              "losses": 24
             },
             "E": {
               "wins": 14,
