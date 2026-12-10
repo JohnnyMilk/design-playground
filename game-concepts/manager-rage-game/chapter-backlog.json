@@ -1,8 +1,8 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "date": "2026-12-10",
   "status": "PROPOSED",
-  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一、二章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
+  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至三章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
   "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。",
   "items": [
     {
@@ -110,15 +110,60 @@
       "id": "SC-005",
       "title": "你確定已經完成了嗎？",
       "focus": "成果驗證與品質責任",
-      "background": "某項階段性作業已完成，卻被回報為整體任務完成。",
-      "goal": "釐清驗收條件，完成尚缺項目並驗證實際成果。",
+      "background": "例行會議交辦改善內部物品領用流程；玩家已回報完成，現場卻仍用舊方式，新版有缺漏且未驗證效益。",
+      "goal": "修正流程缺陷、確認三人能獨立操作，驗證時間及錯誤改善且無新增積壓，正式交付證據。",
       "initialAnger": 45,
-      "status": "PROPOSED",
-      "chapter": null,
+      "status": "IMPLEMENTED",
+      "chapter": "CH03",
       "ruleIds": [
         "MGR-011",
-        "MGR-014"
-      ]
+        "MGR-012",
+        "MGR-013",
+        "MGR-014",
+        "MGR-015"
+      ],
+      "implementation": {
+        "version": "0.8",
+        "path": "play-ch03.html",
+        "validation": {
+          "nodes": 40,
+          "reached": 40,
+          "wins": 92,
+          "losses": 80,
+          "min": 3,
+          "max": 8,
+          "endingCounts": {
+            "winA": 8,
+            "winF": 46,
+            "winB": 7,
+            "winC": 6,
+            "winD": 17,
+            "winE": 8
+          },
+          "firstBranches": {
+            "A": {
+              "wins": 16,
+              "losses": 14
+            },
+            "B": {
+              "wins": 14,
+              "losses": 13
+            },
+            "C": {
+              "wins": 12,
+              "losses": 12
+            },
+            "D": {
+              "wins": 34,
+              "losses": 26
+            },
+            "E": {
+              "wins": 16,
+              "losses": 15
+            }
+          }
+        }
+      }
     },
     {
       "id": "SC-006",
