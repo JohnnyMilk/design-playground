@@ -1,7 +1,7 @@
 {
   "id": "CH02",
   "version": "0.3",
-  "status": "PROPOSED",
+  "status": "IMPLEMENTED",
   "date": "2026-12-10",
   "title": "永遠等不到的回覆",
   "initialAnger": 35,
@@ -88,5 +88,48 @@
   "workplaceTools": [
     "Mail",
     "Teams"
-  ]
+  ],
+  "implementation": {
+    "version": "0.7",
+    "scenario": "chapter-02-scenario.json",
+    "game": "play-ch02.html",
+    "validation": {
+      "nodes": 43,
+      "reached": 43,
+      "wins": 94,
+      "losses": 75,
+      "min": 3,
+      "max": 8,
+      "endingCounts": {
+        "winA": 20,
+        "winB": 13,
+        "winScope": 4,
+        "winC": 17,
+        "winD": 26,
+        "winE": 14
+      },
+      "firstBranches": {
+        "A": {
+          "wins": 20,
+          "losses": 16
+        },
+        "B": {
+          "wins": 16,
+          "losses": 14
+        },
+        "C": {
+          "wins": 17,
+          "losses": 14
+        },
+        "D": {
+          "wins": 27,
+          "losses": 18
+        },
+        "E": {
+          "wins": 14,
+          "losses": 13
+        }
+      }
+    }
+  }
 }
