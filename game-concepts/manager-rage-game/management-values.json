@@ -252,7 +252,16 @@
         "verifiedCorrection": -20
       },
       "scenarioDraft": "主管發現彙整報告有前後矛盾與錯誤數據，詢問彙整者是否已看完整份報告。選項包括只合併檔案、歸咎原作者、主動全篇審閱與追蹤修正。",
-      "date": "2026-12-10"
+      "date": "2026-12-10",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "chapter": "CH01",
+        "version": "0.6",
+        "nodes": [
+          "B15",
+          "B16"
+        ]
+      }
     },
     {
       "id": "MGR-013",
@@ -279,7 +288,16 @@
         "verifiedTeamSupport": -20
       },
       "scenarioDraft": "團隊需共同提交報告，玩家率先完成，其他成員仍有缺漏。選項包括藉先交件凸顯自己、只等待、主動確認阻礙並協助、依約提交個人進度且同步協調團隊交付。",
-      "date": "2026-12-10"
+      "date": "2026-12-10",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "chapter": "CH01",
+        "version": "0.6",
+        "nodes": [
+          "B13",
+          "B14"
+        ]
+      }
     }
   ]
 }
