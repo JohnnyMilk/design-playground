@@ -24,7 +24,7 @@
       "id": "SC-002",
       "title": "永遠等不到的回覆",
       "focus": "主動追蹤、跨部門協調、結果當責",
-      "background": "寄出 Mail 後未跟進，其他部門尚未回覆或相互等待。",
+      "background": "例行會議當面交辦後，員工只寄 Mail 給相關窗口，未直接聯繫或跟進。",
       "goal": "確認可行性、執行時程與資源，取得可驗證的跨部門結果。",
       "initialAnger": 35,
       "status": "IMPLEMENTED",
@@ -32,10 +32,11 @@
       "ruleIds": [
         "MGR-011",
         "MGR-013",
-        "MGR-014"
+        "MGR-014",
+        "MGR-015"
       ],
       "implementation": {
-        "version": "0.7",
+        "version": "0.7.1",
         "path": "play-ch02.html",
         "validation": {
           "nodes": 43,
