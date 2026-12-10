@@ -1,13 +1,13 @@
 {
   "id": "CH02",
-  "version": "0.3",
+  "version": "0.4",
   "status": "IMPLEMENTED",
   "date": "2026-12-10",
   "title": "永遠等不到的回覆",
   "initialAnger": 35,
   "role": "跨部門任務負責人",
   "difficulty": 3,
-  "background": "上週會議交辦一項跨部門任務，需要技術窗口確認可行性、專案窗口提供執行時程、資源窗口確認所需資源。玩家會後寄出一封 Mail，沒有透過 Teams 或其他方式持續追蹤。一週後，技術窗口還沒回覆、專案窗口說要再確認、資源窗口正在等技術端的結果。主管詢問實際成果。",
+  "background": "上星期例行會議上主管當面交辦跨部門任務，玩家會後只寄一封 Mail 給相關窗口，沒有直接聯繫或追蹤。下次例行會議主管當面確認結果。",
   "opening": "上星期請你確認的事情，現在有結果了嗎？",
   "choices": [
     [
@@ -24,9 +24,9 @@
     ],
     [
       "C",
-      "我再寄一封 Mail，把主管加到副本，請他們趕快回覆。",
+      "我再寄一封 Mail 給他們，然後在 Teams 請您幫忙催一下。",
       10,
-      "無效升級與溝通"
+      "將追蹤責任轉交主管"
     ],
     [
       "D",
@@ -53,7 +53,8 @@
   "ruleIds": [
     "MGR-011",
     "MGR-013",
-    "MGR-014"
+    "MGR-014",
+    "MGR-015"
   ],
   "alternatives": [
     [
@@ -90,7 +91,7 @@
     "Teams"
   ],
   "implementation": {
-    "version": "0.7",
+    "version": "0.7.1",
     "scenario": "chapter-02-scenario.json",
     "game": "play-ch02.html",
     "validation": {
