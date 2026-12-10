@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>主管怒氣值｜第三章</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:45%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 03 · V0.8</span></div></header><main>
+<div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>主管怒氣值：爆炸倒數</h1><h2>第三章｜你確定已經完成了嗎？</h2><p>兩週前，主管在例行會議交代你改善內部物品領用流程。上星期你回報已經完成，今天主管去現場才發現，大家還在用原來的方式。新版文件有了，真正的改善在哪裡？</p><p class="muted">每次選擇都會改變後續情境及主管怒氣。沒有回頭鍵，但犯錯後可能仍有補救機會。</p></div><div class="panel"><div class="rules"><div><strong>45%</strong>初始怒氣</div><div><strong>100%</strong>怒氣爆表即失敗</div><div><strong>完成任務</strong>唯一通關目標</div></div><p>遊戲約需數分鐘。請依照你在真實職場會採取的行動作答，選項不會事先揭露怒氣增減。</p><button class="primary" id="start">開始挑戰 →</button></div></div>
+<div id="game" hidden><div class="spaced"><div><div class="eyebrow">CHAPTER 03</div><h2>你確定已經完成了嗎？</h2></div><button id="restart" class="secondary">重新開始</button></div><section class="panel" id="meter" aria-label="主管怒氣"><div class="meterhead"><div><div class="tag">主管怒氣值</div><div class="value" id="anger">45%</div></div><div id="stage" class="tag">逐漸不耐煩</div></div><div class="bar" role="progressbar" aria-label="主管怒氣值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" id="bar"><span id="fill"></span></div><div class="scale"><span>0% 冷靜</span><span>100% 爆炸</span></div><div id="feedback" class="feedback" aria-live="polite" hidden></div></section>
+<section class="panel" id="decision"><div class="eyebrow" id="round">第 1 回合</div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="tag">你會如何處理？</div><div class="options" id="options"></div></section>
+<section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p id="lesson" class="muted"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section>
+<details class="panel" id="historyBox"><summary>本次決策紀錄（已揭露結果）</summary><ol class="history" id="history"></ol></details></div>
+<noscript><p>請啟用 JavaScript 才能進行遊戲。</p></noscript></main><footer>V0.8 · 第三章可玩原型 · 虛構職場情境 · 不收集個人資料</footer>
+<script>
+window.CHAPTER03 = {
+  "id": "CH03",
+  "title": "你確定已經完成了嗎？",
+  "version": "0.8",
+  "status": "IMPLEMENTED",
+  "initialAnger": 45,
+  "mission": "改善內部物品領用流程：三位同事能正確獨立操作；同類代表性作業前後比較，平均時間低於12分鐘、錯誤少於每20筆4筆、無新增積壓；正式交付證據。數據與場景皆為虛構，實際長期成效需持續觀察。",
+  "confirmedRuleIds": [
+    "MGR-011",
+    "MGR-012",
+    "MGR-013",
+    "MGR-014",
+    "MGR-015"
+  ],
+  "nodes": {
+    "start": [
+      "完成了？・星期一09:00",
+      "兩週前，主管在例行會議當面交代你改善內部物品領用流程，目標是縮短處理時間、降低錯誤。上星期你回報已完成，今天主管去現場一看：小 A 還在用舊方式，小 B 說新表單會漏掉必要資料，小 C 根本不知道已改版。原本每筆約12分鐘的作業，現在仍差不多要12分鐘。主管把你找來：「你上星期不是說完成了嗎？怎麼大家還在用原來的方式？」",
+      [
+        [
+          "新流程我已經做好了，是他們自己沒有照著做。",
+          25,
+          "A",
+          "完成文件不代表現場成果已交付。"
+        ],
+        [
+          "我有通知大家啊，他們應該都有收到。",
+          20,
+          "B",
+          "通知紀錄不是實際理解或使用的證據。"
+        ],
+        [
+          "可能大家還不太習慣，再過一段時間應該就好了。",
+          15,
+          "C",
+          "適應期可能存在，但仍須查證原因。"
+        ],
+        [
+          "我完成了流程修改，但沒有確認實際使用狀況。我現在去了解問題、驗證改善效果。",
+          -10,
+          "D",
+          "誠實更正狀態，下一步必須落實。"
+        ],
+        [
+          "那我再要求大家照新的流程做，不照做的人就請您處理。",
+          30,
+          "E",
+          "還沒確認流程可用，就把問題變成服從問題。"
+        ]
+      ]
+    ],
+    "A": [
+      "文件很漂亮・09:10",
+      "主管：「你有自己走過一次新流程嗎？」你打開新版作業說明，排版確實很漂亮，但沒有現場試用紀錄。",
+      [
+        [
+          "文件已經寫得很清楚，照著做就不會有問題。",
+          20,
+          "A1",
+          "假設使用者一定能照文件完成。"
+        ],
+        [
+          "找小 A 和小 B 各操作一遍，記錄實際障礙。",
+          -15,
+          "A2",
+          "從使用現場取得證據。"
+        ],
+        [
+          "先要求小 A 停用舊流程，其他問題之後再說。",
+          15,
+          "A3",
+          "先強制切換可能影響正常作業。"
+        ]
+      ]
+    ],
+    "A1": [
+      "現場不是說明書・09:25",
+      "小 B 示範：新版表單沒有領用數量單位，填完還要另外查一次資料。",
+      [
+        [
+          "承認文件有缺陷，補上單位欄位並測試。",
+          -15,
+          "A4",
+          "針對具體缺陷改善。"
+        ],
+        [
+          "請小 B 自己記得補查，不必再改。",
+          25,
+          "A3",
+          "把流程缺陷轉嫁給使用者。"
+        ]
+      ]
+    ],
+    "A2": [
+      "兩種作業方式・09:40",
+      "小 A 用舊流程是因為新版會漏掉必要單位；小 B 也指出這個問題。小 C 尚未接受操作說明。",
+      [
+        [
+          "修正缺漏，安排三人實際操作並確認交接。",
+          -15,
+          "A4",
+          "同時處理功能與採用問題。"
+        ],
+        [
+          "只改表單，不再找使用者試用。",
+          10,
+          "A5",
+          "修正尚未經現場驗證。"
+        ]
+      ]
+    ],
+    "A3": [
+      "工作不能停・10:00",
+      "強制切換或要求額外補查後，現場仍有資料缺漏，領用作業開始積壓。",
+      [
+        [
+          "暫時保留經核准的安全作業方式，修正新版並試用。",
+          -15,
+          "A4",
+          "避免改善過程造成新的營運問題。"
+        ],
+        [
+          "要求大家先填完，缺漏之後再補。",
+          30,
+          "A6",
+          "可能造成錯誤資料與重工。"
+        ]
+      ]
+    ],
+    "A4": [
+      "修好了，然後呢？・星期二10:00",
+      "新版必要欄位已補齊，三位同事在測試時都能正確完成。你還沒有正式確認改善效益。",
+      [
+        [
+          "以相同類型及難度的實際作業做前後比較，檢查時間和錯誤。",
+          -15,
+          "A7",
+          "操作成功還需要效益證據。"
+        ],
+        [
+          "三個人都會用了，直接回報效率已提升。",
+          20,
+          "A6",
+          "採用不等於效率改善。"
+        ]
+      ]
+    ],
+    "A5": [
+      "新版又被退回・星期二09:00",
+      "小 B 使用修正後的表單，發現必填欄位提示不清楚，仍有輸入錯誤。",
+      [
+        [
+          "修正提示，讓三人實作，確認錯誤消除後再量測。",
+          -20,
+          "A7",
+          "用實際試用修正剩餘障礙。"
+        ],
+        [
+          "先在說明文件加一句『請勿填錯』。",
+          20,
+          "A6",
+          "提醒不能取代可用性改善。"
+        ]
+      ]
+    ],
+    "A6": [
+      "主管要看證據・星期二14:00",
+      "主管在 Teams 直接詢問：「你說改善了，數據在哪裡？現場還有錯誤嗎？」目前未完成完整驗證。",
+      [
+        [
+          "完成缺陷修正、三人試用及同條件前後量測，整理真實結果。",
+          -20,
+          "A7",
+          "補齊驗證而不是辯護。"
+        ],
+        [
+          "拿漂亮的新版畫面當作效益證明。",
+          100,
+          "lose",
+          "畫面無法證明問題改善，主管終止你的處理權。"
+        ]
+      ]
+    ],
+    "A7": [
+      "現場驗收・星期三15:00",
+      "三位同事都能獨立正確完成新版作業；同類型各20筆前後比較，平均12分鐘降至8分鐘，錯誤由4筆降至1筆，沒有新增積壓。主管等你回報。",
+      [
+        [
+          "當面交付測試與量測紀錄，說明樣本限制及後續觀察安排。",
+          -20,
+          "winA",
+          "文件、採用和實際改善都已得到證據支持。"
+        ],
+        [
+          "只說所有人都照做了，不展示改善證據。",
+          15,
+          "F",
+          "未完成可驗證的正式交接。"
+        ]
+      ]
+    ],
+    "B": [
+      "已讀不是驗收・09:10",
+      "你在 Teams 貼過新版連結。小 C 說訊息被其他討論洗掉，小 B 看過但不知道何時開始使用。",
+      [
+        [
+          "請三人實際操作並確認生效日、版本及遇到的問題。",
+          -15,
+          "B1",
+          "確認理解與使用，不只通知。"
+        ],
+        [
+          "把同一則通知再貼一次，要求大家回覆收到。",
+          10,
+          "B2",
+          "回覆收到仍不證明能操作。"
+        ],
+        [
+          "拿出已讀畫面，表示自己已完成宣導。",
+          25,
+          "B3",
+          "已讀紀錄不能證明落實。"
+        ]
+      ]
+    ],
+    "B1": [
+      "會操作才算學會・09:40",
+      "小 C 知道改版了，但實際操作時不知道數量單位怎麼填；小 A 指出新版缺欄位。",
+      [
+        [
+          "修正表單及簡短說明，讓每個人自行完成一次完整作業。",
+          -15,
+          "B4",
+          "把教育訓練轉成實際能力。"
+        ],
+        [
+          "再辦一次說明會，只要求大家出席。",
+          10,
+          "B5",
+          "出席不等於能正確操作。"
+        ]
+      ]
+    ],
+    "B2": [
+      "三個收到・10:00",
+      "小 A、小 B、小 C 都回覆收到，但現場仍同時使用新舊表單。",
+      [
+        [
+          "確認各人實際使用情況，找出缺欄位和生效方式問題。",
+          -15,
+          "B4",
+          "以實作確認採用障礙。"
+        ],
+        [
+          "把三個收到截圖給主管，表示已全員完成。",
+          30,
+          "B3",
+          "把訊息回覆誤報成工作成果。"
+        ]
+      ]
+    ],
+    "B3": [
+      "截圖不能領用物品・10:15",
+      "主管：「三個人都收到，那你有看過三個人都會做嗎？」現場仍有錯誤與舊版使用。",
+      [
+        [
+          "更正完成狀態，修正缺陷並逐一確認實作能力。",
+          -20,
+          "B4",
+          "把宣導改成可驗收的落實。"
+        ],
+        [
+          "要求他們自行看說明，自己不再跟進。",
+          25,
+          "B5",
+          "忽略已知的採用及功能障礙。"
+        ]
+      ]
+    ],
+    "B4": [
+      "交接真正生效・星期二10:00",
+      "缺欄位已修正，三人均能操作，但仍要確定新流程的速度與錯誤率。",
+      [
+        [
+          "安排代表性作業前後比較，核對時間、錯誤及未完成件。",
+          -15,
+          "B6",
+          "驗證效益而非僅驗證出席。"
+        ],
+        [
+          "只統計新版使用人數就宣布達標。",
+          20,
+          "B5",
+          "使用人數不能證明效率與品質。"
+        ]
+      ]
+    ],
+    "B5": [
+      "訓練辦完了嗎？・星期二14:00",
+      "主管問改善前後數據，現場仍缺完整操作與成效紀錄。",
+      [
+        [
+          "補齊實作、缺陷修正及同條件量測，再交接。",
+          -20,
+          "B6",
+          "回到實際完成標準。"
+        ],
+        [
+          "只列教育訓練場次與出席人數。",
+          100,
+          "lose",
+          "活動統計無法證明任務完成。"
+        ]
+      ]
+    ],
+    "B6": [
+      "通知轉成成果・星期三15:00",
+      "三人已獨立操作成功，前後各20筆同類作業比較，平均12分鐘降至8分鐘，錯誤4筆降至1筆，無新增積壓。",
+      [
+        [
+          "當面展示實際使用與效益紀錄，確認後續追蹤人員。",
+          -20,
+          "winB",
+          "通知、理解、採用及改善都有驗證。"
+        ],
+        [
+          "只回報全員已讀新版通知。",
+          20,
+          "F",
+          "真正成果仍須交付。"
+        ]
+      ]
+    ],
+    "C": [
+      "適應期還是設計問題？・09:10",
+      "主管：「你說不習慣，是誰告訴你的？還是你自己猜的？」",
+      [
+        [
+          "目前是推測，我會觀察實際作業並確認原因。",
+          -10,
+          "C1",
+          "清楚區分事實與假設。"
+        ],
+        [
+          "新流程一定都有陣痛，先等兩週。",
+          20,
+          "C2",
+          "沒有證據的等待可能延長問題。"
+        ],
+        [
+          "小 A 比較不喜歡改變，應該只是抗拒。",
+          25,
+          "C3",
+          "未查證就把問題歸咎於人。"
+        ]
+      ]
+    ],
+    "C1": [
+      "跟著使用者走一次・09:35",
+      "觀察顯示新版漏單位欄位，操作多一次查詢；小 C 還沒收到清楚的生效資訊。",
+      [
+        [
+          "把觀察結果轉成改善項目，修正後與三人試用。",
+          -15,
+          "C4",
+          "用現場事實代替主觀推測。"
+        ],
+        [
+          "只把小 C 加入 Teams 群組，其他問題先不管。",
+          15,
+          "C5",
+          "修正了資訊落差，仍有流程缺陷。"
+        ]
+      ]
+    ],
+    "C2": [
+      "兩週不是解法・10:15",
+      "現場回報：新表單缺漏造成重工，不是多用幾次就能解決。",
+      [
+        [
+          "停止無依據等待，查明並修正缺漏，確認實際採用。",
+          -20,
+          "C4",
+          "針對真正卡點行動。"
+        ],
+        [
+          "叫同事再撐一下，等時間到了自然改善。",
+          30,
+          "C5",
+          "未解決已查證的缺陷。"
+        ]
+      ]
+    ],
+    "C3": [
+      "被誤會的小 A・10:20",
+      "小 A 示範為何回到舊流程：新版缺單位欄位，領用資料會不完整。他不是不願意配合。",
+      [
+        [
+          "更正原本判斷，請小 A 協助驗證修正版。",
+          -15,
+          "C4",
+          "尊重實際使用者的證據。"
+        ],
+        [
+          "要求小 A 不要找理由，先照做再說。",
+          25,
+          "C5",
+          "忽略客觀缺陷並破壞合作。"
+        ]
+      ]
+    ],
+    "C4": [
+      "假設要靠測試・星期二10:00",
+      "修正版已能正確填寫，三人完成操作測試。你需要比較改善前後是否真的更有效率。",
+      [
+        [
+          "選相同難度的代表性作業，完整記錄時間與錯誤。",
+          -15,
+          "C6",
+          "公平比較才能支持結論。"
+        ],
+        [
+          "挑新版最快的一筆，拿去跟舊版平均比較。",
+          30,
+          "C5",
+          "比較條件不一致，容易誤導。"
+        ]
+      ]
+    ],
+    "C5": [
+      "不能靠感覺結案・星期二14:00",
+      "主管問：「你說比較快，是量過，還是感覺？」目前證據不足。",
+      [
+        [
+          "補齊實際修正與採用，採相同條件重新量測。",
+          -20,
+          "C6",
+          "建立可核實的比較。"
+        ],
+        [
+          "說大家感覺比較快，所以不用測。",
+          100,
+          "lose",
+          "無法證明改善，主管終止處理權。"
+        ]
+      ]
+    ],
+    "C6": [
+      "數據說話・星期三15:00",
+      "三人獨立操作成功；同類作業各20筆前後比較，平均12分鐘降至8分鐘，錯誤4筆降至1筆，沒有新增積壓。",
+      [
+        [
+          "當面說明結果、原本假設如何被修正及後續觀察。",
+          -20,
+          "winC",
+          "以事實完成改善與交付。"
+        ],
+        [
+          "只說大家已經習慣，不提實測。",
+          15,
+          "F",
+          "回報沒有交付驗證證據。"
+        ]
+      ]
+    ],
+    "D": [
+      "先把完成定義說清楚・09:10",
+      "主管：「我不是要你多一份文件，我要現場更快、更少出錯。」你確認本次驗收標準：正確操作、平均時間低於原本12分鐘、錯誤少於原本每20筆4筆，不能造成新積壓。",
+      [
+        [
+          "現場觀察三人操作，建立缺陷與採用清單。",
+          -15,
+          "D1",
+          "先理解問題和驗收標準。"
+        ],
+        [
+          "先改自己覺得最不順的部分，再找人試。",
+          5,
+          "D2",
+          "可以快速試錯，但需要使用者證據。"
+        ],
+        [
+          "先承諾今天效率一定提升50%。",
+          15,
+          "D3",
+          "無依據承諾增加風險。"
+        ]
+      ]
+    ],
+    "D1": [
+      "改善不只改表單・09:40",
+      "你發現漏單位欄位、提示不清楚及生效資訊不足。小 A 願意協助，小 B 提供錯誤範例，小 C 願意試跑。",
+      [
+        [
+          "修正必要欄位及提示，建立清楚切換方式與試跑安排。",
+          -15,
+          "D4",
+          "讓方案同時可用、可學、可驗證。"
+        ],
+        [
+          "只修正表單，讓同事自行摸索。",
+          10,
+          "D5",
+          "缺少實際交接與採用驗證。"
+        ]
+      ]
+    ],
+    "D2": [
+      "第一個假設沒中・10:00",
+      "你縮短了說明文字，但小 B 仍指出缺少單位欄位，作業時間沒有改善。",
+      [
+        [
+          "修正方向，針對欄位缺漏與實作問題安排試跑。",
+          -10,
+          "D4",
+          "根據證據調整方案。"
+        ],
+        [
+          "堅持文字越短就一定越有效率。",
+          20,
+          "D5",
+          "忽略實際瓶頸。"
+        ]
+      ]
+    ],
+    "D3": [
+      "承諾不是測量・12:00",
+      "主管問50%改善的證據，你還沒有完成修正或量測。",
+      [
+        [
+          "更正承諾，說明實際驗收方式及時間。",
+          -10,
+          "D4",
+          "誠實修正不可靠承諾。"
+        ],
+        [
+          "先說達標，再補數據。",
+          45,
+          "D6",
+          "不實回報會破壞可信度。"
+        ]
+      ]
+    ],
+    "D4": [
+      "第一次試跑・星期二09:00",
+      "三人能正確使用修正版，但第一批20筆平均仍需13分鐘、錯誤1筆。品質變好，速度卻變慢，尚未達標。",
+      [
+        [
+          "據實回報未達標，找出重複輸入，移除經確認不必要的步驟後再測。",
+          -15,
+          "D7",
+          "部分改善不等於整體完成。"
+        ],
+        [
+          "只報告錯誤下降，不提作業時間變慢。",
+          35,
+          "D6",
+          "隱藏未達標的關鍵結果。"
+        ],
+        [
+          "保留完整紀錄，請主管決定是否接受品質優先的短期試跑，再繼續改善速度。",
+          -10,
+          "D8",
+          "透明說明取捨，不擅自變更驗收標準。"
+        ]
+      ]
+    ],
+    "D5": [
+      "還沒交接・星期二10:00",
+      "小 C 尚不能獨立使用新版，作業有積壓；其他人也多了重複輸入步驟。",
+      [
+        [
+          "補齊操作交接、修正重複輸入，重新做代表性試跑。",
+          -20,
+          "D7",
+          "同時修正採用和效率問題。"
+        ],
+        [
+          "要求小 C 下班後自行學習，不再追蹤。",
+          25,
+          "D6",
+          "沒有解決工作流程的障礙。"
+        ]
+      ]
+    ],
+    "D6": [
+      "漂亮的數字有缺口・星期二14:00",
+      "主管看到報告只列有利結果，要求完整時間、錯誤及積壓紀錄。",
+      [
+        [
+          "撤回不完整回報，修正缺陷、完成試跑並重新量測。",
+          -20,
+          "D7",
+          "以完整證據修復信任。"
+        ],
+        [
+          "刪除不理想的樣本，讓數字看起來達標。",
+          100,
+          "lose",
+          "篩掉不利資料是誤導，不是改善。"
+        ]
+      ]
+    ],
+    "D8": [
+      "品質優先的短期安排・星期二10:30",
+      "主管同意在安全範圍短期試跑，但沒有取消速度改善目標；要求你繼續修正重複輸入。",
+      [
+        [
+          "維持作業不中斷，修正重複輸入並再次完整量測。",
+          -15,
+          "D7",
+          "暫時接受取捨並不代表原任務完成。"
+        ],
+        [
+          "拿主管同意試跑當成結案依據。",
+          30,
+          "D6",
+          "試跑授權不等於效益達標。"
+        ]
+      ]
+    ],
+    "D7": [
+      "真正達標・星期三15:00",
+      "新版必要欄位保留，重複輸入已移除，三人都能獨立操作。相同類型各20筆前後比較：平均12分鐘降至8分鐘，錯誤4筆降至1筆，無新增積壓。",
+      [
+        [
+          "當面交付完整數據、驗收紀錄與後續觀察計畫。",
+          -20,
+          "winD",
+          "兩項目標均達成，且沒有新增問題。"
+        ],
+        [
+          "只說改善33%，不提錯誤與驗收依據。",
+          10,
+          "F",
+          "不能只交付單一漂亮指標。"
+        ]
+      ]
+    ],
+    "E": [
+      "命令不是改善・09:10",
+      "主管：「你有先確認新版到底好不好用嗎？如果流程有問題，我叫大家照做有什麼用？」",
+      [
+        [
+          "先找三人操作，查明不使用新版的原因，再決定怎麼處理。",
+          -15,
+          "E1",
+          "先查證，不把問題直接歸因於態度。"
+        ],
+        [
+          "要求三人立刻切換，出了問題再回報。",
+          20,
+          "E2",
+          "未驗證就強制切換增加營運風險。"
+        ],
+        [
+          "請主管在 Teams 群組點名不配合的人。",
+          20,
+          "E3",
+          "將工作問題轉成公開施壓。"
+        ]
+      ]
+    ],
+    "E1": [
+      "使用者不是障礙・09:40",
+      "小 A 指出必要單位欄位缺漏，小 B 示範額外查詢，小 C 不知道生效日。",
+      [
+        [
+          "共同修正流程、安排實作驗收，清楚確認切換時點。",
+          -15,
+          "E4",
+          "利用團隊意見改善方案。"
+        ],
+        [
+          "只要求大家遵守新版，缺欄位自己補。",
+          20,
+          "E2",
+          "未處理設計問題。"
+        ]
+      ]
+    ],
+    "E2": [
+      "強制上線的代價・10:15",
+      "新版切換後，領用資料缺漏及待處理件增加。",
+      [
+        [
+          "回到經核准的安全作業方式，修正缺陷再試跑。",
+          -20,
+          "E4",
+          "先控制影響，再驗證改善。"
+        ],
+        [
+          "要求大家先做完，不准回報問題。",
+          100,
+          "lose",
+          "壓制真實問題使錯誤持續擴大。"
+        ]
+      ]
+    ],
+    "E3": [
+      "群組裡沒人敢說話・10:10",
+      "小 B 私下說新版有問題，但公開點名讓同事不願反映。",
+      [
+        [
+          "停止公開施壓，邀請三人示範，修正實際缺陷。",
+          -20,
+          "E4",
+          "恢復問題回報與合作。"
+        ],
+        [
+          "再請主管要求所有人簽名保證遵守。",
+          25,
+          "E5",
+          "簽名不是流程可用性證據。"
+        ]
+      ]
+    ],
+    "E4": [
+      "一起驗證・星期二10:00",
+      "修正版已補必要欄位，三人都能正確操作，仍需驗證時間、錯誤與積壓。",
+      [
+        [
+          "比較同條件前後作業紀錄，確認品質、時間及營運影響。",
+          -15,
+          "E6",
+          "把共同合作轉成可驗證成果。"
+        ],
+        [
+          "只統計遵守率，不檢查效率。",
+          15,
+          "E5",
+          "服從程度不等於改善效益。"
+        ]
+      ]
+    ],
+    "E5": [
+      "主管不需要簽名表・星期二14:00",
+      "主管要求現場實際成果，現在仍缺完整試跑與比較資料。",
+      [
+        [
+          "補齊缺陷修正及操作驗收，實際比較前後效果。",
+          -20,
+          "E6",
+          "用結果而非行政動作完成。"
+        ],
+        [
+          "提交承諾書後宣布結案。",
+          100,
+          "lose",
+          "承諾書不能證明改善。"
+        ]
+      ]
+    ],
+    "E6": [
+      "合作而非命令・星期三15:00",
+      "三人都能獨立使用修正版；同類前後各20筆平均12分鐘降至8分鐘，錯誤4筆降至1筆，無新增積壓。",
+      [
+        [
+          "當面交付完整驗收紀錄、改善結果與持續觀察安排。",
+          -20,
+          "winE",
+          "以共同改善達成目標。"
+        ],
+        [
+          "只說所有人現在都遵守了。",
+          15,
+          "F",
+          "仍未交付成果證據。"
+        ]
+      ]
+    ],
+    "F": [
+      "最後的交付・星期三16:00",
+      "改善已實際完成，測試與比較紀錄均可取得，但主管尚未收到完整成果。",
+      [
+        [
+          "當面交付完整操作驗收、時間與錯誤比較、樣本限制及後續觀察安排。",
+          -15,
+          "winF",
+          "最後一哩路完成，成果可核實。"
+        ],
+        [
+          "堅持自己已經做完，不願再提供驗證資料。",
+          100,
+          "lose",
+          "拒絕交付可驗證成果，主管終止處理權。"
+        ]
+      ]
+    ]
+  },
+  "endings": {
+    "winA": [
+      "從文件到現場",
+      "你修正了流程缺陷，讓三位同事能正確操作，並交付時間與錯誤改善證據。"
+    ],
+    "winB": [
+      "從收到到會做",
+      "你確認每位使用者的實作能力，並以數據驗證改善效益。"
+    ],
+    "winC": [
+      "用事實取代猜測",
+      "你查證真正原因、修正流程，完成公平比較與驗收。"
+    ],
+    "winD": [
+      "真正的改善專案",
+      "你沒有把部分達標當成完成，持續修正直到時間、品質與採用均獲驗證。"
+    ],
+    "winE": [
+      "共同改善",
+      "你透過使用者協作而非強制命令，讓流程可用並達成效益。"
+    ],
+    "winF": [
+      "完成最後一哩路",
+      "你最終交付完整可核實的改善成果，而不只是說自己做完。"
+    ]
+  },
+  "validation": {
+    "nodes": 40,
+    "reached": 40,
+    "wins": 92,
+    "losses": 80,
+    "min": 3,
+    "max": 8,
+    "endingCounts": {
+      "winA": 8,
+      "winF": 46,
+      "winB": 7,
+      "winC": 6,
+      "winD": 17,
+      "winE": 8
+    },
+    "firstBranches": {
+      "A": {
+        "wins": 16,
+        "losses": 14
+      },
+      "B": {
+        "wins": 14,
+        "losses": 13
+      },
+      "C": {
+        "wins": 12,
+        "losses": 12
+      },
+      "D": {
+        "wins": 34,
+        "losses": 26
+      },
+      "E": {
+        "wins": 16,
+        "losses": 15
+      }
+    }
+  }
+};
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=window.CHAPTER03;
+let state;
+const levels=["信任與授權","開始關注","逐漸不耐煩","高度不滿","爆炸邊緣","主管爆炸"];
+const heats=["#7be6d1","#eeb05a","#f6a04d","#ff8d66","#ff6e65","#ff544e"];
+const clamp=x=>Math.max(0,Math.min(100,x));
+function meter(){const a=state.anger,i=Math.min(5,Math.floor(a/20));$("meter").style.setProperty("--heat",heats[i]);$("anger").textContent=a+"%";$("stage").textContent=levels[i];$("fill").style.width=a+"%";$("bar").setAttribute("aria-valuenow",a);}
+function history(){const list=$("history");list.replaceChildren();state.history.forEach((h,i)=>{const li=document.createElement("li"),s=document.createElement("span"),f=document.createElement("small");s.textContent=(i+1)+". "+h.choice+"（"+(h.delta>0?"+":"")+h.delta+" 百分點 → "+h.anger+"%）";f.textContent=h.feedback;li.append(s,f);list.append(li);});}
+function start(){state={id:"start",anger:data.initialAnger,history:[],ended:false};$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;meter();history();render();window.scrollTo(0,0);}
+function render(){const n=data.nodes[state.id];$("round").textContent="第 "+(state.history.length+1)+" 回合";$("title").textContent=n[0];$("scene").textContent=n[1];const opts=$("options");opts.replaceChildren();n[2].forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c[0];b.append(l,t);b.addEventListener("click",()=>choose(c));opts.append(b);});$("title").focus({preventScroll:true});}
+function choose(c){if(state.ended)return;$("options").querySelectorAll("button").forEach(b=>b.disabled=true);const before=state.anger;state.anger=clamp(before+c[1]);const actual=state.anger-before;state.history.push({choice:c[0],delta:actual,anger:state.anger,feedback:c[3]});meter();history();const feedback=$("feedback");feedback.replaceChildren();const d=document.createElement("span");d.className="delta "+(actual>0?"up":actual<0?"down":"");d.textContent=(actual>0?"+":"")+actual+" 百分點";feedback.append(d,document.createTextNode(" ｜ "+c[3]));feedback.hidden=false;if(state.anger>=100){end(false,c);return;}if(data.endings[c[2]]){end(true,c);return;}state.id=c[2];render();$("decision").scrollIntoView({block:"nearest",behavior:"auto"});}
+function end(win,c){state.ended=true;$("decision").hidden=true;const box=$("result");box.hidden=false;box.classList.toggle("ending",win);box.classList.toggle("failure",!win);$("resultTag").textContent=win?"MISSION COMPLETE · 任務完成":"GAME OVER · 主管爆炸";$("resultTitle").textContent=win?data.endings[c[2]][0]:"主管已終止你的處理權";$("resultText").textContent=win?data.endings[c[2]][1]:"「夠了！這件事情我會重新安排。」怒氣值已達100%，即使接近完成也不能通關。";$("lesson").textContent="最終怒氣 "+state.anger+"%｜共 "+state.history.length+" 次決策。"+(win?"真正的成功是問題已解決，而不是單純讓主管消氣。":"回顧決策紀錄，找出可以更早回報、協作或驗證成果的時機。");$("historyBox").open=true;$("resultTitle").focus();box.scrollIntoView({block:"nearest"});}
+if(data){$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(state.ended||confirm("確定重新開始？本次決策紀錄將清除。"))start();};}else{$("start").disabled=true;$("start").textContent="劇情資料載入失敗，請重新整理";}
+</script></body></html>
