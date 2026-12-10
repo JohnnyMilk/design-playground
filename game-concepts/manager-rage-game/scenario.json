@@ -1,0 +1,112 @@
+{
+  "version": "0.1",
+  "status": "draft",
+  "rules": {
+    "angerMin": 0,
+    "angerMax": 100,
+    "loss": "anger >= 100",
+    "win": "anger < 100 AND resolved",
+    "deltaUnit": "percentage points",
+    "independentBranches": true,
+    "hideEffectsBeforeChoice": true
+  },
+  "chapter": {
+    "id": "CH01",
+    "title": "消失的工作進度",
+    "initialAnger": 25,
+    "initialProgress": 60,
+    "start": "CH01-N001",
+    "nodes": [
+      {
+        "id": "CH01-N001",
+        "text": "星期四下午4:30，主管詢問明早報告；目前完成60%，未提前回報風險。",
+        "choices": [
+          {
+            "id": "A",
+            "text": "差不多都完成了，明天一定可以給您！",
+            "delta": 5,
+            "next": "CH01-A"
+          },
+          {
+            "id": "B",
+            "text": "目前完成60%。我沒提前回報是我的疏失，剩餘項目我會這樣處理……",
+            "delta": -10,
+            "next": "CH01-B"
+          },
+          {
+            "id": "C",
+            "text": "因為小王一直不給我資料，所以我根本沒辦法做完。",
+            "delta": 20,
+            "next": "CH01-C"
+          },
+          {
+            "id": "D",
+            "text": "對不起主管，我知道錯了，下次一定不會這樣。",
+            "delta": 10,
+            "next": "CH01-D"
+          }
+        ]
+      },
+      {
+        "id": "CH01-A",
+        "title": "承諾危機",
+        "status": "pending"
+      },
+      {
+        "id": "CH01-B",
+        "title": "危機處理",
+        "status": "pending"
+      },
+      {
+        "id": "CH01-C",
+        "title": "責任歸屬之戰",
+        "text": "小王表示星期二已寄初步資料，要求確認缺漏但未收到回覆。主管要求確認明早報告是否完成。",
+        "flags": [
+          "coworkerTrustDecreased"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "text": "堅持自己的立場",
+            "delta": null,
+            "next": null,
+            "status": "pending"
+          },
+          {
+            "id": "B",
+            "text": "當場承諾加班完成",
+            "delta": null,
+            "next": null,
+            "status": "pending"
+          },
+          {
+            "id": "C",
+            "text": "重新確認分工與缺漏",
+            "delta": null,
+            "next": null,
+            "status": "pending"
+          },
+          {
+            "id": "D",
+            "text": "請主管出面協調",
+            "delta": null,
+            "next": null,
+            "status": "pending"
+          },
+          {
+            "id": "E",
+            "text": "先結束尷尬對話",
+            "delta": null,
+            "next": null,
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "id": "CH01-D",
+        "title": "主管追問",
+        "status": "pending"
+      }
+    ]
+  }
+}
