@@ -323,6 +323,21 @@
         "passiveWaiting": 20,
         "activeConfirmation": -15,
         "verifiedOutcome": -25
+      },
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "chapter": "CH02",
+        "version": "0.7",
+        "nodes": [
+          "start",
+          "A",
+          "A1",
+          "A2",
+          "A3",
+          "C",
+          "C2",
+          "D4"
+        ]
       }
     }
   ],
