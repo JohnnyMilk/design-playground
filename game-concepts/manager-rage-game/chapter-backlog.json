@@ -1,8 +1,8 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-12-10",
   "status": "PROPOSED",
-  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一章已實作，第二章已有獨立提案，其餘尚待選用。初始怒氣為提案，null 表示待定。",
+  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一、二章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
   "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。",
   "items": [
     {
@@ -27,13 +27,55 @@
       "background": "寄出 Mail 後未跟進，其他部門尚未回覆或相互等待。",
       "goal": "確認可行性、執行時程與資源，取得可驗證的跨部門結果。",
       "initialAnger": 35,
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "chapter": "CH02",
       "ruleIds": [
         "MGR-011",
         "MGR-013",
         "MGR-014"
-      ]
+      ],
+      "implementation": {
+        "version": "0.7",
+        "path": "play-ch02.html",
+        "validation": {
+          "nodes": 43,
+          "reached": 43,
+          "wins": 94,
+          "losses": 75,
+          "min": 3,
+          "max": 8,
+          "endingCounts": {
+            "winA": 20,
+            "winB": 13,
+            "winScope": 4,
+            "winC": 17,
+            "winD": 26,
+            "winE": 14
+          },
+          "firstBranches": {
+            "A": {
+              "wins": 20,
+              "losses": 16
+            },
+            "B": {
+              "wins": 16,
+              "losses": 14
+            },
+            "C": {
+              "wins": 17,
+              "losses": 14
+            },
+            "D": {
+              "wins": 27,
+              "losses": 18
+            },
+            "E": {
+              "wins": 14,
+              "losses": 13
+            }
+          }
+        }
+      }
     },
     {
       "id": "SC-003",
