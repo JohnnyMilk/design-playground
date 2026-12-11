@@ -1,20 +1,20 @@
 {
   "id": "GAME-003-PROPOSAL",
-  "version": "0.3",
+  "version": "1.0",
   "date": "2026-12-11",
-  "status": "PROPOSED",
+  "status": "IMPLEMENTED",
   "scope": "全部五章及未來章節；不得變更已確認故事、人物、事件順序、任務成果與教育精神",
   "editorial": {
     "style": "自然職場口語、適度黑色幽默；笑點來自工作荒謬與因果，不嘲諷個人、不暗示標準答案。"
   },
   "presentation": {
-    "anger": "選後短暫顯示兩指標各自的百分點變動，平滑進度條與淡出；任務成果最突出；不預告選項增減；支援減少動態效果。"
+    "anger": "四指標平滑細條與選後浮動增減，手機優先。"
   },
   "mechanics": {
-    "proposal": "保留怒氣值，另增專案壓力值；兩者獨立計算。怒氣反映管理評價，壓力反映任務實際風險。建議任一達100即依其原因終止；比例增量搭配最低有效增量或有界累積，避免永遠無法達100。具體數值與門檻仍為提案。現行 GAME-001 及遊戲不變，待確認後實作。",
-    "formula": "正向增量示意：min(100, x + max(1, (100-x)*r))；零變動不套最低增量；降低僅於實質改善且有因果支持時適用。兩指標各自設定 r；不把兩者平均作為單一分數。",
-    "severity": "重大不可逆失敗可直接終止；反覆錯誤透過相應指標及時間累積，不必另外引入隱藏三次失責計數。此為提案。",
-    "limits": "保留名稱怒氣值已確認；新增專案壓力值及雙指標終止方向已確認，公式、各章初值、終止門檻及動畫細節待確認。"
+    "proposal": "已採 GAME-003，舊提案數值由正式規範取代。",
+    "formula": "整數比例增減：正向為剩餘空間乘比率、負向為現值乘比率，非零至少1百分點，限制0至100。只有新取得成果才允許有利變化。",
+    "severity": "不另設隱藏失責計數；比例最低增量、時間與怒氣/壓力終止防止無限錯誤。",
+    "limits": "數值為初版平衡設計；有界狀態探索非完整枚舉，真人試玩及實機手機版待驗證。"
   },
   "verification": [
     "同一工作行動的因果轉移不由指標決定，終止條件除外",
@@ -34,7 +34,7 @@
     "dualIndicatorTermination": "兩指標均可影響提前結束；具體公式、門檻與組合尚待確認"
   },
   "fourIndicatorProposal": {
-    "status": "PROPOSED",
+    "status": "CONFIRMED",
     "indicators": [
       {
         "name": "主管怒氣值",
@@ -60,9 +60,9 @@
     "termination": {
       "anger": 100,
       "pressure": 100,
-      "collaboration": "0 且實際合作中斷、無可行補救",
-      "confidence": "低可信度不得通關；只有證據完整性不可恢復或重大不可逆失敗才提前終止，不以開場低可信度直接判負",
-      "win": "必要任務成果完整且怒氣、壓力未達終止門檻；協作及可信度達章節適用的驗收門檻，建議示意60及80，待平衡與確認；指標不得代替專業驗收或憑重複行為刷分"
+      "deadline": "超時",
+      "win": "必要成果完整，協作>=60 且可信度>=80",
+      "conditional": "必要成果完整但協作<60 或可信度<80，不能完整通關，列出下一專案資格不足原因"
     },
     "design": "指標彼此獨立，不使用總分或四項同步增減；正向數值須有可追溯的實質進展；各章初值、門檻、比例及失敗條件待確認。保留原故事、節點歷程及教育精神。"
   },
@@ -70,5 +70,226 @@
     "status": "CONFIRMED_REQUIREMENT",
     "goal": "手機單畫面優先；數值 UI 不宜過大",
     "proposal": "四指標使用兩欄兩列緊湊細條與小字，任務進度單行；敘事與選項優先，歷史及成果清單放可展開區；選後短暫浮動增減、尊重 reduced motion；不固定全部內容在 viewport，長文、小螢幕或大字體允許自然捲動，不裁切文字；測試 360x640、390x844、430x932 CSS viewport。"
+  },
+  "finalRule": {
+    "id": "GAME-003",
+    "status": "CONFIRMED",
+    "date": "2026-12-11",
+    "title": "四指標與下一專案資格",
+    "principle": "四項指標獨立：主管怒氣反映工作方式，專案壓力反映實際執行風險，團隊協作反映共同目標與合作，成果可信度反映證據與驗證。任務完成不等於完整通關；怒氣或壓力達100%或超時提前失敗。任務全部完成後，協作至少60%且可信度至少80%才具備下一專案資格；不足時列出全部原因，保留任務完成事實。",
+    "formula": "整數比例增減：正向為剩餘空間乘比率、負向為現值乘比率，非零至少1百分點，限制0至100。只有新取得成果才允許有利變化。",
+    "mobile": "雙欄兩列細條，數值變動短暫動畫，任務成果與故事選項優先；小螢幕長內容可捲動。",
+    "implementation": {
+      "status": "IMPLEMENTED",
+      "version": "1.3",
+      "chapters": [
+        {
+          "id": "CH01",
+          "initialMetrics": {
+            "anger": 25,
+            "pressure": 40,
+            "collaboration": 42,
+            "confidence": 43
+          },
+          "validation": {
+            "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+            "testedStates": 100000,
+            "exhaustive": false,
+            "reachedNodes": 30,
+            "totalNodes": 30,
+            "outcomes": {
+              "win": 21317,
+              "conditional": 13693
+            },
+            "examples": {
+              "win": {
+                "metrics": {
+                  "anger": 27,
+                  "pressure": 25,
+                  "collaboration": 81,
+                  "confidence": 88
+                },
+                "flags": 7
+              },
+              "conditional": {
+                "metrics": {
+                  "anger": 48,
+                  "pressure": 38,
+                  "collaboration": 54,
+                  "confidence": 83
+                },
+                "flags": 7
+              }
+            },
+            "storyGraphPreserved": true
+          }
+        },
+        {
+          "id": "CH02",
+          "initialMetrics": {
+            "anger": 35,
+            "pressure": 42,
+            "collaboration": 45,
+            "confidence": 42
+          },
+          "validation": {
+            "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+            "testedStates": 100000,
+            "exhaustive": false,
+            "reachedNodes": 34,
+            "totalNodes": 34,
+            "outcomes": {
+              "win": 22312,
+              "conditional": 14054
+            },
+            "examples": {
+              "win": {
+                "metrics": {
+                  "anger": 37,
+                  "pressure": 25,
+                  "collaboration": 82,
+                  "confidence": 89
+                },
+                "flags": 7
+              },
+              "conditional": {
+                "metrics": {
+                  "anger": 55,
+                  "pressure": 38,
+                  "collaboration": 76,
+                  "confidence": 73
+                },
+                "flags": 7
+              }
+            },
+            "storyGraphPreserved": true
+          }
+        },
+        {
+          "id": "CH03",
+          "initialMetrics": {
+            "anger": 45,
+            "pressure": 45,
+            "collaboration": 45,
+            "confidence": 40
+          },
+          "validation": {
+            "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+            "testedStates": 100000,
+            "exhaustive": false,
+            "reachedNodes": 38,
+            "totalNodes": 38,
+            "outcomes": {
+              "win": 14338,
+              "conditional": 5283
+            },
+            "examples": {
+              "win": {
+                "metrics": {
+                  "anger": 48,
+                  "pressure": 25,
+                  "collaboration": 85,
+                  "confidence": 92
+                },
+                "flags": 6
+              },
+              "conditional": {
+                "metrics": {
+                  "anger": 57,
+                  "pressure": 34,
+                  "collaboration": 82,
+                  "confidence": 76
+                },
+                "flags": 6
+              }
+            },
+            "storyGraphPreserved": true
+          }
+        },
+        {
+          "id": "CH04",
+          "initialMetrics": {
+            "anger": 50,
+            "pressure": 58,
+            "collaboration": 48,
+            "confidence": 38
+          },
+          "validation": {
+            "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+            "testedStates": 100000,
+            "exhaustive": false,
+            "reachedNodes": 38,
+            "totalNodes": 38,
+            "outcomes": {
+              "win": 10244,
+              "conditional": 7835
+            },
+            "examples": {
+              "win": {
+                "metrics": {
+                  "anger": 56,
+                  "pressure": 32,
+                  "collaboration": 78,
+                  "confidence": 91
+                },
+                "flags": 7
+              },
+              "conditional": {
+                "metrics": {
+                  "anger": 66,
+                  "pressure": 41,
+                  "collaboration": 75,
+                  "confidence": 74
+                },
+                "flags": 7
+              }
+            },
+            "storyGraphPreserved": true
+          }
+        },
+        {
+          "id": "CH05",
+          "initialMetrics": {
+            "anger": 40,
+            "pressure": 48,
+            "collaboration": 38,
+            "confidence": 42
+          },
+          "validation": {
+            "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+            "testedStates": 100000,
+            "exhaustive": false,
+            "reachedNodes": 24,
+            "totalNodes": 24,
+            "outcomes": {
+              "win": 15075,
+              "conditional": 2986
+            },
+            "examples": {
+              "win": {
+                "metrics": {
+                  "anger": 47,
+                  "pressure": 28,
+                  "collaboration": 84,
+                  "confidence": 91
+                },
+                "flags": 7
+              },
+              "conditional": {
+                "metrics": {
+                  "anger": 57,
+                  "pressure": 35,
+                  "collaboration": 82,
+                  "confidence": 76
+                },
+                "flags": 7
+              }
+            },
+            "storyGraphPreserved": true
+          }
+        }
+      ],
+      "limitations": "數值為初版平衡設計；有界狀態探索非完整枚舉，真人試玩及實機手機版待驗證。"
+    }
   }
 }
