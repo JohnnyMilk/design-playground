@@ -27,8 +27,85 @@
         "驗證所有必需成果及相依條件均完成才進入成功結局，不能只靠選中某句話。"
       ],
       "implementation": {
-        "status": "PROPOSED",
-        "note": "現有四章仍使用靜態節點與固定怒氣增減。引擎已支援保留最終怒氣及100%終止，但既有劇情多採無環分支，未全面依新原則重構。後續引擎與章節改版須獨立驗證。"
+        "status": "IMPLEMENTED",
+        "version": "1.0",
+        "engine": "task-engine.js",
+        "chapters": [
+          {
+            "id": "CH01",
+            "validation": {
+              "method": "reachable unique states (stage, anger, time, evidence), not route count",
+              "states": 15856,
+              "winStates": 5496,
+              "lossStates": 463,
+              "highAngerWinStates": 2272,
+              "loopWinTransitions": 10119,
+              "stages": 5,
+              "loopNodes": 5,
+              "allPositiveStages": 1,
+              "terminalTypes": [
+                "anger",
+                "win",
+                "deadline"
+              ]
+            }
+          },
+          {
+            "id": "CH02",
+            "validation": {
+              "method": "reachable unique states (stage, anger, time, evidence), not route count",
+              "states": 18639,
+              "winStates": 5689,
+              "lossStates": 586,
+              "highAngerWinStates": 2903,
+              "loopWinTransitions": 9190,
+              "stages": 6,
+              "loopNodes": 6,
+              "allPositiveStages": 2,
+              "terminalTypes": [
+                "anger",
+                "win"
+              ]
+            }
+          },
+          {
+            "id": "CH03",
+            "validation": {
+              "method": "reachable unique states (stage, anger, time, evidence), not route count",
+              "states": 36575,
+              "winStates": 9599,
+              "lossStates": 1224,
+              "highAngerWinStates": 5863,
+              "loopWinTransitions": 17336,
+              "stages": 6,
+              "loopNodes": 6,
+              "allPositiveStages": 1,
+              "terminalTypes": [
+                "anger",
+                "win"
+              ]
+            }
+          },
+          {
+            "id": "CH04",
+            "validation": {
+              "method": "reachable unique states (stage, anger, time, evidence), not route count",
+              "states": 16930,
+              "winStates": 6042,
+              "lossStates": 967,
+              "highAngerWinStates": 4992,
+              "loopWinTransitions": 10314,
+              "stages": 6,
+              "loopNodes": 6,
+              "allPositiveStages": 5,
+              "terminalTypes": [
+                "anger",
+                "win"
+              ]
+            }
+          }
+        ],
+        "note": "任務成果旗標、獨立累積怒氣、重工迴圈與時間記錄已實作。既有四章開場、角色、任務與教育精神保留。新增情境時限為遊戲設計參數，待真人試玩。"
       }
     }
   ]
