@@ -1,9 +1,9 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至四章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
-  "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。 已確認 GAME-001：任務因果主線獨立於怒氣限制，依工作順序設計重工與完成條件，不以降怒氣為目標。",
+  "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。 已確認 GAME-001：任務因果主線獨立於怒氣限制，依工作順序設計重工與完成條件，不以降怒氣為目標。 GAME-002：完整故事與因果分支。",
   "items": [
     {
       "id": "SC-001",
@@ -21,23 +21,23 @@
         "GAME-001"
       ],
       "implementation": {
-        "version": "1.0",
+        "version": "1.1",
         "path": "play-ch01.html",
         "validation": {
-          "method": "reachable unique states (stage, anger, time, evidence), not route count",
-          "states": 15856,
-          "winStates": 5496,
-          "lossStates": 463,
-          "highAngerWinStates": 2272,
-          "loopWinTransitions": 10119,
-          "stages": 5,
-          "loopNodes": 5,
-          "allPositiveStages": 1,
-          "terminalTypes": [
-            "anger",
-            "win",
-            "deadline"
-          ]
+          "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+          "states": 27933,
+          "stages": 30,
+          "winStates": 3744,
+          "lossStates": 850,
+          "highAngerWinStates": 1489,
+          "terminal": {
+            "anger": 850,
+            "win": 3744
+          },
+          "mainStages": 5,
+          "distinctNarrativeBranches": 25,
+          "mergedContinuationScenes": 11,
+          "unusedPhaseNodesRemoved": 0
         }
       }
     },
@@ -58,22 +58,23 @@
         "GAME-001"
       ],
       "implementation": {
-        "version": "1.0",
+        "version": "1.1",
         "path": "play-ch02.html",
         "validation": {
-          "method": "reachable unique states (stage, anger, time, evidence), not route count",
-          "states": 18639,
-          "winStates": 5689,
-          "lossStates": 586,
-          "highAngerWinStates": 2903,
-          "loopWinTransitions": 9190,
-          "stages": 6,
-          "loopNodes": 6,
-          "allPositiveStages": 2,
-          "terminalTypes": [
-            "anger",
-            "win"
-          ]
+          "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+          "states": 40482,
+          "stages": 34,
+          "winStates": 4984,
+          "lossStates": 1791,
+          "highAngerWinStates": 2456,
+          "terminal": {
+            "anger": 1791,
+            "win": 4984
+          },
+          "mainStages": 6,
+          "distinctNarrativeBranches": 29,
+          "mergedContinuationScenes": 15,
+          "unusedPhaseNodesRemoved": 1
         }
       }
     },
@@ -123,22 +124,23 @@
         "GAME-001"
       ],
       "implementation": {
-        "version": "1.0",
+        "version": "1.1",
         "path": "play-ch03.html",
         "validation": {
-          "method": "reachable unique states (stage, anger, time, evidence), not route count",
-          "states": 36575,
-          "winStates": 9599,
-          "lossStates": 1224,
-          "highAngerWinStates": 5863,
-          "loopWinTransitions": 17336,
-          "stages": 6,
-          "loopNodes": 6,
-          "allPositiveStages": 1,
-          "terminalTypes": [
-            "anger",
-            "win"
-          ]
+          "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+          "states": 59611,
+          "stages": 38,
+          "winStates": 6548,
+          "lossStates": 2547,
+          "highAngerWinStates": 3597,
+          "terminal": {
+            "anger": 2547,
+            "win": 6548
+          },
+          "mainStages": 6,
+          "distinctNarrativeBranches": 32,
+          "mergedContinuationScenes": 12,
+          "unusedPhaseNodesRemoved": 0
         }
       }
     },
@@ -160,22 +162,23 @@
         "GAME-001"
       ],
       "implementation": {
-        "version": "1.0",
+        "version": "1.1",
         "path": "play-ch04.html",
         "validation": {
-          "method": "reachable unique states (stage, anger, time, evidence), not route count",
-          "states": 16930,
-          "winStates": 6042,
-          "lossStates": 967,
-          "highAngerWinStates": 4992,
-          "loopWinTransitions": 10314,
-          "stages": 6,
-          "loopNodes": 6,
-          "allPositiveStages": 5,
-          "terminalTypes": [
-            "anger",
-            "win"
-          ]
+          "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+          "states": 28111,
+          "stages": 38,
+          "winStates": 5678,
+          "lossStates": 2713,
+          "highAngerWinStates": 4698,
+          "terminal": {
+            "anger": 2713,
+            "win": 5678
+          },
+          "mainStages": 6,
+          "distinctNarrativeBranches": 32,
+          "mergedContinuationScenes": 12,
+          "unusedPhaseNodesRemoved": 0
         }
       }
     },
