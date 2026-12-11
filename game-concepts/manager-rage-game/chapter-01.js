@@ -73,30 +73,102 @@ window.CHAPTER01 = {
     },
     "start_path1": {
       "title": "缺漏清單攤開",
-      "scene": "你逐章核對，發現小 A 的數字與來源不一致，小 B 的章節空白。小 C 拿著已完成的部分問能否先交。",
+      "scene": "你逐章核對，發現小 A 的數字與來源不一致，小 B 的章節空白。小 C 拿著已完成的部分問能否先交。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
     },
     "start_path2": {
       "title": "先找到小 B",
-      "scene": "小 B 說還有兩張表需要整理。你取得預計交件時間後，回頭清查全篇，發現小 A 的兩筆錯誤。",
+      "scene": "小 B 說還有兩張表需要整理。你取得預計交件時間後，回頭清查全篇，發現小 A 的兩筆錯誤。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
@@ -186,15 +258,51 @@ window.CHAPTER01 = {
     },
     "start_path4": {
       "title": "從會議需求倒推",
-      "scene": "你核對明早議程，標出會議必需的數據與章節，確認目前缺口。",
+      "scene": "你核對明早議程，標出會議必需的數據與章節，確認目前缺口。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
@@ -252,30 +360,102 @@ window.CHAPTER01 = {
     },
     "plan_path1": {
       "title": "三個人同時動起來",
-      "scene": "小 A 回查來源，小 B 補件，小 C 協助整理。你留出今晚收件及明早覆核的時間。",
+      "scene": "小 A 回查來源，小 B 補件，小 C 協助整理。你留出今晚收件及明早覆核的時間。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
     },
     "plan_path2": {
       "title": "小 C 加入共同交付",
-      "scene": "小 C 原本準備單獨交件，聽完安排後同意支援小 A，你則追蹤小 B。",
+      "scene": "小 C 原本準備單獨交件，聽完安排後同意支援小 A，你則追蹤小 B。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
@@ -369,15 +549,51 @@ window.CHAPTER01 = {
     },
     "plan_path4": {
       "title": "會議範圍確定",
-      "scene": "主管確認會議必須使用的內容，你依此安排小 A、小 B 與小 C 的工作及覆核時段。",
+      "scene": "主管確認會議必須使用的內容，你依此安排小 A、小 B 與小 C 的工作及覆核時段。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
@@ -435,14 +651,45 @@ window.CHAPTER01 = {
     },
     "fix_path1": {
       "title": "兩筆數字都有來源",
-      "scene": "小 A 提供修正來源，小 B 也補齊章節。你將作者確認的資料納入報告。",
+      "scene": "小 A 提供修正來源，小 B 也補齊章節。你將作者確認的資料納入報告。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -450,14 +697,45 @@ window.CHAPTER01 = {
     },
     "fix_path2": {
       "title": "團隊把缺口補起來",
-      "scene": "你重算兩筆數字，小 A 完成覆核；小 C 協助小 B 整理，三人的資料終於齊備。",
+      "scene": "你重算兩筆數字，小 A 完成覆核；小 C 協助小 B 整理，三人的資料終於齊備。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -552,14 +830,45 @@ window.CHAPTER01 = {
     },
     "fix_path4": {
       "title": "會議內容正式縮減",
-      "scene": "小 B 確認部分非必要資料來不及。主管正式同意延後該部分，你記下責任與期限，核實所有保留內容。",
+      "scene": "小 B 確認部分非必要資料來不及。主管正式同意延後該部分，你記下責任與期限，核實所有保留內容。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -613,14 +922,47 @@ window.CHAPTER01 = {
     },
     "review_path1": {
       "title": "全篇交叉核對",
-      "scene": "你發現總表與其中一章口徑不同，請作者修正並再次覆核；整份約定內容現在一致。",
+      "scene": "你發現總表與其中一章口徑不同，請作者修正並再次覆核；整份約定內容現在一致。\n\n全篇已審閱。星期四16:00原期限已過，會議前仍須交付正式版本。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "正式交付並確認會議使用者取得正確版本及範圍。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 15,
+          "next": "done",
+          "feedback": "報告已正式交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+        },
+        {
+          "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
+          "anger": 0,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "會議使用者取得可用報告。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+        },
+        {
+          "text": "先將各章節分別發出，等會議再確認使用版本。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "缺少統一正式版本與接收確認。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一輪額外格式調整後才交付。",
+          "anger": 3,
+          "minutes": 35,
+          "next": "deliver_path4",
+          "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
           "drop": []
         }
@@ -628,14 +970,47 @@ window.CHAPTER01 = {
     },
     "review_path2": {
       "title": "兩人平行覆核",
-      "scene": "小 C 核對總表，你逐章閱讀。兩人交換結果，修正了跨章節不一致。",
+      "scene": "小 C 核對總表，你逐章閱讀。兩人交換結果，修正了跨章節不一致。\n\n全篇已審閱。星期四16:00原期限已過，會議前仍須交付正式版本。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "正式交付並確認會議使用者取得正確版本及範圍。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 15,
+          "next": "done",
+          "feedback": "報告已正式交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+        },
+        {
+          "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
+          "anger": 0,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "會議使用者取得可用報告。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+        },
+        {
+          "text": "先將各章節分別發出，等會議再確認使用版本。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "缺少統一正式版本與接收確認。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一輪額外格式調整後才交付。",
+          "anger": 3,
+          "minutes": 35,
+          "next": "deliver_path4",
+          "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
           "drop": []
         }
@@ -1051,14 +1426,20 @@ window.CHAPTER01 = {
   },
   "legacyVersion": "0.6.2",
   "validation": {
-    "method": "reachable unique states (stage, anger, time, evidence)",
-    "states": 64873,
+    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+    "states": 27933,
     "stages": 30,
-    "winStates": 11708,
-    "lossStates": 2509,
-    "highAngerWinStates": 5650,
+    "winStates": 3744,
+    "lossStates": 850,
+    "highAngerWinStates": 1489,
+    "terminal": {
+      "anger": 850,
+      "win": 3744
+    },
+    "mainStages": 5,
     "distinctNarrativeBranches": 25,
-    "mainStages": 5
+    "mergedContinuationScenes": 11,
+    "unusedPhaseNodesRemoved": 0
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
   "endingText": "明早會議取得經全篇覆核的正式報告；即使原期限曾逾期，你仍完成約定範圍、團隊協作與正式交付。"
