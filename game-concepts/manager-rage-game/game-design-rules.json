@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.3",
   "date": "2026-12-11",
   "status": "CONFIRMED",
   "scope": "全章節及共用引擎",
@@ -16,7 +16,7 @@
         "選錯時可停留於相同工作階段、回到相容的前置階段或進入重工迴圈；需保留已完成成果、歷史損失及實際經過時間，不能重置怒氣或憑空完成工作。",
         "任務主線應有明確階段、完成條件與相依關係；不同方法可收斂於同一真實工作狀態，不以怒氣高低選擇劇情。",
         "不得因道歉、承諾、表態、回報或重複執行已完成事項而自動降低怒氣或取得進度。降怒氣僅在前情合理且有實質成果時才考慮，並非必須。",
-        "怒氣達100%立即失敗；實際任務全部完成且怒氣低於100%才通關。成功保留最終怒氣，不重置為零、不以低怒氣評為高成就。",
+        "依 GAME-003：怒氣或壓力達100%或超時立即失敗；任務實際完成後，協作及可信度決定完整或有條件完成，保留四項數值。",
         "選項難度來自真實工作判斷、證據、資源與時間取捨，避免一個明顯正解搭配多個荒謬答案。",
         "既有數值表為歷史參考，不能視為每次正確行為必須扣分的公式。"
       ],
@@ -28,110 +28,186 @@
       ],
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.2",
+        "version": "1.3",
         "engine": "task-engine.js",
         "chapters": [
           {
             "id": "CH01",
             "validation": {
-              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-              "states": 27933,
-              "stages": 30,
-              "winStates": 3744,
-              "lossStates": 850,
-              "highAngerWinStates": 1489,
-              "terminal": {
-                "anger": 850,
-                "win": 3744
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 30,
+              "totalNodes": 30,
+              "outcomes": {
+                "win": 21317,
+                "conditional": 13693
               },
-              "mainStages": 5,
-              "distinctNarrativeBranches": 25,
-              "mergedContinuationScenes": 11,
-              "unusedPhaseNodesRemoved": 0
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 27,
+                    "pressure": 25,
+                    "collaboration": 81,
+                    "confidence": 88
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 48,
+                    "pressure": 38,
+                    "collaboration": 54,
+                    "confidence": 83
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
             }
           },
           {
             "id": "CH02",
             "validation": {
-              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-              "states": 40482,
-              "stages": 34,
-              "winStates": 4984,
-              "lossStates": 1791,
-              "highAngerWinStates": 2456,
-              "terminal": {
-                "anger": 1791,
-                "win": 4984
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 34,
+              "totalNodes": 34,
+              "outcomes": {
+                "win": 22312,
+                "conditional": 14054
               },
-              "mainStages": 6,
-              "distinctNarrativeBranches": 29,
-              "mergedContinuationScenes": 15,
-              "unusedPhaseNodesRemoved": 1
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 37,
+                    "pressure": 25,
+                    "collaboration": 82,
+                    "confidence": 89
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 55,
+                    "pressure": 38,
+                    "collaboration": 76,
+                    "confidence": 73
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
             }
           },
           {
             "id": "CH03",
             "validation": {
-              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-              "states": 59611,
-              "stages": 38,
-              "winStates": 6548,
-              "lossStates": 2547,
-              "highAngerWinStates": 3597,
-              "terminal": {
-                "anger": 2547,
-                "win": 6548
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 38,
+              "totalNodes": 38,
+              "outcomes": {
+                "win": 14338,
+                "conditional": 5283
               },
-              "mainStages": 6,
-              "distinctNarrativeBranches": 32,
-              "mergedContinuationScenes": 12,
-              "unusedPhaseNodesRemoved": 0
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 48,
+                    "pressure": 25,
+                    "collaboration": 85,
+                    "confidence": 92
+                  },
+                  "flags": 6
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 57,
+                    "pressure": 34,
+                    "collaboration": 82,
+                    "confidence": 76
+                  },
+                  "flags": 6
+                }
+              },
+              "storyGraphPreserved": true
             }
           },
           {
             "id": "CH04",
             "validation": {
-              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-              "states": 28111,
-              "stages": 38,
-              "winStates": 5678,
-              "lossStates": 2713,
-              "highAngerWinStates": 4698,
-              "terminal": {
-                "anger": 2713,
-                "win": 5678
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 38,
+              "totalNodes": 38,
+              "outcomes": {
+                "win": 10244,
+                "conditional": 7835
               },
-              "mainStages": 6,
-              "distinctNarrativeBranches": 32,
-              "mergedContinuationScenes": 12,
-              "unusedPhaseNodesRemoved": 0
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 56,
+                    "pressure": 32,
+                    "collaboration": 78,
+                    "confidence": 91
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 66,
+                    "pressure": 41,
+                    "collaboration": 75,
+                    "confidence": 74
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
             }
           },
           {
             "id": "CH05",
             "validation": {
-              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-              "states": 43924,
-              "stages": 24,
-              "winStates": 5339,
-              "lossStates": 2705,
-              "highAngerWinStates": 3133,
-              "terminal": {
-                "anger": 2705,
-                "win": 5339
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 24,
+              "totalNodes": 24,
+              "outcomes": {
+                "win": 15075,
+                "conditional": 2986
               },
-              "openingBranches": 4,
-              "firstSuccess": {
-                "A": true,
-                "B": true,
-                "C": true,
-                "D": true
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 47,
+                    "pressure": 28,
+                    "collaboration": 84,
+                    "confidence": 91
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 57,
+                    "pressure": 35,
+                    "collaboration": 82,
+                    "confidence": 76
+                  },
+                  "flags": 7
+                }
               },
-              "selfLoops": 0
+              "storyGraphPreserved": true
             }
           }
         ],
-        "note": "五章採用任務因果、成果旗標、時間、怒氣及有事件的補救迴圈；真人試玩待驗證。"
+        "note": "GAME-003 新增四指標及完成資格判定。"
       }
     },
     {
@@ -142,7 +218,7 @@
       "principle": "每章是完整故事，保留開場、人物、任務及核心教育精神；每個選項應帶來具體且不同的後續情境或結局。錯誤選項進入有因果的問題與補救分支，不以停留原題代替劇情。重工可以回到相容階段，但應交代新事件與累積後果。正向路徑可合流於相同工作狀態，避免無意義的繼續按鈕或過度複雜的支線。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.2",
+        "version": "1.3",
         "chapters": [
           "CH01",
           "CH02",
@@ -150,6 +226,227 @@
           "CH04",
           "CH05"
         ]
+      }
+    },
+    {
+      "id": "GAME-003",
+      "status": "CONFIRMED",
+      "date": "2026-12-11",
+      "title": "四指標與下一專案資格",
+      "principle": "四項指標獨立：主管怒氣反映工作方式，專案壓力反映實際執行風險，團隊協作反映共同目標與合作，成果可信度反映證據與驗證。任務完成不等於完整通關；怒氣或壓力達100%或超時提前失敗。任務全部完成後，協作至少60%且可信度至少80%才具備下一專案資格；不足時列出全部原因，保留任務完成事實。",
+      "formula": "整數比例增減：正向為剩餘空間乘比率、負向為現值乘比率，非零至少1百分點，限制0至100。只有新取得成果才允許有利變化。",
+      "mobile": "雙欄兩列細條，數值變動短暫動畫，任務成果與故事選項優先；小螢幕長內容可捲動。",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "version": "1.3",
+        "chapters": [
+          {
+            "id": "CH01",
+            "initialMetrics": {
+              "anger": 25,
+              "pressure": 40,
+              "collaboration": 42,
+              "confidence": 43
+            },
+            "validation": {
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 30,
+              "totalNodes": 30,
+              "outcomes": {
+                "win": 21317,
+                "conditional": 13693
+              },
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 27,
+                    "pressure": 25,
+                    "collaboration": 81,
+                    "confidence": 88
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 48,
+                    "pressure": 38,
+                    "collaboration": 54,
+                    "confidence": 83
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
+            }
+          },
+          {
+            "id": "CH02",
+            "initialMetrics": {
+              "anger": 35,
+              "pressure": 42,
+              "collaboration": 45,
+              "confidence": 42
+            },
+            "validation": {
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 34,
+              "totalNodes": 34,
+              "outcomes": {
+                "win": 22312,
+                "conditional": 14054
+              },
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 37,
+                    "pressure": 25,
+                    "collaboration": 82,
+                    "confidence": 89
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 55,
+                    "pressure": 38,
+                    "collaboration": 76,
+                    "confidence": 73
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
+            }
+          },
+          {
+            "id": "CH03",
+            "initialMetrics": {
+              "anger": 45,
+              "pressure": 45,
+              "collaboration": 45,
+              "confidence": 40
+            },
+            "validation": {
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 38,
+              "totalNodes": 38,
+              "outcomes": {
+                "win": 14338,
+                "conditional": 5283
+              },
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 48,
+                    "pressure": 25,
+                    "collaboration": 85,
+                    "confidence": 92
+                  },
+                  "flags": 6
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 57,
+                    "pressure": 34,
+                    "collaboration": 82,
+                    "confidence": 76
+                  },
+                  "flags": 6
+                }
+              },
+              "storyGraphPreserved": true
+            }
+          },
+          {
+            "id": "CH04",
+            "initialMetrics": {
+              "anger": 50,
+              "pressure": 58,
+              "collaboration": 48,
+              "confidence": 38
+            },
+            "validation": {
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 38,
+              "totalNodes": 38,
+              "outcomes": {
+                "win": 10244,
+                "conditional": 7835
+              },
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 56,
+                    "pressure": 32,
+                    "collaboration": 78,
+                    "confidence": 91
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 66,
+                    "pressure": 41,
+                    "collaboration": 75,
+                    "confidence": 74
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
+            }
+          },
+          {
+            "id": "CH05",
+            "initialMetrics": {
+              "anger": 40,
+              "pressure": 48,
+              "collaboration": 38,
+              "confidence": 42
+            },
+            "validation": {
+              "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+              "testedStates": 100000,
+              "exhaustive": false,
+              "reachedNodes": 24,
+              "totalNodes": 24,
+              "outcomes": {
+                "win": 15075,
+                "conditional": 2986
+              },
+              "examples": {
+                "win": {
+                  "metrics": {
+                    "anger": 47,
+                    "pressure": 28,
+                    "collaboration": 84,
+                    "confidence": 91
+                  },
+                  "flags": 7
+                },
+                "conditional": {
+                  "metrics": {
+                    "anger": 57,
+                    "pressure": 35,
+                    "collaboration": 82,
+                    "confidence": 76
+                  },
+                  "flags": 7
+                }
+              },
+              "storyGraphPreserved": true
+            }
+          }
+        ],
+        "limitations": "數值為初版平衡設計；有界狀態探索非完整枚舉，真人試玩及實機手機版待驗證。"
       }
     }
   ],
