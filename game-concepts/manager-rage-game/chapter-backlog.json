@@ -1,5 +1,5 @@
 {
-  "version": "2.4",
+  "version": "2.5",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -197,7 +197,7 @@
       "id": "SC-004",
       "title": "討論了半天，沒有結論",
       "focus": "會議效率、決策與執行",
-      "background": "公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」",
+      "background": "公司正在進行新產品量產導入，產品本身已完成開發，但新包裝設計遲遲無法定案。例行會議上，行銷表示客戶對外觀仍有意見，製造表示現有設備可能無法使用，採購認為包裝成本偏高，品質對運輸過程中的皺褶、摔落及受潮仍有疑慮。各部門都提出了問題，而且每個問題似乎都有道理。同樣的議題已經連續討論三週，每次會議都有新的意見，卻始終沒有明確結論。主管翻開前三次的會議紀錄，問：「這些問題上星期不是就提過了嗎？所以現在到底卡在哪裡？我們需要決定什麼？」",
       "goal": "由各部門提出的問題辨識必要條件、待驗證事實、偏好及可取捨項目，形成可回答的決策點；安排必要查證與試作、比較方案，於權限內形成具體包裝定案或取得必要授權，記錄結論、責任及交付，避免把開會或列問題視為成果。",
       "initialAnger": 30,
       "status": "IMPLEMENTED",
@@ -258,7 +258,8 @@
             "堆疊",
             "裝箱與運輸成本"
           ]
-        }
+        },
+        "context": "量產導入期間的包裝定案障礙"
       },
       "initialMetrics": {
         "anger": 30,
@@ -267,7 +268,7 @@
         "confidence": 40
       },
       "implementation": {
-        "version": "1.4",
+        "version": "1.4.1",
         "path": "play-ch06.html",
         "validation": {
           "method": "bounded breadth-first exploration with equivalent V1.3 engine transitions; not exhaustive if capped",
@@ -296,7 +297,8 @@
           "extremeStrategy": {
             "result": "pressure",
             "steps": 16
-          }
+          },
+          "narrativeRevision": "V1.4.1 changes narrative and choice wording only; transition targets, effects, grants, time and thresholds unchanged."
         }
       }
     },
