@@ -4,7 +4,7 @@
   "title": "數據都有了，然後呢？",
   "version": "0.1",
   "date": "2026-12-11",
-  "status": "PROPOSED",
+  "status": "IMPLEMENTED",
   "background": "主管上星期例行會議交辦分析近六個月工廠生產表現及改善方向。玩家收集製造、品質、工程、生管資料，製作二十多頁表格圖表；例行會議上主管問：「所以，你從這些數字看到了什麼？」玩家逐一解釋數字，主管再問：「這些數字我自己也會看。我想知道的是，現在有什麼問題？接下來我們應該做什麼？」",
   "playerGoal": "星期五前，完成工廠生產表現分析報告。",
   "internalGoal": "釐清分析目的、驗證口徑與可比性、辨識趨勢及相互關係、區分已知事實與待驗證原因、量化影響、比較改善策略、形成明確結論與可執行建議及驗證安排。",
@@ -123,5 +123,49 @@
     "GAME-005",
     "GAME-006"
   ],
-  "note": "使用者確認核心問題；具體生產案例、數據、期限、選項及數值是待確認提案，尚未實作。"
+  "note": "使用者已確認製作；數據與策略估算為虛構教學設定，真人試玩待驗證。",
+  "implementation": {
+    "version": "1.7",
+    "path": "play-ch08.html",
+    "scenario": "chapter-08-scenario.json",
+    "validation": {
+      "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+      "testedRoutes": 6000,
+      "reachedNodes": 34,
+      "totalNodes": 34,
+      "choices": 110,
+      "outcomes": {
+        "win": 3626,
+        "conditional": 2299,
+        "anger": 73,
+        "both": 1,
+        "pressure": 1
+      },
+      "distinctReviews": {
+        "win": 1523,
+        "conditional": 2026,
+        "anger": 73,
+        "both": 1,
+        "pressure": 1
+      },
+      "qualifiedOpeningStrategyCombinations": [
+        "AA",
+        "AB",
+        "AC",
+        "BA",
+        "BB",
+        "BC",
+        "CA",
+        "CB",
+        "CC",
+        "DA",
+        "DB",
+        "DC"
+      ],
+      "extremeStrategy": {
+        "result": "anger",
+        "steps": 14
+      }
+    }
+  }
 }
