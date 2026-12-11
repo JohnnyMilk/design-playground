@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二章｜永遠等不到的回覆</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 02 · V1.0</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第二章｜永遠等不到的回覆</h1><p>上星期的例行專案會議上，主管當面交代你確認：能否在下週一啟用一套新的內部申請流程。技術窗口要確認系統設定與測試，專案窗口要確認上線時程，資源窗口要安排人力。你會後只寄了一封 Mail 給相關窗口，之後沒有主動追蹤。一週過去，技術窗口沒回信、專案窗口說還要確認、資源窗口則在等技術結果。今天的例行會議上，主管翻開上次的會議紀錄：「上星期請你確認的事情，現在有結果了嗎？」</p></div><section class="panel"><h2>任務目標</h2><p>取得可驗證的技術測試、上線時段與支援人力確認，正式交付；經授權縮減範圍也須實際驗收。</p><p>初始怒氣 35%。怒氣是失敗限制，不是工作目標。依事情處理順序完成必要成果；錯誤可能造成重工、時間及累積怒氣。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>永遠等不到的回覆</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">35%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.0 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER02 = {
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 02 · V1.1</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第二章｜永遠等不到的回覆</h1><p>上星期的例行專案會議上，主管當面交代你確認：能否在下週一啟用一套新的內部申請流程。技術窗口要確認系統設定與測試，專案窗口要確認上線時程，資源窗口要安排人力。你會後只寄了一封 Mail 給相關窗口，之後沒有主動追蹤。一週過去，技術窗口沒回信、專案窗口說還要確認、資源窗口則在等技術結果。今天的例行會議上，主管翻開上次的會議紀錄：「上星期請你確認的事情，現在有結果了嗎？」</p></div><section class="panel"><h2>任務目標</h2><p>取得可驗證的技術測試、上線時段與支援人力確認，正式交付；經授權縮減範圍也須實際驗收。</p><p>初始怒氣 35%。怒氣是失敗限制，不是工作目標。依事情處理順序完成必要成果；錯誤可能造成重工、時間及累積怒氣。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>永遠等不到的回覆</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">35%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.1 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER02 = {
   "num": "02",
   "title": "永遠等不到的回覆",
   "deadline": 1920,
@@ -33,7 +33,7 @@
           "text": "直接 Teams 通話，核對原會議需求、功能範圍與驗收條件。",
           "anger": 2,
           "minutes": 25,
-          "next": "dependency",
+          "next": "start_path1",
           "feedback": "已確認範圍與驗收條件。",
           "grant": [
             "scope"
@@ -44,7 +44,7 @@
           "text": "先找專案窗口核對週一使用需求，再與技術確認範圍。",
           "anger": 3,
           "minutes": 40,
-          "next": "dependency",
+          "next": "start_path2",
           "feedback": "從交付需求釐清技術範圍。",
           "grant": [
             "scope"
@@ -55,7 +55,7 @@
           "text": "補寄詳細問題清單，設定回覆期限，暫不直接聯繫。",
           "anger": 6,
           "minutes": 80,
-          "next": "start",
+          "next": "start_path3",
           "feedback": "仍有範圍疑問；需要直接確認。",
           "grant": [],
           "drop": []
@@ -64,11 +64,139 @@
           "text": "約三方短會，先同步範圍與各自需要的資訊。",
           "anger": 4,
           "minutes": 45,
-          "next": "dependency",
+          "next": "start_path4",
           "feedback": "會議取得共識及驗收條件。",
           "grant": [
             "scope"
           ],
+          "drop": []
+        }
+      ]
+    },
+    "start_path1": {
+      "title": "Teams 通話接通",
+      "scene": "技術窗口說原 Mail 沒寫清楚申請類型。你核對會議需求，取得驗收範圍。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "dependency",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "start_path2": {
+      "title": "從週一需求倒推",
+      "scene": "專案窗口說週一的使用情境必須先確認。你與技術窗口核對後，範圍清楚了。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "dependency",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "start_path3": {
+      "title": "第二封 Mail 仍有疑問",
+      "scene": "技術窗口回覆收到，但問測試範圍是什麼。寄件紀錄變多，答案仍不完整。",
+      "choices": [
+        {
+          "text": "直接通話確認範圍及驗收條件。",
+          "anger": 2,
+          "minutes": 25,
+          "next": "dependency",
+          "feedback": "已確認範圍與驗收條件。",
+          "grant": [
+            "scope"
+          ],
+          "drop": []
+        },
+        {
+          "text": "約三方短會，先釐清共同需求。",
+          "anger": 3,
+          "minutes": 40,
+          "next": "dependency",
+          "feedback": "從交付需求釐清技術範圍。",
+          "grant": [
+            "scope"
+          ],
+          "drop": []
+        },
+        {
+          "text": "再補一封 Mail，等待回覆。",
+          "anger": 6,
+          "minutes": 80,
+          "next": "start_path3_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "把回覆問題轉給主管等指示。",
+          "anger": 8,
+          "minutes": 80,
+          "next": "start_path3_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "start_path3_again": {
+      "title": "再次遇到阻礙｜第二封 Mail 仍有疑問",
+      "scene": "時間又過了一段。技術窗口回覆收到，但問測試範圍是什麼。寄件紀錄變多，答案仍不完整。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "直接通話確認範圍及驗收條件。",
+          "anger": 2,
+          "minutes": 25,
+          "next": "dependency",
+          "feedback": "已確認範圍與驗收條件。",
+          "grant": [
+            "scope"
+          ],
+          "drop": []
+        },
+        {
+          "text": "約三方短會，先釐清共同需求。",
+          "anger": 3,
+          "minutes": 40,
+          "next": "dependency",
+          "feedback": "從交付需求釐清技術範圍。",
+          "grant": [
+            "scope"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "start_path3",
+          "feedback": "再一次遇到相同障礙。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "start_path4": {
+      "title": "十分鐘短會",
+      "scene": "三方同步需求，確認應測試的功能與各窗口需要提供的證據。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "dependency",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
           "drop": []
         }
       ]
@@ -81,7 +209,7 @@
           "text": "平行確認授權負責人、測試工時、兩方可用時段。",
           "anger": 0,
           "minutes": 35,
-          "next": "authority",
+          "next": "dependency_path1",
           "feedback": "已掌握三方依賴及真正卡點。",
           "grant": [
             "dependencies"
@@ -92,7 +220,7 @@
           "text": "先與技術確認測試時間，再逐一安排另外兩方。",
           "anger": 4,
           "minutes": 70,
-          "next": "authority",
+          "next": "dependency_path2",
           "feedback": "串行協調可行，但耗時較多。",
           "grant": [
             "dependencies"
@@ -103,7 +231,7 @@
           "text": "先預約專案時段，測試與人力之後補。",
           "anger": 9,
           "minutes": 60,
-          "next": "dependency",
+          "next": "dependency_path3",
           "feedback": "暫訂時段與人力不相容，需要重排。",
           "grant": [],
           "drop": []
@@ -112,11 +240,139 @@
           "text": "請三方各自回覆可配合時間，再由你核對依賴。",
           "anger": 2,
           "minutes": 50,
-          "next": "authority",
+          "next": "dependency_path4",
           "feedback": "回覆經核對，依賴已確認。",
           "grant": [
             "dependencies"
           ],
+          "drop": []
+        }
+      ]
+    },
+    "dependency_path1": {
+      "title": "依賴關係浮現",
+      "scene": "你發現正式測試帳號、測試完成日及支援時段必須互相配合。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "authority",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "dependency_path2": {
+      "title": "逐一確認的代價",
+      "scene": "技術先給出工時，另外兩方再確認時段。安排可行，但等待較久。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "authority",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "dependency_path3": {
+      "title": "預約時段撞期",
+      "scene": "專案時段已暫訂，資源窗口卻表示人員當時無法配合；帳號授權也還沒完成。",
+      "choices": [
+        {
+          "text": "重新同步三方時段、授權及測試順序。",
+          "anger": 1,
+          "minutes": 35,
+          "next": "authority",
+          "feedback": "已掌握三方依賴及真正卡點。",
+          "grant": [
+            "dependencies"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先核對技術工時，再確認相容的人力安排。",
+          "anger": 4,
+          "minutes": 70,
+          "next": "authority",
+          "feedback": "串行協調可行，但耗時較多。",
+          "grant": [
+            "dependencies"
+          ],
+          "drop": []
+        },
+        {
+          "text": "保留原預約，請窗口自行解決。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "dependency_path3_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再向專案窗口催確認。",
+          "anger": 11,
+          "minutes": 60,
+          "next": "dependency_path3_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "dependency_path3_again": {
+      "title": "再次遇到阻礙｜預約時段撞期",
+      "scene": "時間又過了一段。專案時段已暫訂，資源窗口卻表示人員當時無法配合；帳號授權也還沒完成。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "重新同步三方時段、授權及測試順序。",
+          "anger": 1,
+          "minutes": 35,
+          "next": "authority",
+          "feedback": "已掌握三方依賴及真正卡點。",
+          "grant": [
+            "dependencies"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先核對技術工時，再確認相容的人力安排。",
+          "anger": 4,
+          "minutes": 70,
+          "next": "authority",
+          "feedback": "串行協調可行，但耗時較多。",
+          "grant": [
+            "dependencies"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "dependency_path3",
+          "feedback": "再一次遇到相同障礙。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "dependency_path4": {
+      "title": "三方回覆被整合",
+      "scene": "你逐項核對三方回覆，確認測試、授權與人力的先後依賴。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "authority",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
           "drop": []
         }
       ]
@@ -129,7 +385,7 @@
           "text": "申請正式授權，提出資源取捨並直接取得必要決策。",
           "anger": 2,
           "minutes": 60,
-          "next": "verify",
+          "next": "authority_path1",
           "feedback": "正式授權及人力時段已安排。",
           "grant": [
             "authority"
@@ -140,7 +396,7 @@
           "text": "與資源窗口協調替代時段，確認不影響其他承諾並取得帳號授權。",
           "anger": 0,
           "minutes": 90,
-          "next": "verify",
+          "next": "authority_path2",
           "feedback": "不需額外主管決策，已取得授權及資源。",
           "grant": [
             "authority"
@@ -151,7 +407,7 @@
           "text": "提出先試跑一種，取得主管正式同意及合法測試安排。",
           "anger": 4,
           "minutes": 55,
-          "next": "verify",
+          "next": "authority_path3",
           "feedback": "經授權縮減範圍，其餘功能不得列為完成。",
           "grant": [
             "authority"
@@ -162,8 +418,136 @@
           "text": "先等原測試人員有空，授權申請之後再提出。",
           "anger": 8,
           "minutes": 120,
-          "next": "authority",
+          "next": "authority_path4",
           "feedback": "等待沒有解決授權與時段問題。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "authority_path1": {
+      "title": "正式授權及決策",
+      "scene": "主管決定資源優先順序，正式帳號授權及測試人力均已安排。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "verify",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "authority_path2": {
+      "title": "找到替代時段",
+      "scene": "資源窗口找到不影響其他承諾的時段，你同步取得正式測試授權。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "verify",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "authority_path3": {
+      "title": "縮減範圍獲准",
+      "scene": "主管正式同意先試跑一種申請類型，其他功能不列為已完成；合法測試及支援安排已確認。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "verify",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "authority_path4": {
+      "title": "人有空，帳號還沒開",
+      "scene": "原測試人員終於有空，但正式帳號尚未授權，時段即將流失。",
+      "choices": [
+        {
+          "text": "立即完成正式授權及重新安排人力。",
+          "anger": 2,
+          "minutes": 60,
+          "next": "verify",
+          "feedback": "正式授權及人力時段已安排。",
+          "grant": [
+            "authority"
+          ],
+          "drop": []
+        },
+        {
+          "text": "協調替代時段，同步取得帳號授權。",
+          "anger": 2,
+          "minutes": 90,
+          "next": "verify",
+          "feedback": "不需額外主管決策，已取得授權及資源。",
+          "grant": [
+            "authority"
+          ],
+          "drop": []
+        },
+        {
+          "text": "繼續等待原人員與帳號都就緒。",
+          "anger": 8,
+          "minutes": 120,
+          "next": "authority_path4_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先保留時段，暫不申請授權。",
+          "anger": 10,
+          "minutes": 120,
+          "next": "authority_path4_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "authority_path4_again": {
+      "title": "再次遇到阻礙｜人有空，帳號還沒開",
+      "scene": "時間又過了一段。原測試人員終於有空，但正式帳號尚未授權，時段即將流失。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "立即完成正式授權及重新安排人力。",
+          "anger": 2,
+          "minutes": 60,
+          "next": "verify",
+          "feedback": "正式授權及人力時段已安排。",
+          "grant": [
+            "authority"
+          ],
+          "drop": []
+        },
+        {
+          "text": "協調替代時段，同步取得帳號授權。",
+          "anger": 2,
+          "minutes": 90,
+          "next": "verify",
+          "feedback": "不需額外主管決策，已取得授權及資源。",
+          "grant": [
+            "authority"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "authority_path4",
+          "feedback": "再一次遇到相同障礙。",
           "grant": [],
           "drop": []
         }
@@ -177,7 +561,7 @@
           "text": "執行完整約定測試，同步核對週一時段及支援人力。",
           "anger": 0,
           "minutes": 420,
-          "next": "deliver",
+          "next": "verify_path1",
           "feedback": "約定範圍測試通過，時段與人力已確認。",
           "grant": [
             "test",
@@ -190,7 +574,7 @@
           "text": "先完成測試，再逐一核對時段及人力並取得確認。",
           "anger": 3,
           "minutes": 480,
-          "next": "deliver",
+          "next": "verify_path2",
           "feedback": "全部準備確認完成，但耗時較多。",
           "grant": [
             "test",
@@ -203,7 +587,7 @@
           "text": "先以功能可行性回報完成，測試紀錄晚點再補。",
           "anger": 12,
           "minutes": 45,
-          "next": "verify",
+          "next": "verify_path3",
           "feedback": "功能可行不等於驗收，仍需實測。",
           "grant": [],
           "drop": []
@@ -212,12 +596,148 @@
           "text": "測試通過後只確認專案時段，未核對支援人員。",
           "anger": 5,
           "minutes": 360,
-          "next": "handoffPeople",
+          "next": "verify_path4",
           "feedback": "已有測試證據及上線時段，還缺人力確認。",
           "grant": [
             "test",
             "time"
           ],
+          "drop": []
+        }
+      ]
+    },
+    "verify_path1": {
+      "title": "測試與時段一致",
+      "scene": "約定範圍測試通過，專案窗口及資源窗口確認週一的相同範圍與支援。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "deliver",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verify_path2": {
+      "title": "逐項取得驗收證據",
+      "scene": "測試先完成，再逐一核對週一時段與支援人員，三項結果皆可核實。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "deliver",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verify_path3": {
+      "title": "可行不等於已驗收",
+      "scene": "主管問測試紀錄，技術窗口說目前只有可行性評估。尚無實際驗收證據。",
+      "choices": [
+        {
+          "text": "完成約定範圍測試，核對時段及人力。",
+          "anger": 1,
+          "minutes": 420,
+          "next": "deliver",
+          "feedback": "約定範圍測試通過，時段與人力已確認。",
+          "grant": [
+            "test",
+            "time",
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先完成合法測試，再逐一取得準備確認。",
+          "anger": 3,
+          "minutes": 480,
+          "next": "deliver",
+          "feedback": "全部準備確認完成，但耗時較多。",
+          "grant": [
+            "test",
+            "time",
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先沿用可行性結論等測試紀錄。",
+          "anger": 12,
+          "minutes": 45,
+          "next": "verify_path3_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請技術窗口先口頭保證。",
+          "anger": 14,
+          "minutes": 45,
+          "next": "verify_path3_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verify_path3_again": {
+      "title": "再次遇到阻礙｜可行不等於已驗收",
+      "scene": "時間又過了一段。主管問測試紀錄，技術窗口說目前只有可行性評估。尚無實際驗收證據。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "完成約定範圍測試，核對時段及人力。",
+          "anger": 1,
+          "minutes": 420,
+          "next": "deliver",
+          "feedback": "約定範圍測試通過，時段與人力已確認。",
+          "grant": [
+            "test",
+            "time",
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先完成合法測試，再逐一取得準備確認。",
+          "anger": 3,
+          "minutes": 480,
+          "next": "deliver",
+          "feedback": "全部準備確認完成，但耗時較多。",
+          "grant": [
+            "test",
+            "time",
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "verify_path3",
+          "feedback": "再一次遇到相同障礙。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verify_path4": {
+      "title": "測試過了，人力還沒確認",
+      "scene": "測試與專案時段已有證據，資源窗口尚未確認支援人員。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "handoffPeople",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
           "drop": []
         }
       ]
@@ -230,7 +750,7 @@
           "text": "直接確認支援人員與相同範圍、時段。",
           "anger": 2,
           "minutes": 30,
-          "next": "deliver",
+          "next": "handoffPeople_path1",
           "feedback": "人力確認完成。",
           "grant": [
             "people"
@@ -241,7 +761,7 @@
           "text": "先保留時段，再約資源窗口確認可用人員。",
           "anger": 4,
           "minutes": 60,
-          "next": "deliver",
+          "next": "handoffPeople_path2",
           "feedback": "人力與時段確認一致。",
           "grant": [
             "people"
@@ -252,7 +772,7 @@
           "text": "用先前口頭承諾當正式確認。",
           "anger": 8,
           "minutes": 30,
-          "next": "handoffPeople",
+          "next": "handoffPeople_path3",
           "feedback": "缺少可核實的支援安排。",
           "grant": [],
           "drop": []
@@ -261,11 +781,139 @@
           "text": "重新安排完整三方會議。",
           "anger": 5,
           "minutes": 80,
-          "next": "deliver",
+          "next": "handoffPeople_path4",
           "feedback": "重新同步後人力確認完成。",
           "grant": [
             "people"
           ],
+          "drop": []
+        }
+      ]
+    },
+    "handoffPeople_path1": {
+      "title": "支援人員確認",
+      "scene": "資源窗口核對測試範圍及時段，正式確認支援人力。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "deliver",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffPeople_path2": {
+      "title": "保留時段再補人",
+      "scene": "專案時段保留成功，資源窗口已確認能配合的支援人員。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "deliver",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffPeople_path3": {
+      "title": "口頭承諾失效",
+      "scene": "原本答應協助的人另有任務，先前口頭承諾無法作為正式安排。",
+      "choices": [
+        {
+          "text": "直接取得相同時段與範圍的人力確認。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "deliver",
+          "feedback": "人力確認完成。",
+          "grant": [
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "重新同步三方，正式確認支援安排。",
+          "anger": 4,
+          "minutes": 60,
+          "next": "deliver",
+          "feedback": "人力與時段確認一致。",
+          "grant": [
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "仍沿用原口頭承諾。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "handoffPeople_path3_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請專案窗口自己找人。",
+          "anger": 10,
+          "minutes": 30,
+          "next": "handoffPeople_path3_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffPeople_path3_again": {
+      "title": "再次遇到阻礙｜口頭承諾失效",
+      "scene": "時間又過了一段。原本答應協助的人另有任務，先前口頭承諾無法作為正式安排。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "直接取得相同時段與範圍的人力確認。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "deliver",
+          "feedback": "人力確認完成。",
+          "grant": [
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "重新同步三方，正式確認支援安排。",
+          "anger": 4,
+          "minutes": 60,
+          "next": "deliver",
+          "feedback": "人力與時段確認一致。",
+          "grant": [
+            "people"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "handoffPeople_path3",
+          "feedback": "再一次遇到相同障礙。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffPeople_path4": {
+      "title": "重新同步完成",
+      "scene": "短會中三方核對測試、時段及人員，支援缺口已補齊。",
+      "choices": [
+        {
+          "text": "依已確認的結果，進入下一項工作。",
+          "anger": 0,
+          "minutes": 1,
+          "next": "deliver",
+          "feedback": "工作依實際成果推進。",
+          "grant": [],
           "drop": []
         }
       ]
@@ -283,7 +931,8 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "ending": "主管取得測試證據、時段、人力及範圍限制，知道週一可以依何種範圍推進。"
         },
         {
           "text": "以簡短同步會議展示三方一致的準備結果。",
@@ -294,13 +943,14 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "ending": "三方共同展示一致的準備結果，主管確認已取得可執行結論。"
         },
         {
           "text": "把所有 Teams 討論及 Mail 轉交，未整理結論。",
           "anger": 7,
           "minutes": 25,
-          "next": "deliver",
+          "next": "deliver_path3",
           "feedback": "訊息未轉成可使用的結論。",
           "grant": [],
           "drop": []
@@ -309,8 +959,174 @@
           "text": "等下次例行會議才回報，不確認交付期限。",
           "anger": 6,
           "minutes": 90,
-          "next": "deliver",
+          "next": "deliver_path4",
           "feedback": "尚未交付，等待增加延誤。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "deliver_path3": {
+      "title": "訊息很多，結論在哪？",
+      "scene": "主管收到整串往返訊息，卻無法直接判斷週一能否開始。你仍需整合結果。",
+      "choices": [
+        {
+          "text": "整理三項已確認結果與範圍限制，正式交付。",
+          "anger": 1,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "完整確認結果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "用短會展示三方一致的結論。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "done",
+          "feedback": "完成交接及結果確認。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "再補轉寄測試紀錄，仍不整理結論。",
+          "anger": 7,
+          "minutes": 25,
+          "next": "deliver_path3_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請主管自行從討論中找答案。",
+          "anger": 9,
+          "minutes": 25,
+          "next": "deliver_path3_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "deliver_path3_again": {
+      "title": "再次遇到阻礙｜訊息很多，結論在哪？",
+      "scene": "時間又過了一段。主管收到整串往返訊息，卻無法直接判斷週一能否開始。你仍需整合結果。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "整理三項已確認結果與範圍限制，正式交付。",
+          "anger": 1,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "完整確認結果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "用短會展示三方一致的結論。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "done",
+          "feedback": "完成交接及結果確認。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "deliver_path3",
+          "feedback": "再一次遇到相同障礙。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "deliver_path4": {
+      "title": "下一次會議還沒到",
+      "scene": "週一準備工作需要現在的結論，等待下一次例會使交接延後。",
+      "choices": [
+        {
+          "text": "現在直接交付完整確認結果。",
+          "anger": 1,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "完整確認結果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排短會確認接收。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "done",
+          "feedback": "完成交接及結果確認。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "繼續等待例會。",
+          "anger": 6,
+          "minutes": 90,
+          "next": "deliver_path4_again",
+          "feedback": "未解除目前的工作障礙。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "只告知目前有結果，暫不交付。",
+          "anger": 8,
+          "minutes": 90,
+          "next": "deliver_path4_again",
+          "feedback": "問題仍未解決，時間持續流失。",
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "deliver_path4_again": {
+      "title": "再次遇到阻礙｜下一次會議還沒到",
+      "scene": "時間又過了一段。週一準備工作需要現在的結論，等待下一次例會使交接延後。先前已完成的成果仍保留，但目前的缺口尚未解決。",
+      "choices": [
+        {
+          "text": "現在直接交付完整確認結果。",
+          "anger": 1,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "完整確認結果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排短會確認接收。",
+          "anger": 2,
+          "minutes": 30,
+          "next": "done",
+          "feedback": "完成交接及結果確認。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "延續原做法，暫不處理剩餘缺口。",
+          "anger": 8,
+          "minutes": 30,
+          "next": "deliver_path4",
+          "feedback": "再一次遇到相同障礙。",
           "grant": [],
           "drop": []
         }
@@ -318,7 +1134,7 @@
     }
   },
   "id": "CH02",
-  "version": "1.0",
+  "version": "1.1",
   "status": "IMPLEMENTED",
   "initialAnger": 35,
   "openingTitle": "一週後的專案會議・09:00",
@@ -338,23 +1154,20 @@
   },
   "legacyVersion": "0.7.1",
   "validation": {
-    "method": "reachable unique states (stage, anger, time, evidence), not route count",
-    "states": 18639,
-    "winStates": 5689,
-    "lossStates": 586,
-    "highAngerWinStates": 2903,
-    "loopWinTransitions": 9190,
-    "stages": 6,
-    "loopNodes": 6,
-    "allPositiveStages": 2,
-    "terminalTypes": [
-      "anger",
-      "win"
-    ]
-  }
+    "method": "reachable unique states (stage, anger, time, evidence)",
+    "states": 86668,
+    "stages": 35,
+    "winStates": 15991,
+    "lossStates": 4624,
+    "highAngerWinStates": 9159,
+    "distinctNarrativeBranches": 29,
+    "mainStages": 6
+  },
+  "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
+  "endingText": "主管取得可核實的測試、上線時段與支援人力確認。你不再把寄出 Mail 當成完成，而是交付跨部門共同成果。"
 };
 window.CHAPTER_DATA=window.CHAPTER02;</script><script>(function(root){"use strict";
 function initial(data){return {stage:"start",anger:data.initialAnger,minutes:0,flags:[],history:[],result:null};}
 function step(data,state,index){if(state.result)throw Error("ended");const stage=data.stages[state.stage],c=stage.choices[index];if(!c)throw Error("invalid choice");const flags=new Set(state.flags);for(const f of c.drop||[])flags.delete(f);for(const f of c.grant||[])flags.add(f);const anger=Math.max(0,Math.min(100,state.anger+c.anger));const minutes=state.minutes+c.minutes;let next=c.next,result=null;const all=data.required.every(f=>flags.has(f));if(anger>=100)result="anger";else if(minutes>data.deadline)result="deadline";else if(next==="done"){if(!all)throw Error("incomplete win");result="win";}const history=[...state.history,{stage:state.stage,choice:c.text,delta:anger-state.anger,anger,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next}];return {stage:next,anger,minutes,flags:[...flags],history,result};}
 root.TaskEngine={initial,step};
-})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine;let state;const fmt=m=>Math.floor(m/60)+"小時"+String(m%60).padStart(2,"0")+"分";function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;render();window.scrollTo(0,0)}function render(){const a=state.anger;$("anger").textContent=a+"%";$("fill").style.width=a+"%";$("bar").setAttribute("aria-valuenow",a);$("meter").style.setProperty("--heat",a>=80?"#ff6e65":a>=60?"#ff8d66":a>=40?"#f6a04d":"#eeb05a");$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+" / "+data.required.length+" 項已取得";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes)+"｜"+(h.delta>0?"+":"")+h.delta+"百分點 → "+h.anger+"%";const sm=document.createElement("small");sm.textContent=h.feedback;li.append(sm);$("history").append(li)}if(state.result){$("decision").hidden=true;$("result").hidden=false;$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE":"GAME OVER";$("resultTitle").textContent=state.result==="win"?"任務已完成":state.result==="anger"?"主管已終止你的處理權":"超出本關處理時限";$("resultText").textContent=state.result==="win"?data.mission:"尚未完成所有必要成果，或已超出遊戲限制。";$("lesson").textContent="最終怒氣 "+a+"%｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。怒氣不作為成功評分。";$("historyBox").open=true;$("resultTitle").focus();return}const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{state=E.step(data,state,i);$("feedback").textContent=state.history.at(-1).feedback;$("feedback").hidden=false;render()};$("options").append(b)});$("title").focus({preventScroll:true})}$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine;let state;const fmt=m=>Math.floor(m/60)+"小時"+String(m%60).padStart(2,"0")+"分";function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;render();window.scrollTo(0,0)}function render(){const a=state.anger;$("anger").textContent=a+"%";$("fill").style.width=a+"%";$("bar").setAttribute("aria-valuenow",a);$("meter").style.setProperty("--heat",a>=80?"#ff6e65":a>=60?"#ff8d66":a>=40?"#f6a04d":"#eeb05a");$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+" / "+data.required.length+" 項已取得";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes)+"｜"+(h.delta>0?"+":"")+h.delta+"百分點 → "+h.anger+"%";const sm=document.createElement("small");sm.textContent=h.feedback;li.append(sm);$("history").append(li)}if(state.result){$("decision").hidden=true;$("result").hidden=false;$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE":"GAME OVER";$("resultTitle").textContent=state.result==="win"?"任務已完成":state.result==="anger"?"主管已終止你的處理權":"超出本關處理時限";$("resultText").textContent=state.result==="win"?data.endingText:"尚未完成所有必要成果，或已超出遊戲限制。";$("lesson").textContent="最終怒氣 "+a+"%｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。怒氣不作為成功評分。";$("historyBox").open=true;$("resultTitle").focus();return}const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render()};$("options").append(b)});$("title").focus({preventScroll:true})}$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
