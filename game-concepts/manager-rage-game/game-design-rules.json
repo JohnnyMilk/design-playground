@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6",
   "date": "2026-12-11",
   "status": "CONFIRMED",
   "scope": "全章節及共用引擎",
@@ -638,6 +638,37 @@
         ],
         "engine": "task-engine.js",
         "scope": "共用 ending 評語函式；原始劇情、選項、初始數值、時間及通關判定不變。"
+      }
+    },
+    {
+      "id": "GAME-006",
+      "status": "CONFIRMED",
+      "date": "2026-12-11",
+      "title": "章節專屬評語與個人決策回顧",
+      "principle": "結局須同時呈現結果標題、章節專屬評語及依實際決策歷史組成的個人回顧；同一結局可因路徑不同得到不同評語。保留全程工作紀錄、實際後果、四項指標前後值與增減、耗時與成果變動。結局關鍵決策須可定位到工作紀錄，不推測未發生的行為。",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "version": "1.6",
+        "chapters": [
+          "CH01",
+          "CH02",
+          "CH03",
+          "CH04",
+          "CH05",
+          "CH06",
+          "CH07"
+        ],
+        "files": [
+          "task-engine.js",
+          "review-profiles.js",
+          "decision-review.js"
+        ],
+        "coverage": {
+          "choices": 797,
+          "seededPlaythroughs": 7000,
+          "method": "actual JavaScript engine and review executed; each chapter 1000 seeded terminal paths; verified history length, actual choice references and delta conservation; script syntax checks; not exhaustive nor real browser test"
+        },
+        "selection": "優先選取未達標指標的最大實際損耗、超時末次決策、重複阻礙、有效成果及終止決策；並依時間排序。使用原本每一選項的專屬後果，不新增虛構行為。原通關判定不變。"
       }
     }
   ],
