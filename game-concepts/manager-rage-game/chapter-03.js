@@ -71,14 +71,45 @@ window.CHAPTER03 = {
     },
     "start_path1": {
       "title": "三人實際操作",
-      "scene": "小 A 示範舊流程，小 B 指出新版缺少單位欄位，小 C 不知道生效日。你找到具體障礙。",
+      "scene": "小 A 示範舊流程，小 B 指出新版缺少單位欄位，小 C 不知道生效日。你找到具體障礙。\n\n新版缺必要數量單位，且欄位提示、生效方式不清楚。必須避免正常作業中斷。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "補必要欄位與提示，保留經核准的安全切換方式。",
+          "anger": 1,
+          "minutes": 100,
+          "next": "repair_path1",
+          "feedback": "新版可進入試用。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
           "anger": 0,
-          "minutes": 1,
-          "next": "repair",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 120,
+          "next": "repair_path2",
+          "feedback": "使用者參與修正，必要欄位完整。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先補充操作文件，暫不修改表單。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "repair_path3",
+          "feedback": "必要欄位仍缺，現場仍需補查。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先要求全員切換，再依使用回饋修正。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "repair_path4",
+          "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
           "drop": []
         }
@@ -86,14 +117,45 @@ window.CHAPTER03 = {
     },
     "start_path2": {
       "title": "表單差異被找出",
-      "scene": "新舊表單比較後，你請三人示範，確認缺欄位與交接資訊不足。",
+      "scene": "新舊表單比較後，你請三人示範，確認缺欄位與交接資訊不足。\n\n新版缺必要數量單位，且欄位提示、生效方式不清楚。必須避免正常作業中斷。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "補必要欄位與提示，保留經核准的安全切換方式。",
+          "anger": 1,
+          "minutes": 100,
+          "next": "repair_path1",
+          "feedback": "新版可進入試用。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
           "anger": 0,
-          "minutes": 1,
-          "next": "repair",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 120,
+          "next": "repair_path2",
+          "feedback": "使用者參與修正，必要欄位完整。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先補充操作文件，暫不修改表單。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "repair_path3",
+          "feedback": "必要欄位仍缺，現場仍需補查。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先要求全員切換，再依使用回饋修正。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "repair_path4",
+          "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
           "drop": []
         }
@@ -184,14 +246,45 @@ window.CHAPTER03 = {
     },
     "start_path4": {
       "title": "小 B 的錯誤範例",
-      "scene": "小 B 提供具體錯誤紀錄，你再向小 A、小 C 核實，確認流程及交接缺陷。",
+      "scene": "小 B 提供具體錯誤紀錄，你再向小 A、小 C 核實，確認流程及交接缺陷。\n\n新版缺必要數量單位，且欄位提示、生效方式不清楚。必須避免正常作業中斷。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "補必要欄位與提示，保留經核准的安全切換方式。",
+          "anger": 1,
+          "minutes": 100,
+          "next": "repair_path1",
+          "feedback": "新版可進入試用。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
           "anger": 0,
-          "minutes": 1,
-          "next": "repair",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 120,
+          "next": "repair_path2",
+          "feedback": "使用者參與修正，必要欄位完整。",
+          "grant": [
+            "repair"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先補充操作文件，暫不修改表單。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "repair_path3",
+          "feedback": "必要欄位仍缺，現場仍需補查。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先要求全員切換，再依使用回饋修正。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "repair_path4",
+          "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
           "drop": []
         }
@@ -245,14 +338,45 @@ window.CHAPTER03 = {
     },
     "repair_path1": {
       "title": "新版欄位補齊",
-      "scene": "必要單位欄位及提示已修正，安全切換方式確認，可以進入試用。",
+      "scene": "必要單位欄位及提示已修正，安全切換方式確認，可以進入試用。\n\n修正版已備妥。不能把通知、出席或簽名當成實際會操作。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人各自完整操作一筆，你記錄結果與必要交接。",
           "anger": 0,
-          "minutes": 1,
-          "next": "adopt",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 90,
+          "next": "adopt_path1",
+          "feedback": "三人均能獨立正確操作。",
+          "grant": [
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排同事互相示範，最後三人各自實作驗收。",
+          "anger": 1,
+          "minutes": 120,
+          "next": "adopt_path2",
+          "feedback": "獨立操作證據完整。",
+          "grant": [
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "辦一次說明會並收集出席紀錄。",
+          "anger": 5,
+          "minutes": 60,
+          "next": "adopt_path3",
+          "feedback": "尚未確認實作能力。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先讓小 A、小 B 試跑，小 C 另約時段確認。",
+          "anger": 3,
+          "minutes": 80,
+          "next": "adopt_path4",
+          "feedback": "前兩人已試用，但完整採用仍未驗收。",
           "grant": [],
           "drop": []
         }
@@ -260,14 +384,45 @@ window.CHAPTER03 = {
     },
     "repair_path2": {
       "title": "使用者共同修正",
-      "scene": "小 A、小 B 試看修正版並指出提示問題，你修正後確認切換安排。",
+      "scene": "小 A、小 B 試看修正版並指出提示問題，你修正後確認切換安排。\n\n修正版已備妥。不能把通知、出席或簽名當成實際會操作。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人各自完整操作一筆，你記錄結果與必要交接。",
           "anger": 0,
-          "minutes": 1,
-          "next": "adopt",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 90,
+          "next": "adopt_path1",
+          "feedback": "三人均能獨立正確操作。",
+          "grant": [
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排同事互相示範，最後三人各自實作驗收。",
+          "anger": 1,
+          "minutes": 120,
+          "next": "adopt_path2",
+          "feedback": "獨立操作證據完整。",
+          "grant": [
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "辦一次說明會並收集出席紀錄。",
+          "anger": 5,
+          "minutes": 60,
+          "next": "adopt_path3",
+          "feedback": "尚未確認實作能力。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先讓小 A、小 B 試跑，小 C 另約時段確認。",
+          "anger": 3,
+          "minutes": 80,
+          "next": "adopt_path4",
+          "feedback": "前兩人已試用，但完整採用仍未驗收。",
           "grant": [],
           "drop": []
         }
@@ -487,30 +642,96 @@ window.CHAPTER03 = {
     },
     "adopt_path1": {
       "title": "三人都能獨立完成",
-      "scene": "三位同事各自操作成功，驗收紀錄及交接資訊已完整。",
+      "scene": "三位同事各自操作成功，驗收紀錄及交接資訊已完整。\n\n代表性各20筆資料：舊版平均12分鐘、錯誤4筆；新版平均13分鐘、錯誤1筆。品質改善，但速度變慢。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
-          "anger": 0,
-          "minutes": 1,
-          "next": "measure",
-          "feedback": "工作依實際成果推進。",
+          "text": "保留完整紀錄，觀察重複輸入的耗時，準備修正。",
+          "anger": 2,
+          "minutes": 90,
+          "next": "measure_path1",
+          "feedback": "前後數據已核對，找到重複輸入。",
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請同事分段記錄耗時，確認是否是必要控制或重工。",
+          "anger": 1,
+          "minutes": 120,
+          "next": "measure_path2",
+          "feedback": "比較基礎及瓶頸已確認。",
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先以錯誤率下降作為改善完成的證據。",
+          "anger": 12,
+          "minutes": 30,
+          "next": "measure_path3",
+          "feedback": "速度目標仍未達成，不能結案。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "增加一批量測，確認13分鐘是否具代表性。",
+          "anger": 4,
+          "minutes": 180,
+          "next": "measure_path4",
+          "feedback": "確認速度瓶頸不是偶發；數據完整。",
+          "grant": [
+            "measure"
+          ],
           "drop": []
         }
       ]
     },
     "adopt_path2": {
       "title": "示範後的獨立驗收",
-      "scene": "同事互相示範後各自完成一筆，沒有依賴他人代做。",
+      "scene": "同事互相示範後各自完成一筆，沒有依賴他人代做。\n\n代表性各20筆資料：舊版平均12分鐘、錯誤4筆；新版平均13分鐘、錯誤1筆。品質改善，但速度變慢。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
-          "anger": 0,
-          "minutes": 1,
-          "next": "measure",
-          "feedback": "工作依實際成果推進。",
+          "text": "保留完整紀錄，觀察重複輸入的耗時，準備修正。",
+          "anger": 2,
+          "minutes": 90,
+          "next": "measure_path1",
+          "feedback": "前後數據已核對，找到重複輸入。",
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請同事分段記錄耗時，確認是否是必要控制或重工。",
+          "anger": 1,
+          "minutes": 120,
+          "next": "measure_path2",
+          "feedback": "比較基礎及瓶頸已確認。",
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先以錯誤率下降作為改善完成的證據。",
+          "anger": 12,
+          "minutes": 30,
+          "next": "measure_path3",
+          "feedback": "速度目標仍未達成，不能結案。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "增加一批量測，確認13分鐘是否具代表性。",
+          "anger": 4,
+          "minutes": 180,
+          "next": "measure_path4",
+          "feedback": "確認速度瓶頸不是偶發；數據完整。",
+          "grant": [
+            "measure"
+          ],
           "drop": []
         }
       ]
@@ -731,14 +952,47 @@ window.CHAPTER03 = {
     },
     "measure_path1": {
       "title": "時間瓶頸浮現",
-      "scene": "品質改善但平均13分鐘。你保留完整數據，查到重複輸入造成額外耗時。",
+      "scene": "品質改善但平均13分鐘。你保留完整數據，查到重複輸入造成額外耗時。\n\n已確認重複輸入造成額外時間，不能移除必要品質控制。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "移除經確認非必要的重複輸入，重做三人操作與同類20筆驗證。",
           "anger": 0,
-          "minutes": 1,
-          "next": "improve",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 240,
+          "next": "improve_path1",
+          "feedback": "平均8分鐘、錯誤1筆，無新增積壓；三人仍可獨立操作。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
+          "anger": 2,
+          "minutes": 300,
+          "next": "improve_path2",
+          "feedback": "代表性驗證平均8分鐘、錯誤1筆，無新增積壓。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "只測最快的幾筆來證明速度提升。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "improve_path3",
+          "feedback": "取樣不具可比性，需要重新驗證。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
+          "anger": 5,
+          "minutes": 180,
+          "next": "improve_path4",
+          "feedback": "短期安排不等於原目標完成。",
           "grant": [],
           "drop": []
         }
@@ -746,14 +1000,47 @@ window.CHAPTER03 = {
     },
     "measure_path2": {
       "title": "分段計時找出重工",
-      "scene": "分段紀錄證明額外時間來自重複輸入，而非必要品質控制。",
+      "scene": "分段紀錄證明額外時間來自重複輸入，而非必要品質控制。\n\n已確認重複輸入造成額外時間，不能移除必要品質控制。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "移除經確認非必要的重複輸入，重做三人操作與同類20筆驗證。",
           "anger": 0,
-          "minutes": 1,
-          "next": "improve",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 240,
+          "next": "improve_path1",
+          "feedback": "平均8分鐘、錯誤1筆，無新增積壓；三人仍可獨立操作。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
+          "anger": 2,
+          "minutes": 300,
+          "next": "improve_path2",
+          "feedback": "代表性驗證平均8分鐘、錯誤1筆，無新增積壓。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "只測最快的幾筆來證明速度提升。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "improve_path3",
+          "feedback": "取樣不具可比性，需要重新驗證。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
+          "anger": 5,
+          "minutes": 180,
+          "next": "improve_path4",
+          "feedback": "短期安排不等於原目標完成。",
           "grant": [],
           "drop": []
         }
@@ -844,14 +1131,47 @@ window.CHAPTER03 = {
     },
     "measure_path4": {
       "title": "增加樣本後仍偏慢",
-      "scene": "第二輪確認13分鐘並非偶發，重複輸入確實是瓶頸。",
+      "scene": "第二輪確認13分鐘並非偶發，重複輸入確實是瓶頸。\n\n已確認重複輸入造成額外時間，不能移除必要品質控制。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "移除經確認非必要的重複輸入，重做三人操作與同類20筆驗證。",
           "anger": 0,
-          "minutes": 1,
-          "next": "improve",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 240,
+          "next": "improve_path1",
+          "feedback": "平均8分鐘、錯誤1筆，無新增積壓；三人仍可獨立操作。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
+          "anger": 2,
+          "minutes": 300,
+          "next": "improve_path2",
+          "feedback": "代表性驗證平均8分鐘、錯誤1筆，無新增積壓。",
+          "grant": [
+            "improve",
+            "adopt"
+          ],
+          "drop": []
+        },
+        {
+          "text": "只測最快的幾筆來證明速度提升。",
+          "anger": 10,
+          "minutes": 90,
+          "next": "improve_path3",
+          "feedback": "取樣不具可比性，需要重新驗證。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
+          "anger": 5,
+          "minutes": 180,
+          "next": "improve_path4",
+          "feedback": "短期安排不等於原目標完成。",
           "grant": [],
           "drop": []
         }
@@ -907,14 +1227,47 @@ window.CHAPTER03 = {
     },
     "improve_path1": {
       "title": "第二輪實測達標",
-      "scene": "移除非必要重複輸入後，三人仍能獨立操作；20筆平均8分鐘、錯誤1筆、無新增積壓。",
+      "scene": "移除非必要重複輸入後，三人仍能獨立操作；20筆平均8分鐘、錯誤1筆、無新增積壓。\n\n三人能獨立操作；同類各20筆前後比較平均12降至8分鐘、錯誤4降至1筆、無新增積壓。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "交付完整驗收紀錄、樣本限制及後續觀察安排。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 25,
+          "next": "done",
+          "feedback": "實際改善及交付完成。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。"
+        },
+        {
+          "text": "在例會展示前後數據和實際操作，確認接收與持續觀察。",
+          "anger": 0,
+          "minutes": 40,
+          "next": "done",
+          "feedback": "完整成果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。"
+        },
+        {
+          "text": "只報告時間縮短33%，不附品質及採用證據。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "驗收證據不完整。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一份漂亮的成果簡報，不先交付現有證據。",
+          "anger": 4,
+          "minutes": 60,
+          "next": "deliver_path4",
+          "feedback": "多做簡報尚未完成驗收交接。",
           "grant": [],
           "drop": []
         }
@@ -922,14 +1275,47 @@ window.CHAPTER03 = {
     },
     "improve_path2": {
       "title": "資訊帶入改善效率",
-      "scene": "保留必要控制後調整欄位帶入，完整重測得到8分鐘、1筆錯誤，沒有新增積壓。",
+      "scene": "保留必要控制後調整欄位帶入，完整重測得到8分鐘、1筆錯誤，沒有新增積壓。\n\n三人能獨立操作；同類各20筆前後比較平均12降至8分鐘、錯誤4降至1筆、無新增積壓。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "交付完整驗收紀錄、樣本限制及後續觀察安排。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 25,
+          "next": "done",
+          "feedback": "實際改善及交付完成。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。"
+        },
+        {
+          "text": "在例會展示前後數據和實際操作，確認接收與持續觀察。",
+          "anger": 0,
+          "minutes": 40,
+          "next": "done",
+          "feedback": "完整成果已交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。"
+        },
+        {
+          "text": "只報告時間縮短33%，不附品質及採用證據。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "驗收證據不完整。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一份漂亮的成果簡報，不先交付現有證據。",
+          "anger": 4,
+          "minutes": 60,
+          "next": "deliver_path4",
+          "feedback": "多做簡報尚未完成驗收交接。",
           "grant": [],
           "drop": []
         }
@@ -1340,14 +1726,20 @@ window.CHAPTER03 = {
   ],
   "legacyVersion": "0.8",
   "validation": {
-    "method": "reachable unique states (stage, anger, time, evidence)",
-    "states": 144891,
+    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+    "states": 59611,
     "stages": 38,
-    "winStates": 21359,
-    "lossStates": 8048,
-    "highAngerWinStates": 14082,
+    "winStates": 6548,
+    "lossStates": 2547,
+    "highAngerWinStates": 3597,
+    "terminal": {
+      "anger": 2547,
+      "win": 6548
+    },
+    "mainStages": 6,
     "distinctNarrativeBranches": 32,
-    "mainStages": 6
+    "mergedContinuationScenes": 12,
+    "unusedPhaseNodesRemoved": 0
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
   "endingText": "三位同事能獨立操作，平均時間由12降至8分鐘，錯誤由4降至1筆，無新增積壓。改善效果有實際驗收證據。"
