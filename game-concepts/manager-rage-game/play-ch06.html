@@ -1,0 +1,1758 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你會怎麼做？｜第六章｜討論了半天，沒有結論</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 06 · V1.4</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第六章｜討論了半天，沒有結論</h1><p>公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五前，完成新產品包裝設計定案。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>討論了半天，沒有結論</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.4 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER06 = {
+  "id": "CH06",
+  "num": "06",
+  "title": "討論了半天，沒有結論",
+  "version": "1.4",
+  "status": "IMPLEMENTED",
+  "initialAnger": 30,
+  "initialMetrics": {
+    "anger": 30,
+    "pressure": 40,
+    "collaboration": 48,
+    "confidence": 40
+  },
+  "deadline": 6240,
+  "timeLabel": "星期一09:00至星期五17:00（虛構情境）",
+  "openingTitle": "新產品包裝設計會議",
+  "opening": "公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」",
+  "playerGoal": "星期五前，完成新產品包裝設計定案。",
+  "mission": "由各部門提出的問題辨識必要條件、待驗證事實、偏好及可取捨項目，形成可回答的決策點；安排必要查證與試作、比較方案，於權限內形成具體包裝定案或取得必要授權，記錄結論、責任及交付，避免把開會或列問題視為成果。",
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
+  },
+  "confirmedRuleIds": [
+    "MGR-011",
+    "MGR-014",
+    "MGR-015",
+    "MGR-017",
+    "GAME-001",
+    "GAME-002",
+    "GAME-003",
+    "GAME-004"
+  ],
+  "evidence": {
+    "criteria": "共同決策條件",
+    "owners": "查證責任與期限",
+    "facts": "可比較的查證資料",
+    "decision": "明確設計方向及取捨",
+    "validated": "改良版完整驗證",
+    "deliver": "正式定案與交接"
+  },
+  "required": [
+    "criteria",
+    "owners",
+    "facts",
+    "decision",
+    "validated",
+    "deliver"
+  ],
+  "stages": {
+    "start": {
+      "title": "第四次會議，還要開嗎？",
+      "scene": "行銷想要質感，業務怕客戶不接受，製造問工時及機器，採購問價格，品質擔心皺褶、摔落與受潮，物流擔心堆疊。工程還在等結構圖。三款包裝各有人支持，會議紀錄倒是已經很厚。",
+      "choices": [
+        {
+          "text": "再請各單位完整說明疑慮，逐項討論，直到大家取得共識。",
+          "next": "meeting",
+          "minutes": 120,
+          "feedback": "第四次會議多了幾個問題，沒有形成決策。",
+          "effects": {
+            "anger": 7,
+            "pressure": 12,
+            "collaboration": -8,
+            "confidence": -3
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "將各單位問題分類，區分必須滿足的條件、待查證的事實及需要取捨的選項。",
+          "next": "criteria",
+          "minutes": 60,
+          "feedback": "不同意見被轉成可處理的議題。",
+          "effects": {
+            "anger": 1,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "整理三款外觀、成本與各單位意見，請主管選定。",
+          "next": "boss",
+          "minutes": 80,
+          "feedback": "主管問哪些問題需要他決定。",
+          "effects": {
+            "anger": 7,
+            "pressure": 8,
+            "collaboration": -8,
+            "confidence": -8
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先選一款有機會的方案安排打樣，請各單位依實際樣品提出問題。",
+          "next": "sample",
+          "minutes": 180,
+          "feedback": "拿到初步樣品，但各方使用不同標準評價。",
+          "effects": {
+            "anger": 3,
+            "pressure": 10,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "meeting": {
+      "title": "會議紀錄又長了三頁",
+      "scene": "行銷嫌 B 太普通，製造說 A 不好裝，業務希望保留 C。有人提議再增加兩款。會議室的時鐘比決策進度走得快。",
+      "choices": [
+        {
+          "text": "把各方問題整理成必要條件、待查證事項與可取捨偏好。",
+          "next": "criteria",
+          "minutes": 65,
+          "feedback": "會議終於有了明確議題。",
+          "effects": {
+            "anger": 2,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先投票選出大家最喜歡的一款。",
+          "next": "vote",
+          "minutes": 45,
+          "feedback": "投票有結果，但製造及品質疑慮未解。",
+          "effects": {
+            "anger": 13,
+            "pressure": 12,
+            "collaboration": -22,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請各單位再回去收集意見，下次會議討論。",
+          "next": "moremeeting",
+          "minutes": 160,
+          "feedback": "討論延後，沒有指定要取得哪些事實。",
+          "effects": {
+            "anger": 18,
+            "pressure": 20,
+            "collaboration": -15,
+            "confidence": -8
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "用初步樣品讓各方具體指出疑慮。",
+          "next": "sample",
+          "minutes": 150,
+          "feedback": "樣品使討論更具體，但仍缺共同標準。",
+          "effects": {
+            "anger": 3,
+            "pressure": 8,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "boss": {
+      "title": "主管不是包裝評審",
+      "scene": "主管看了三張渲染圖：「客戶能接受嗎？工廠做得出來嗎？運輸呢？這些要我猜嗎？」他同意處理超出預算或資源權限的決策，但不替各單位判定專業事實。",
+      "choices": [
+        {
+          "text": "先請各單位界定必要條件及查證責任，再整理需要授權的取捨。",
+          "next": "criteria",
+          "minutes": 70,
+          "feedback": "你把主管的問題轉成可回答的議題。",
+          "effects": {
+            "anger": 3,
+            "pressure": 2,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請主管先指定外觀，其餘問題之後解決。",
+          "next": "vote",
+          "minutes": 60,
+          "feedback": "有了偏好，卻沒有可行性結論。",
+          "effects": {
+            "anger": 18,
+            "pressure": 15,
+            "collaboration": -18,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "把三款樣品及現有設備資料拿來共同檢視。",
+          "next": "sample",
+          "minutes": 160,
+          "feedback": "樣品可用來確認未知事項。",
+          "effects": {
+            "anger": 4,
+            "pressure": 9,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "sample": {
+      "title": "樣品不是正式設計",
+      "scene": "A 的質感受到肯定，B 的組裝看似簡單，C 的折線很漂亮。製造問機器是否相容，品質問受潮後會怎樣。沒有測試，大家只能輪流說「我覺得」。",
+      "choices": [
+        {
+          "text": "把樣品疑慮轉成可測量的問題，再共同確認驗收條件。",
+          "next": "criteria",
+          "minutes": 75,
+          "feedback": "打樣成果被保留，討論轉成具體議題。",
+          "effects": {
+            "anger": 1,
+            "pressure": 2,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "以手工組裝成功認定量產沒問題。",
+          "next": "factorygap",
+          "minutes": 100,
+          "feedback": "現有機器試裝時卡住，手工可行不代表設備相容。",
+          "effects": {
+            "anger": 20,
+            "pressure": 20,
+            "collaboration": -12,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "讓業務先選客戶可能喜歡的外觀。",
+          "next": "vote",
+          "minutes": 60,
+          "feedback": "外觀偏好尚不能決定整體方案。",
+          "effects": {
+            "anger": 12,
+            "pressure": 10,
+            "collaboration": -15,
+            "confidence": -12
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "vote": {
+      "title": "票數贏了，盒子還沒過關",
+      "scene": "外觀投票有了第一名。品質窗口拿起盒子：「我們是要讓票數保護產品嗎？」製造也未確認工時及設備。",
+      "choices": [
+        {
+          "text": "保留偏好結果，但先建立必要條件與待查證問題。",
+          "next": "criteria",
+          "minutes": 70,
+          "feedback": "外觀意見成為可比較資料，不再代替驗證。",
+          "effects": {
+            "anger": 3,
+            "pressure": 4,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "要求少數反對單位配合多數決。",
+          "next": "moremeeting",
+          "minutes": 100,
+          "feedback": "各方開始保護自己的責任，必要限制仍未解除。",
+          "effects": {
+            "anger": 24,
+            "pressure": 18,
+            "collaboration": -30,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "改用實物打樣及試裝收集資訊。",
+          "next": "sample",
+          "minutes": 150,
+          "feedback": "各方可依實物提出具體問題。",
+          "effects": {
+            "anger": 5,
+            "pressure": 8,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "moremeeting": {
+      "title": "第五次會議的邀請已寄出",
+      "scene": "Teams 上新增兩張設計圖，採購再問一次目標價格。每個人都很忙，沒有人知道這場會議需要決定哪一件事。",
+      "choices": [
+        {
+          "text": "取消無明確議題的會議，逐項整理決策問題與查證窗口。",
+          "next": "criteria",
+          "minutes": 75,
+          "feedback": "會議回到有效議題。",
+          "effects": {
+            "anger": 4,
+            "pressure": 4,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先拿現有方案做初步樣品，整理限制。",
+          "next": "sample",
+          "minutes": 180,
+          "feedback": "樣品提供了可討論的實物。",
+          "effects": {
+            "anger": 5,
+            "pressure": 10,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "繼續增加參與者，等所有人都有共識。",
+          "next": "meeting",
+          "minutes": 150,
+          "feedback": "問題仍在累積，沒有下一步。",
+          "effects": {
+            "anger": 23,
+            "pressure": 24,
+            "collaboration": -25,
+            "confidence": -12
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "factorygap": {
+      "title": "機器不認識你的設計圖",
+      "scene": "手工樣品能裝起來，但現有封盒機無法穩定處理這個結構。工程提醒，修改機器需要正式評估。還沒有共同的成本、運輸與客戶條件。",
+      "choices": [
+        {
+          "text": "停止未核准試裝，保留問題紀錄，先確認各方限制及查證責任。",
+          "next": "criteria",
+          "minutes": 70,
+          "feedback": "設備問題成為明確待驗證事項。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先改用人工包裝，之後再計算成本。",
+          "next": "sample",
+          "minutes": 140,
+          "feedback": "人工方案可能可行，但工時及成本尚未確認。",
+          "effects": {
+            "anger": 15,
+            "pressure": 20,
+            "collaboration": -12,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請製造自行想辦法配合設計。",
+          "next": "moremeeting",
+          "minutes": 90,
+          "feedback": "製造拒絕在未評估條件下承諾。",
+          "effects": {
+            "anger": 24,
+            "pressure": 19,
+            "collaboration": -30,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "criteria": {
+      "title": "到底要決定什麼？",
+      "scene": "業務確認客戶接受簡潔或高質感外觀，但產品資訊與品牌識別不可缺。現有專案要求：單件包裝成本不超過22元、工時不超過35秒、現有設備可使用、按核准程序通過運輸保護驗證。超出預算或設備變更需正式授權。大家終於有可比較的條件。",
+      "choices": [
+        {
+          "text": "以必要條件和偏好建立比較表，指定各窗口查證客戶、製造、成本及物流品質資料。",
+          "next": "parallel",
+          "minutes": 100,
+          "feedback": "共同決策問題及責任已確認。",
+          "effects": {
+            "anger": 1,
+            "pressure": -8,
+            "collaboration": 35,
+            "confidence": 24
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先整理各方案的限制與未知事項，與各窗口確認查證期限。",
+          "next": "serial",
+          "minutes": 120,
+          "feedback": "共同條件與責任已確認。",
+          "effects": {
+            "anger": 2,
+            "pressure": -5,
+            "collaboration": 32,
+            "confidence": 24
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接用外觀及估價作綜合評分，其他要求等定案後處理。",
+          "next": "rank",
+          "minutes": 80,
+          "feedback": "評分表出爐，但硬性條件仍沒有證據。",
+          "effects": {
+            "anger": 15,
+            "pressure": 15,
+            "collaboration": -12,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請各部門自行判斷各自的方案是否合格，再彙整。",
+          "next": "silos",
+          "minutes": 100,
+          "feedback": "各方採用不同版本及假設，不能直接比較。",
+          "effects": {
+            "anger": 12,
+            "pressure": 13,
+            "collaboration": -24,
+            "confidence": -12
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "rank": {
+      "title": "分數很高，證據很少",
+      "scene": "A 的外觀分數最高，B 的估價最低，C 的創意分數最高。機器相容性及運輸測試欄位都是空白。總分算到小數點第二位，也無法填補空白。",
+      "choices": [
+        {
+          "text": "重新區分必要條件與偏好，確認共同查證項目及責任。",
+          "next": "parallel",
+          "minutes": 100,
+          "feedback": "決策依據與查證責任建立。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 30,
+            "confidence": 22
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先把三款未知事項及負責窗口列出，依序查證。",
+          "next": "serial",
+          "minutes": 120,
+          "feedback": "共同查證清單成立。",
+          "effects": {
+            "anger": 4,
+            "pressure": -4,
+            "collaboration": 28,
+            "confidence": 22
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "給未知項目平均分，先排出名次。",
+          "next": "silos",
+          "minutes": 90,
+          "feedback": "排名建立在假設上，各單位仍不接受。",
+          "effects": {
+            "anger": 20,
+            "pressure": 16,
+            "collaboration": -15,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "silos": {
+      "title": "七份答案，七種版本",
+      "scene": "製造測的是試作圖，採購估的是另一版材料，品質還沒有物流條件。大家各自交出了資料，卻不能放在同一張比較表上。",
+      "choices": [
+        {
+          "text": "統一三款樣品版本與查證條件，指定各方責任並平行執行。",
+          "next": "parallel",
+          "minutes": 110,
+          "feedback": "查證基準與責任對齊。",
+          "effects": {
+            "anger": 4,
+            "pressure": -5,
+            "collaboration": 34,
+            "confidence": 24
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先確立統一版本，再逐一安排驗證。",
+          "next": "serial",
+          "minutes": 130,
+          "feedback": "共同基準確立。",
+          "effects": {
+            "anger": 4,
+            "pressure": -4,
+            "collaboration": 28,
+            "confidence": 24
+          },
+          "grant": [
+            "criteria",
+            "owners"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請各部門自行解釋差異，等下次會議再整合。",
+          "next": "rank",
+          "minutes": 130,
+          "feedback": "比較基礎仍不一致。",
+          "effects": {
+            "anger": 22,
+            "pressure": 20,
+            "collaboration": -24,
+            "confidence": -16
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "parallel": {
+      "title": "把「我覺得」換成實測",
+      "scene": "各窗口已同意統一樣品版本。工程與製造可安排試裝、採購取得報價、品質與物流做核准的運輸驗證，業務確認客戶接受度。",
+      "choices": [
+        {
+          "text": "同步完成各方查證，核對樣品版本、報價及測試結果。",
+          "next": "results",
+          "minutes": 480,
+          "feedback": "取得可比較的製造、成本、客戶與運輸資料。",
+          "effects": {
+            "anger": 1,
+            "pressure": -12,
+            "collaboration": 20,
+            "confidence": 48
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先完成成本及設備試裝，再補齊客戶與運輸驗證。",
+          "next": "resultsAlt",
+          "minutes": 560,
+          "feedback": "完整資料取得，耗時較長。",
+          "effects": {
+            "anger": 2,
+            "pressure": -6,
+            "collaboration": 16,
+            "confidence": 48
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先取得價格與外觀回饋，其他測試留待定案後。",
+          "next": "missing",
+          "minutes": 150,
+          "feedback": "成本與偏好已知，品質及製造限制仍有缺口。",
+          "effects": {
+            "anger": 12,
+            "pressure": 16,
+            "collaboration": -8,
+            "confidence": -22
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先請品質確認運輸，工時與設備沿用估計。",
+          "next": "missingFactory",
+          "minutes": 220,
+          "feedback": "運輸資料已取得，工廠可行性尚未核實。",
+          "effects": {
+            "anger": 9,
+            "pressure": 12,
+            "collaboration": -8,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "serial": {
+      "title": "有些工作可以一起做",
+      "scene": "各窗口已確認共同查證條件。採購報價不必等品質測試完成；客戶回饋也不必等工廠試裝。你可以調整查證安排。",
+      "choices": [
+        {
+          "text": "改成平行查證，最後統一核對所有結果。",
+          "next": "results",
+          "minutes": 460,
+          "feedback": "完整證據已取得。",
+          "effects": {
+            "anger": 1,
+            "pressure": -10,
+            "collaboration": 20,
+            "confidence": 48
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "保留順序但確保各項資料完整且版本一致。",
+          "next": "resultsAlt",
+          "minutes": 600,
+          "feedback": "完整證據取得，時間成本較高。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 15,
+            "confidence": 48
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先完成外觀與報價，約定其他資料下週補。",
+          "next": "missing",
+          "minutes": 200,
+          "feedback": "仍缺必要製造及運輸資料。",
+          "effects": {
+            "anger": 13,
+            "pressure": 18,
+            "collaboration": -12,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "missing": {
+      "title": "便宜的盒子，昂貴的未知",
+      "scene": "採購的報價已取得，行銷也有偏好，但製造與品質指出，沒有正式工時、設備及運輸資料就不能定案。",
+      "choices": [
+        {
+          "text": "補做統一版本試裝、工時實測及運輸驗證，核對客戶回饋。",
+          "next": "results",
+          "minutes": 450,
+          "feedback": "缺口補齊，形成完整證據。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 16,
+            "confidence": 45
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "分工完成缺漏測試，統一版本後再比較。",
+          "next": "resultsAlt",
+          "minutes": 510,
+          "feedback": "完整資料取得。",
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 15,
+            "confidence": 45
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請製造與品質先簽名同意，再補實測。",
+          "next": "missingFactory",
+          "minutes": 90,
+          "feedback": "簽名不能替代實際製作與運輸驗證。",
+          "effects": {
+            "anger": 23,
+            "pressure": 20,
+            "collaboration": -22,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "missingFactory": {
+      "title": "工時估算遇到真實機器",
+      "scene": "工程指出現有設備對盒型有尺寸限制。即使運輸合格，量產仍可能需要額外工時或改機。成本與客戶資料也必須以同一版本核對。",
+      "choices": [
+        {
+          "text": "補齊設備試裝、工時、報價及客戶資料，確認完整測試結果。",
+          "next": "resultsAlt",
+          "minutes": 440,
+          "feedback": "取得完整可比較證據。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 16,
+            "confidence": 45
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排各窗口平行補證，整合相同版本的結果。",
+          "next": "results",
+          "minutes": 420,
+          "feedback": "證據缺口補齊。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 18,
+            "confidence": 45
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先把工時欄位填入預估值，等正式量產再修正。",
+          "next": "missing",
+          "minutes": 100,
+          "feedback": "估算不能代替必要驗證。",
+          "effects": {
+            "anger": 21,
+            "pressure": 19,
+            "collaboration": -15,
+            "confidence": -27
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "results": {
+      "title": "三款盒子，三種取捨",
+      "scene": "同一版樣品與核准測試條件下：A 每件24元、42秒、現有機器不相容，運輸驗證通過；B 每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 每件20元、31秒、設備相容，運輸驗證通過，但外觀需業務確認。A 可重新設計；B 可加強結構與防潮；C 可調整視覺。",
+      "choices": [
+        {
+          "text": "排除原版 A、B 的硬性缺口，以 C 為基礎調整視覺並確認客戶。",
+          "next": "routeC",
+          "minutes": 90,
+          "feedback": "形成以 C 為基礎的明確決策議題。",
+          "effects": {
+            "anger": 1,
+            "pressure": -5,
+            "collaboration": 18,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以 B 的成本及效率優勢為基礎，提出加強防護後的設計方向。",
+          "next": "routeB",
+          "minutes": 110,
+          "feedback": "形成以 B 改良為基礎的決策議題。",
+          "effects": {
+            "anger": 2,
+            "pressure": 5,
+            "collaboration": 20,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以 A 的品牌優勢為基礎，提出降成本及設備相容的重設方向。",
+          "next": "routeA",
+          "minutes": 130,
+          "feedback": "形成以 A 改良為基礎的決策議題。",
+          "effects": {
+            "anger": 3,
+            "pressure": 8,
+            "collaboration": 18,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "再讓各部門依個人偏好投票，先決定原版。",
+          "next": "reopen",
+          "minutes": 100,
+          "feedback": "會議重新回到喜好，硬性限制沒有消失。",
+          "effects": {
+            "anger": 18,
+            "pressure": 18,
+            "collaboration": -28,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "resultsAlt": {
+      "title": "資料齊了，別再回到感覺",
+      "scene": "同一版樣品與核准測試條件下：A 每件24元、42秒、現有機器不相容，運輸驗證通過；B 每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 每件20元、31秒、設備相容，運輸驗證通過，但外觀需業務確認。A 可重新設計；B 可加強結構與防潮；C 可調整視覺。",
+      "choices": [
+        {
+          "text": "以符合製造及運輸條件的 C 為基礎，處理客戶外觀回饋。",
+          "next": "routeC",
+          "minutes": 95,
+          "feedback": "形成 C 改良方向。",
+          "effects": {
+            "anger": 1,
+            "pressure": -5,
+            "collaboration": 18,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "比較 B 加強防護的成本與工時，決定進入改良驗證。",
+          "next": "routeB",
+          "minutes": 115,
+          "feedback": "形成 B 改良方向。",
+          "effects": {
+            "anger": 2,
+            "pressure": 5,
+            "collaboration": 20,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "評估 A 的結構簡化，保留品牌定位並改善設備相容性。",
+          "next": "routeA",
+          "minutes": 135,
+          "feedback": "形成 A 改良方向。",
+          "effects": {
+            "anger": 3,
+            "pressure": 8,
+            "collaboration": 18,
+            "confidence": 12
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請主管直接挑一款，將已知限制留給各部門處理。",
+          "next": "reopen",
+          "minutes": 100,
+          "feedback": "方案仍缺明確取捨及責任。",
+          "effects": {
+            "anger": 20,
+            "pressure": 18,
+            "collaboration": -24,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "reopen": {
+      "title": "有了數據，又回去投票",
+      "scene": "會議上所有人都看到了測試結果，卻開始爭論誰的方案比較重要。主管不要求大家喜歡同一個盒子，他需要可行的定案。",
+      "choices": [
+        {
+          "text": "以硬性條件排除不合格原版，選 C 作為改良方向。",
+          "next": "routeC",
+          "minutes": 80,
+          "feedback": "以可行條件收斂決策。",
+          "effects": {
+            "anger": 3,
+            "pressure": -3,
+            "collaboration": 16,
+            "confidence": 10
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "明確以 B 加強防護為方向，安排改良驗證。",
+          "next": "routeB",
+          "minutes": 100,
+          "feedback": "確定 B 的改良決策。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 18,
+            "confidence": 10
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以 A 的結構與成本重設為方向，確認必要查證。",
+          "next": "routeA",
+          "minutes": 120,
+          "feedback": "確定 A 的改良決策。",
+          "effects": {
+            "anger": 4,
+            "pressure": 8,
+            "collaboration": 16,
+            "confidence": 10
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "再要求所有單位統一喜好後才能定案。",
+          "next": "reopenAgain",
+          "minutes": 150,
+          "feedback": "不同偏好無法透過等待消失。",
+          "effects": {
+            "anger": 22,
+            "pressure": 23,
+            "collaboration": -30,
+            "confidence": -12
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "reopenAgain": {
+      "title": "共識不是全票通過",
+      "scene": "大家可以接受必要條件，但偏好仍有差異。新的會議邀請已經有人按了「暫定」。",
+      "choices": [
+        {
+          "text": "依客觀條件與權限確認 C 的設計方向。",
+          "next": "routeC",
+          "minutes": 80,
+          "feedback": "決策方向成立。",
+          "effects": {
+            "anger": 4,
+            "pressure": -3,
+            "collaboration": 15,
+            "confidence": 10
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依成本與效率優勢確認 B 改良方向。",
+          "next": "routeB",
+          "minutes": 100,
+          "feedback": "決策方向成立。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 15,
+            "confidence": 10
+          },
+          "grant": [
+            "decision"
+          ],
+          "drop": []
+        },
+        {
+          "text": "繼續等待所有人改變意見。",
+          "next": "reopen",
+          "minutes": 150,
+          "feedback": "偏好分歧仍在，時間繼續流失。",
+          "effects": {
+            "anger": 24,
+            "pressure": 25,
+            "collaboration": -26,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeA": {
+      "title": "質感型 A：保留質感，重做結構",
+      "scene": "工程提出簡化折疊結構、調整材料但保留品牌視覺。預估可降至21元、33秒，使用現有設備；改版後必須重新完成客戶、製造、成本及運輸驗證。",
+      "choices": [
+        {
+          "text": "核准範圍內完成改版打樣及全項重驗，核對正式報價。",
+          "next": "finalA",
+          "minutes": 480,
+          "feedback": "A 改良版實測21元、33秒、設備相容，客戶與運輸驗證通過。",
+          "effects": {
+            "anger": 1,
+            "pressure": -15,
+            "collaboration": 24,
+            "confidence": 45
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先核對工程試作與採購報價，再完成品質物流及業務驗證。",
+          "next": "finalA",
+          "minutes": 540,
+          "feedback": "A 改良版全部條件確認。",
+          "effects": {
+            "anger": 2,
+            "pressure": -10,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接以原 A 的運輸結果和改版預估工時定案。",
+          "next": "reviseA",
+          "minutes": 100,
+          "feedback": "版本不同，舊驗證不能直接套用。",
+          "effects": {
+            "anger": 19,
+            "pressure": 20,
+            "collaboration": -12,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeB": {
+      "title": "實用型 B：便宜不是省略防護",
+      "scene": "工程提出加強內襯及防潮設計。預估19元、29秒，仍可使用現有設備。改版需確認外觀、客戶、製造及完整運輸測試。",
+      "choices": [
+        {
+          "text": "完成改良打樣、工時及設備試裝、正式報價與全項運輸及客戶確認。",
+          "next": "finalB",
+          "minutes": 440,
+          "feedback": "B 改良版19元、29秒、設備相容，客戶與運輸驗證通過。",
+          "effects": {
+            "anger": 1,
+            "pressure": -16,
+            "collaboration": 24,
+            "confidence": 45
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先做受控小樣驗證，再完成同版完整驗證。",
+          "next": "finalB",
+          "minutes": 510,
+          "feedback": "B 改良版完整驗證通過。",
+          "effects": {
+            "anger": 2,
+            "pressure": -10,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "用較厚紙材直接定案，認為防護自然會改善。",
+          "next": "reviseB",
+          "minutes": 100,
+          "feedback": "材料改變不等於運輸驗證通過。",
+          "effects": {
+            "anger": 19,
+            "pressure": 20,
+            "collaboration": -12,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeC": {
+      "title": "創意型 C：好看也要客戶買單",
+      "scene": "C 原版已符合成本、工時、設備與運輸條件，但業務回饋希望視覺更清楚。設計提出調整印刷圖案、不改結構，預估20元、31秒。",
+      "choices": [
+        {
+          "text": "完成改版樣品客戶確認，核對同版正式報價、製造及運輸驗證。",
+          "next": "finalC",
+          "minutes": 400,
+          "feedback": "C 改良版20元、31秒、設備相容，客戶與運輸驗證通過。",
+          "effects": {
+            "anger": 1,
+            "pressure": -16,
+            "collaboration": 24,
+            "confidence": 45
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "由業務先確認視覺，再安排同版完整查證與定稿。",
+          "next": "finalC",
+          "minutes": 460,
+          "feedback": "C 改良版全部條件確認。",
+          "effects": {
+            "anger": 2,
+            "pressure": -10,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以原版運輸合格為由，直接使用未確認的新視覺稿。",
+          "next": "reviseC",
+          "minutes": 80,
+          "feedback": "客戶尚未確認，正式版本也未完成驗證。",
+          "effects": {
+            "anger": 17,
+            "pressure": 16,
+            "collaboration": -14,
+            "confidence": -24
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "reviseA": {
+      "title": "預估不是驗收",
+      "scene": "改版結構尚未取得正式測試及報價。 會議紀錄寫了「應該可以」，品質與製造問的是「已經確認了嗎？」",
+      "choices": [
+        {
+          "text": "補齊改良版全部必要驗證及正式報價。",
+          "next": "finalA",
+          "minutes": 460,
+          "feedback": "改良版完整驗證通過。",
+          "effects": {
+            "anger": 4,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "協調各方完成同版驗證並核對客戶接受度。",
+          "next": "finalA",
+          "minutes": 520,
+          "feedback": "取得正式改良版的完整證據。",
+          "effects": {
+            "anger": 4,
+            "pressure": -7,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先請各窗口口頭同意，正式測試之後再補。",
+          "next": "routeA",
+          "minutes": 90,
+          "feedback": "口頭同意未能消除缺口。",
+          "effects": {
+            "anger": 24,
+            "pressure": 23,
+            "collaboration": -25,
+            "confidence": -27
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "reviseB": {
+      "title": "預估不是驗收",
+      "scene": "加強材料的樣品尚未通過正式防潮及摔落驗證。 會議紀錄寫了「應該可以」，品質與製造問的是「已經確認了嗎？」",
+      "choices": [
+        {
+          "text": "補齊改良版全部必要驗證及正式報價。",
+          "next": "finalB",
+          "minutes": 420,
+          "feedback": "改良版完整驗證通過。",
+          "effects": {
+            "anger": 4,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "協調各方完成同版驗證並核對客戶接受度。",
+          "next": "finalB",
+          "minutes": 480,
+          "feedback": "取得正式改良版的完整證據。",
+          "effects": {
+            "anger": 4,
+            "pressure": -7,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先請各窗口口頭同意，正式測試之後再補。",
+          "next": "routeB",
+          "minutes": 90,
+          "feedback": "口頭同意未能消除缺口。",
+          "effects": {
+            "anger": 24,
+            "pressure": 23,
+            "collaboration": -25,
+            "confidence": -27
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "reviseC": {
+      "title": "預估不是驗收",
+      "scene": "新視覺尚未取得客戶確認與同版證據。 會議紀錄寫了「應該可以」，品質與製造問的是「已經確認了嗎？」",
+      "choices": [
+        {
+          "text": "補齊改良版全部必要驗證及正式報價。",
+          "next": "finalC",
+          "minutes": 380,
+          "feedback": "改良版完整驗證通過。",
+          "effects": {
+            "anger": 4,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "協調各方完成同版驗證並核對客戶接受度。",
+          "next": "finalC",
+          "minutes": 440,
+          "feedback": "取得正式改良版的完整證據。",
+          "effects": {
+            "anger": 4,
+            "pressure": -7,
+            "collaboration": 20,
+            "confidence": 43
+          },
+          "grant": [
+            "validated"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先請各窗口口頭同意，正式測試之後再補。",
+          "next": "routeC",
+          "minutes": 90,
+          "feedback": "口頭同意未能消除缺口。",
+          "effects": {
+            "anger": 24,
+            "pressure": 23,
+            "collaboration": -25,
+            "confidence": -27
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalA": {
+      "title": "方案 A 改良版可以定案",
+      "scene": "正式樣品 A 改良版：21元、33秒，現有設備相容，業務確認客戶接受，品質與物流的皺褶、耐摔、防潮及堆疊驗證通過。所有條件均有同一版本紀錄。現在需要正式結論與交接，而不是再選一次最好看的盒子。",
+      "choices": [
+        {
+          "text": "依授權完成正式定案，記錄選定版本、依據、責任及交付日期，確認各方接收。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "包裝設計正式定案並交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 20,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 A 改良版正式定案；21元、33秒，各方已取得同一版本。"
+        },
+        {
+          "text": "召開短決策會確認必要條件與剩餘取捨，形成正式定案及後續交付。",
+          "next": "done",
+          "minutes": 90,
+          "feedback": "決策會取得明確結論並完成交接。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 A 改良版正式定案，會議有結論、責任與日期。"
+        },
+        {
+          "text": "先發出樣品與會議紀錄，讓各部門自行決定下一步。",
+          "next": "handoffA",
+          "minutes": 80,
+          "feedback": "資料已發出，但正式版本及後續責任未確認。",
+          "effects": {
+            "anger": 14,
+            "pressure": 12,
+            "collaboration": -25,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffA": {
+      "title": "資料寄出去了，結論呢？",
+      "scene": "方案 A 改良版已通過必要驗證，但行銷問能否使用新稿，採購問何時下單，製造問正式版本在哪裡。大家又在等結論。",
+      "choices": [
+        {
+          "text": "確認正式定案權限、版本及後續分工，完成交接。",
+          "next": "done",
+          "minutes": 70,
+          "feedback": "正式結論已交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 A 改良版正式定案並交接。"
+        },
+        {
+          "text": "安排短會確認同一版本與責任日期，正式結案。",
+          "next": "done",
+          "minutes": 100,
+          "feedback": "各方收到同一正式結論。",
+          "effects": {
+            "anger": 3,
+            "pressure": -7,
+            "collaboration": 22,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 A 改良版完成定案。"
+        },
+        {
+          "text": "請各部門再提交一份意見，下次會議決定。",
+          "next": "finalA",
+          "minutes": 150,
+          "feedback": "必要驗證已完成，卻仍沒有正式決策。",
+          "effects": {
+            "anger": 22,
+            "pressure": 22,
+            "collaboration": -25,
+            "confidence": -14
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalB": {
+      "title": "方案 B 改良版可以定案",
+      "scene": "正式樣品 B 改良版：19元、29秒，現有設備相容，業務確認客戶接受，品質與物流的皺褶、耐摔、防潮及堆疊驗證通過。所有條件均有同一版本紀錄。現在需要正式結論與交接，而不是再選一次最好看的盒子。",
+      "choices": [
+        {
+          "text": "依授權完成正式定案，記錄選定版本、依據、責任及交付日期，確認各方接收。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "包裝設計正式定案並交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 20,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 B 改良版正式定案；19元、29秒，各方已取得同一版本。"
+        },
+        {
+          "text": "召開短決策會確認必要條件與剩餘取捨，形成正式定案及後續交付。",
+          "next": "done",
+          "minutes": 90,
+          "feedback": "決策會取得明確結論並完成交接。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 B 改良版正式定案，會議有結論、責任與日期。"
+        },
+        {
+          "text": "先發出樣品與會議紀錄，讓各部門自行決定下一步。",
+          "next": "handoffB",
+          "minutes": 80,
+          "feedback": "資料已發出，但正式版本及後續責任未確認。",
+          "effects": {
+            "anger": 14,
+            "pressure": 12,
+            "collaboration": -25,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffB": {
+      "title": "資料寄出去了，結論呢？",
+      "scene": "方案 B 改良版已通過必要驗證，但行銷問能否使用新稿，採購問何時下單，製造問正式版本在哪裡。大家又在等結論。",
+      "choices": [
+        {
+          "text": "確認正式定案權限、版本及後續分工，完成交接。",
+          "next": "done",
+          "minutes": 70,
+          "feedback": "正式結論已交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 B 改良版正式定案並交接。"
+        },
+        {
+          "text": "安排短會確認同一版本與責任日期，正式結案。",
+          "next": "done",
+          "minutes": 100,
+          "feedback": "各方收到同一正式結論。",
+          "effects": {
+            "anger": 3,
+            "pressure": -7,
+            "collaboration": 22,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 B 改良版完成定案。"
+        },
+        {
+          "text": "請各部門再提交一份意見，下次會議決定。",
+          "next": "finalB",
+          "minutes": 150,
+          "feedback": "必要驗證已完成，卻仍沒有正式決策。",
+          "effects": {
+            "anger": 22,
+            "pressure": 22,
+            "collaboration": -25,
+            "confidence": -14
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalC": {
+      "title": "方案 C 改良版可以定案",
+      "scene": "正式樣品 C 改良版：20元、31秒，現有設備相容，業務確認客戶接受，品質與物流的皺褶、耐摔、防潮及堆疊驗證通過。所有條件均有同一版本紀錄。現在需要正式結論與交接，而不是再選一次最好看的盒子。",
+      "choices": [
+        {
+          "text": "依授權完成正式定案，記錄選定版本、依據、責任及交付日期，確認各方接收。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "包裝設計正式定案並交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 20,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 C 改良版正式定案；20元、31秒，各方已取得同一版本。"
+        },
+        {
+          "text": "召開短決策會確認必要條件與剩餘取捨，形成正式定案及後續交付。",
+          "next": "done",
+          "minutes": 90,
+          "feedback": "決策會取得明確結論並完成交接。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 C 改良版正式定案，會議有結論、責任與日期。"
+        },
+        {
+          "text": "先發出樣品與會議紀錄，讓各部門自行決定下一步。",
+          "next": "handoffC",
+          "minutes": 80,
+          "feedback": "資料已發出，但正式版本及後續責任未確認。",
+          "effects": {
+            "anger": 14,
+            "pressure": 12,
+            "collaboration": -25,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffC": {
+      "title": "資料寄出去了，結論呢？",
+      "scene": "方案 C 改良版已通過必要驗證，但行銷問能否使用新稿，採購問何時下單，製造問正式版本在哪裡。大家又在等結論。",
+      "choices": [
+        {
+          "text": "確認正式定案權限、版本及後續分工，完成交接。",
+          "next": "done",
+          "minutes": 70,
+          "feedback": "正式結論已交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -8,
+            "collaboration": 18,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 C 改良版正式定案並交接。"
+        },
+        {
+          "text": "安排短會確認同一版本與責任日期，正式結案。",
+          "next": "done",
+          "minutes": 100,
+          "feedback": "各方收到同一正式結論。",
+          "effects": {
+            "anger": 3,
+            "pressure": -7,
+            "collaboration": 22,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "方案 C 改良版完成定案。"
+        },
+        {
+          "text": "請各部門再提交一份意見，下次會議決定。",
+          "next": "finalC",
+          "minutes": 150,
+          "feedback": "必要驗證已完成，卻仍沒有正式決策。",
+          "effects": {
+            "anger": 22,
+            "pressure": 22,
+            "collaboration": -25,
+            "confidence": -14
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    }
+  },
+  "endingText": "新產品包裝設計終於正式定案。各部門不必喜歡同一款外觀，但都能確認必要條件已滿足，並取得同一正式版本與後續責任。這次會議紀錄終於沒有「待下次會議進一步討論」。",
+  "note": "全部數字、價格、測試結果與授權條件均為虛構教學設定，非實際產品或品質規範。",
+  "validation": {
+    "method": "bounded breadth-first exploration with equivalent V1.3 engine transitions; not exhaustive if capped",
+    "testedStates": 120000,
+    "exhaustive": false,
+    "reachedNodes": 30,
+    "totalNodes": 30,
+    "outcomes": {
+      "win": 13550,
+      "conditional": 9217
+    },
+    "qualifiedOpeningAndDesignCombinations": [
+      "AA",
+      "AB",
+      "AC",
+      "BA",
+      "BB",
+      "BC",
+      "CA",
+      "CB",
+      "CC",
+      "DA",
+      "DB",
+      "DC"
+    ],
+    "extremeStrategy": {
+      "result": "pressure",
+      "steps": 16
+    }
+  }
+};
+window.CHAPTER_DATA=window.CHAPTER06;</script><script>(function(root){"use strict";
+const keys=["anger","pressure","collaboration","confidence"],clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+function change(x,r){if(!r)return x;return clamp(x+(r>0?Math.max(1,Math.round((100-x)*r/100)):-Math.max(1,Math.round(x*(-r)/100))));}
+function initial(d){return {stage:"start",...d.initialMetrics,minutes:0,flags:[],history:[],result:null,qualified:false,reasons:[]};}
+function assess(s){const reasons=[];if(s.collaboration<60)reasons.push("團隊協作值低於60%：你完成了這次任務，但團隊尚未具備共同承接下一個專案的條件。");if(s.confidence<80)reasons.push("成果可信度低於80%：主管尚無足夠信心再次交付專案給你。");return reasons;}
+function step(d,s,i){if(s.result)throw Error("ended");const c=d.stages[s.stage].choices[i];if(!c)throw Error("invalid choice");const flags=new Set(s.flags);for(const f of c.drop||[])flags.delete(f);const fresh=c.grant.filter(f=>!flags.has(f));for(const f of c.grant)flags.add(f);const metrics={},delta={};for(const k of keys){let r=c.effects[k];if(!fresh.length&&((k==="anger"||k==="pressure")?r<0:r>0))r=0;metrics[k]=change(s[k],r);delta[k]=metrics[k]-s[k];}const minutes=s.minutes+c.minutes;let result=null,reasons=[],qualified=false;if(metrics.anger>=100&&metrics.pressure>=100)result="both";else if(metrics.anger>=100)result="anger";else if(metrics.pressure>=100)result="pressure";else if(minutes>d.deadline)result="deadline";else if(c.next==="done"){if(!d.required.every(f=>flags.has(f)))throw Error("incomplete win");reasons=assess(metrics);qualified=!reasons.length;result=qualified?"win":"conditional";}const history=[...s.history,{stage:s.stage,choice:c.text,delta,metrics,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next:c.next}];return {stage:c.next,...metrics,minutes,flags:[...flags],history,result,qualified,reasons};}
+root.TaskEngine={initial,step,change,assess,keys};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine,keys=E.keys,names={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"};let state;
+const fmt=m=>Math.floor(m/60)+"時"+String(m%60).padStart(2,"0")+"分";
+function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;render();window.scrollTo(0,0)}
+function animate(k,d){const el=$("delta-"+k);el.textContent=d?(d>0?"+":"")+d:"";el.className="metric-delta";if(d){el.classList.add((k==="anger"||k==="pressure")?(d>0?"bad":"good"):(d>0?"good":"bad"));void el.offsetWidth;el.classList.add("pop");}}
+function render(previous){for(const k of keys){const v=state[k];$("num-"+k).textContent=v+"%";$("fill-"+k).style.width=v+"%";$("bar-"+k).setAttribute("aria-valuenow",v);if(previous)animate(k,v-previous[k]);else $("delta-"+k).textContent="";}
+$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+"/"+data.required.length;$("task-fill").style.width=(100*state.flags.length/data.required.length)+"%";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes);const sm=document.createElement("small");sm.textContent=h.feedback+"｜"+keys.map(k=>names[k]+(h.delta[k]>0?"+":"")+h.delta[k]+" → "+h.metrics[k]+"%").join(" · ");li.append(sm);$("history").append(li)}
+if(state.result){$("decision").hidden=true;$("result").hidden=false;const complete=state.result==="win"||state.result==="conditional";$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE · 完整通關":state.result==="conditional"?"MISSION COMPLETE · 有條件完成":"GAME OVER";$("resultTitle").textContent=({win:"任務完成，具備承接下一個專案的條件",conditional:"事情做完了，但還不能接下一個專案",anger:"主管收回專案處理權",pressure:"專案失控，已無法繼續",both:"失去信任，專案亦已失控",deadline:"超出任務期限"})[state.result];$("resultText").textContent=complete?data.endingText:({anger:"主管對你的處理方式已失去信任，決定改由其他人接手。",pressure:"累積的工作延誤、資源或品質風險已超出可控制範圍。",both:"工作風險與管理信任同時到達極限。",deadline:"即使仍有補救方法，約定的任務時限已經過去。"})[state.result];$("resultReasons").replaceChildren();for(const reason of state.reasons||[]){const li=document.createElement("li");li.textContent=reason;$("resultReasons").append(li)}if(state.result==="win"){const li=document.createElement("li");li.textContent="團隊協作達60%、成果可信度達80%，且全部必要任務成果已取得。";$("resultReasons").append(li)}$("lesson").textContent=keys.map(k=>names[k]+" "+state[k]+"%").join("｜")+"｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。數值不是總分，成果也不能靠分數代替。";$("resultTitle").focus({preventScroll:true});return}
+const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{const before=state;state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render(before);window.scrollTo({top:0,behavior:"auto"});};$("options").append(b)});$("title").focus({preventScroll:true})}
+$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
