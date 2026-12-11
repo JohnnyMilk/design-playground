@@ -1,8 +1,8 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "date": "2026-12-10",
   "status": "PROPOSED",
-  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至四章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
+  "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
   "editorial": "角色匿名，工作溝通使用 Mail、Teams、電話及會議；不含真實公司、人物、內部事件細節或開發工具。共用規則：實際解決事件且怒氣未達100%才通關。合理查證、回報與必要升級不受罰。 已確認 GAME-001：任務因果主線獨立於怒氣限制，依工作順序設計重工與完成條件，不以降怒氣為目標。 GAME-002：完整故事與因果分支。",
   "items": [
     {
@@ -85,14 +85,17 @@
       "background": "新產品從研發轉入正式量產。例行會議上，研發表示技術資料已移交，製造等待正式製程條件，品質尚有檢驗規格待確認，供應鏈等待正式生產計畫。各部門各有進度，整體卻無法確認何時可以正式量產。主管問：「所以現在到底還缺什麼？什麼時候可以量產？」",
       "goal": "釐清共同量產目標及必要條件，確認責任與依賴，解決跨部門交接缺口，完成約定範圍的量產準備驗證；不以個別部門完成率或日期承諾代替驗收。",
       "initialAnger": 40,
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "chapter": "CH05",
       "ruleIds": [
         "MGR-011",
         "MGR-013",
         "MGR-014",
         "MGR-015",
-        "MGR-017"
+        "MGR-016",
+        "MGR-017",
+        "GAME-001",
+        "GAME-002"
       ],
       "proposal": "chapter-05-proposal.json",
       "confirmedSpirit": {
@@ -102,6 +105,30 @@
           "MGR-017"
         ],
         "statement": "不是只把自己的事情做好，而是讓個人、部門的工作對齊共同目標。個別工作完成不代表共同目標達成；應理解任務目的、上下游相依關係與共同驗收條件，發現交接缺口時主動協調，在權限內提供支援並確認整體成果。"
+      },
+      "implementation": {
+        "version": "1.2",
+        "path": "play-ch05.html",
+        "validation": {
+          "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+          "states": 43924,
+          "stages": 24,
+          "winStates": 5339,
+          "lossStates": 2705,
+          "highAngerWinStates": 3133,
+          "terminal": {
+            "anger": 2705,
+            "win": 5339
+          },
+          "openingBranches": 4,
+          "firstSuccess": {
+            "A": true,
+            "B": true,
+            "C": true,
+            "D": true
+          },
+          "selfLoops": 0
+        }
       }
     },
     {
