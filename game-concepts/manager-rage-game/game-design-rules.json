@@ -28,7 +28,7 @@
       ],
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.4",
+        "version": "1.4.1",
         "engine": "task-engine.js",
         "chapters": [
           {
@@ -241,7 +241,8 @@
               "extremeStrategy": {
                 "result": "pressure",
                 "steps": 16
-              }
+              },
+              "narrativeRevision": "V1.4.1 changes narrative and choice wording only; transition targets, effects, grants, time and thresholds unchanged."
             }
           }
         ],
@@ -256,7 +257,7 @@
       "principle": "每章是完整故事，保留開場、人物、任務及核心教育精神；每個選項應帶來具體且不同的後續情境或結局。錯誤選項進入有因果的問題與補救分支，不以停留原題代替劇情。重工可以回到相容階段，但應交代新事件與累積後果。正向路徑可合流於相同工作狀態，避免無意義的繼續按鈕或過度複雜的支線。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.4",
+        "version": "1.4.1",
         "chapters": [
           "CH01",
           "CH02",
@@ -277,7 +278,7 @@
       "mobile": "雙欄兩列細條，數值變動短暫動畫，任務成果與故事選項優先；小螢幕長內容可捲動。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.4",
+        "version": "1.4.1",
         "chapters": [
           {
             "id": "CH01",
@@ -519,7 +520,8 @@
               "extremeStrategy": {
                 "result": "pressure",
                 "steps": 16
-              }
+              },
+              "narrativeRevision": "V1.4.1 changes narrative and choice wording only; transition targets, effects, grants, time and thresholds unchanged."
             }
           }
         ],
@@ -534,7 +536,7 @@
       "principle": "玩家開場只知道故事背景、實際交辦事項及已存在的期限；不預告數值門檻、通關條件、工作品質等級、解題步驟或驗收攻略。玩家透過決策後果與結局自行理解管理要求。完整內部規則與成果判定仍保留，結局照常說明未達標原因。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.4",
+        "version": "1.4.1",
         "chapters": [
           "CH01",
           "CH02",
