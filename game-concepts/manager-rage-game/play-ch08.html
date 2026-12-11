@@ -1,0 +1,2208 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你會怎麼做？｜第八章｜數據都有了，然後呢？</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}.review-section{border-top:1px solid #344553;padding-top:10px;margin-top:12px}.review-section h3{font-size:15px;margin:5px 0;color:#7be6d1}.review-section p{font-size:14px;line-height:1.65}.review-item{border:1px solid #344553;border-radius:8px;padding:9px;margin:7px 0;background:#15212c}.review-item strong{display:block;font-size:13px;color:#7be6d1}.review-item p{font-size:13px;margin:4px 0}.review-link{border:0;background:none;color:#7be6d1;text-decoration:underline;cursor:pointer;font-size:12px;padding:5px 0}.history li{padding:8px 0;scroll-margin-top:12px}.history li:target,.history li:focus{outline:2px solid #7be6d1;outline-offset:3px}.history small{display:block;white-space:pre-line}.review-cost strong{color:#f1c78d}.review-end strong{color:#f47765}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 08 · V1.7</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第八章｜數據都有了，然後呢？</h1><p>主管上星期例行會議交辦分析近六個月工廠生產表現及改善方向。玩家收集製造、品質、工程、生管資料，製作二十多頁表格圖表；例行會議上主管問：「所以，你從這些數字看到了什麼？」玩家逐一解釋數字，主管再問：「這些數字我自己也會看。我想知道的是，現在有什麼問題？接下來我們應該做什麼？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五前，完成工廠生產表現分析報告。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>數據都有了，然後呢？</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><div class="review-section"><h3>本章專屬評語</h3><p id="chapterReview"></p><h3>你的決策回顧</h3><p id="reviewSummary"></p><div id="reviewHighlights"></div><h3>下次可以怎麼做</h3><p id="reviewNext"></p><button type="button" class="secondary" id="showHistory">查看完整工作紀錄 ↓</button></div><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.7 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER08 = {
+  "id": "CH08",
+  "num": "08",
+  "title": "數據都有了，然後呢？",
+  "version": "1.7",
+  "status": "IMPLEMENTED",
+  "initialAnger": 30,
+  "initialMetrics": {
+    "anger": 30,
+    "pressure": 40,
+    "collaboration": 50,
+    "confidence": 35
+  },
+  "deadline": 6240,
+  "timeLabel": "星期一09:00至星期五17:00",
+  "openingTitle": "工廠生產表現分析",
+  "opening": "主管上星期例行會議交辦分析近六個月工廠生產表現及改善方向。玩家收集製造、品質、工程、生管資料，製作二十多頁表格圖表；例行會議上主管問：「所以，你從這些數字看到了什麼？」玩家逐一解釋數字，主管再問：「這些數字我自己也會看。我想知道的是，現在有什麼問題？接下來我們應該做什麼？」",
+  "playerGoal": "星期五前，完成工廠生產表現分析報告。",
+  "mission": "釐清分析目的、驗證口徑與可比性、辨識趨勢及相互關係、區分已知事實與待驗證原因、量化影響、比較改善策略、形成明確結論與可執行建議及驗證安排。",
+  "fictionalData": {
+    "note": "虛構教學數字，非真實工廠資料；幣別暫以元表示，首次良率與最終放行率不同，生產數量暫指總產出，投入工時含相關生產投入；後續需查證產品組合、統計口徑及工時構成，不從相關性直接推斷因果。",
+    "columns": [
+      "月份",
+      "生產數量",
+      "首次良率百分比",
+      "投入工時",
+      "單位製造成本"
+    ],
+    "rows": [
+      [
+        1,
+        10000,
+        98.5,
+        2000,
+        100
+      ],
+      [
+        2,
+        10500,
+        98.2,
+        2150,
+        102
+      ],
+      [
+        3,
+        11200,
+        97.8,
+        2400,
+        105
+      ],
+      [
+        4,
+        11800,
+        96.9,
+        2650,
+        109
+      ],
+      [
+        5,
+        12500,
+        96.2,
+        2950,
+        114
+      ],
+      [
+        6,
+        13000,
+        95.5,
+        3200,
+        120
+      ]
+    ],
+    "derived": {
+      "outputGrowthPercent": 30,
+      "laborGrowthPercent": 60,
+      "outputPerLaborHourStart": 5,
+      "outputPerLaborHourEnd": 4.0625,
+      "outputPerLaborHourChangePercent": -18.75,
+      "unitCostChangePercent": 20,
+      "firstPassYieldChangePercentagePoints": -3
+    }
+  },
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
+  },
+  "confirmedRuleIds": [
+    "MGR-011",
+    "MGR-012",
+    "MGR-014",
+    "MGR-016",
+    "MGR-017",
+    "GAME-001",
+    "GAME-002",
+    "GAME-003",
+    "GAME-004",
+    "GAME-005",
+    "GAME-006"
+  ],
+  "evidence": {
+    "purpose": "分析目的及可比口徑",
+    "trend": "趨勢與效率分析",
+    "cause": "損失來源查證",
+    "impact": "量化影響及改善機會",
+    "strategy": "策略優先順序與取捨",
+    "measure": "責任及驗證計畫",
+    "deliver": "分析結論正式交付"
+  },
+  "required": [
+    "purpose",
+    "trend",
+    "cause",
+    "impact",
+    "strategy",
+    "measure",
+    "deliver"
+  ],
+  "stages": {
+    "start": {
+      "title": "報告有二十四頁，結論在哪裡？",
+      "scene": "主管要了解近六個月的生產表現及改善方向。你手上有產量、首次良率、工時、單位成本資料，但各部門尚未共同確認統計口徑。報告有二十四頁，結論欄只有「持續追蹤」。",
+      "choices": [
+        {
+          "text": "將報告縮減為一頁，突出產量、良率、工時與成本的變化。",
+          "next": "summary",
+          "minutes": 90,
+          "feedback": "摘要縮短了，但尚未形成判斷。",
+          "effects": {
+            "anger": 5,
+            "pressure": 6,
+            "collaboration": -3,
+            "confidence": -5
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先確認主管需要支持的決策，再核對數據口徑，分析各指標的趨勢與關聯。",
+          "next": "scope",
+          "minutes": 45,
+          "feedback": "開始釐清分析要支持的決策。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "依現有數字判斷工時過高，直接建議製造部門降低人力投入。",
+          "next": "blame",
+          "minutes": 70,
+          "feedback": "製造反問工時增加究竟來自哪裡。",
+          "effects": {
+            "anger": 16,
+            "pressure": 14,
+            "collaboration": -22,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請各部門補充各自的數據分析與改善建議，再彙整成報告。",
+          "next": "department",
+          "minutes": 100,
+          "feedback": "取得各方意見的機會，但需統一分析基準。",
+          "effects": {
+            "anger": 2,
+            "pressure": 4,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "summary": {
+      "title": "一頁也可以沒有結論",
+      "scene": "你把二十四頁縮成一頁。主管看了十秒：「產量增加、良率下降，我看到了。所以是什麼問題？」",
+      "choices": [
+        {
+          "text": "確認決策需求及統計口徑，再分析指標之間的關係。",
+          "next": "scope",
+          "minutes": 50,
+          "feedback": "摘要轉為分析工作。",
+          "effects": {
+            "anger": 2,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再增加一張綜合儀表板，讓數字更容易看。",
+          "next": "charts",
+          "minutes": 100,
+          "feedback": "圖表更完整，決策問題仍沒答案。",
+          "effects": {
+            "anger": 15,
+            "pressure": 15,
+            "collaboration": -8,
+            "confidence": -12
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請各部門提出數字背後的原因及資料來源。",
+          "next": "department",
+          "minutes": 80,
+          "feedback": "開始收集可查證的原因資料。",
+          "effects": {
+            "anger": 3,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "charts": {
+      "title": "Excel 很努力，結論還在休假",
+      "scene": "報告從24頁變成38頁。主管問：「我們要改善哪裡？」你現在有更多圖，卻沒有共同口徑與原因證據。",
+      "choices": [
+        {
+          "text": "刪除不支持決策的圖，回到分析目的與資料口徑。",
+          "next": "scope",
+          "minutes": 60,
+          "feedback": "分析重新聚焦。",
+          "effects": {
+            "anger": 4,
+            "pressure": 4,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先請各窗口確認圖表背後的實際損失。",
+          "next": "department",
+          "minutes": 90,
+          "feedback": "有機會取得專業證據。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再補一份逐月數字說明。",
+          "next": "summary",
+          "minutes": 100,
+          "feedback": "重複描述數據，仍未產生結論。",
+          "effects": {
+            "anger": 23,
+            "pressure": 21,
+            "collaboration": -12,
+            "confidence": -16
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "blame": {
+      "title": "工時增加，不代表人員太多",
+      "scene": "製造指出工時含重工與等待，生管說產品組合可能改變。你尚未證明減少人力能解決問題，反而可能影響交付。",
+      "choices": [
+        {
+          "text": "撤回未經查證的減人建議，確認資料定義及分析目的。",
+          "next": "scope",
+          "minutes": 65,
+          "feedback": "避免以相關性直接推斷原因。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請各部門提供工時構成及可核對的原始資料。",
+          "next": "department",
+          "minutes": 90,
+          "feedback": "開始建立原因查證。",
+          "effects": {
+            "anger": 4,
+            "pressure": 6,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "堅持工時增加就是人力浪費，請製造自行減少投入。",
+          "next": "conflict",
+          "minutes": 85,
+          "feedback": "製造不接受缺乏證據的指責，合作受損。",
+          "effects": {
+            "anger": 25,
+            "pressure": 22,
+            "collaboration": -32,
+            "confidence": -26
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "conflict": {
+      "title": "數字變成了部門攻防",
+      "scene": "製造與工程各自提出反駁，品質提醒重工也會占用人力。你還沒有可比的資料，更沒有可執行的改善方案。",
+      "choices": [
+        {
+          "text": "與各窗口統一分析目的、分母與工時分類。",
+          "next": "scope",
+          "minutes": 70,
+          "feedback": "將爭議轉回可驗證問題。",
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "安排各窗口提供可追溯原始紀錄，再共同分析。",
+          "next": "department",
+          "minutes": 100,
+          "feedback": "恢復共同查證。",
+          "effects": {
+            "anger": 5,
+            "pressure": 6,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請主管裁定哪個部門應該負責成本上升。",
+          "next": "blame",
+          "minutes": 90,
+          "feedback": "責任爭論未解決原因問題。",
+          "effects": {
+            "anger": 26,
+            "pressure": 22,
+            "collaboration": -28,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "department": {
+      "title": "四個部門，四套解釋",
+      "scene": "製造談產量，品質談首次良率，工程談停機，生管談排程。資料各自有價值，但統計範圍及時間基準未統一。",
+      "choices": [
+        {
+          "text": "共同確認決策問題與可比口徑，由你整合分析。",
+          "next": "scope",
+          "minutes": 60,
+          "feedback": "各部門資訊轉化為共同分析。",
+          "effects": {
+            "anger": 1,
+            "pressure": 2,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "將各部門分析原封不動合併，請主管自己判讀。",
+          "next": "charts",
+          "minutes": 90,
+          "feedback": "報告增加，整體判斷仍缺失。",
+          "effects": {
+            "anger": 17,
+            "pressure": 14,
+            "collaboration": -18,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先接受製造的解釋，其他部門資料當附件。",
+          "next": "blame",
+          "minutes": 75,
+          "feedback": "單一觀點不足以支持整體策略。",
+          "effects": {
+            "anger": 15,
+            "pressure": 14,
+            "collaboration": -20,
+            "confidence": -16
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "scope": {
+      "title": "先問數字要回答什麼",
+      "scene": "主管需要判斷效率、品質與成本的變化及改善優先順序。各窗口確認同一工廠、同一產品族、總產出含首次不合格品，工時含直接製造、重工及等待；六個月產品組合與核算方式一致。首次良率不是最終放行率。",
+      "choices": [
+        {
+          "text": "核對原始資料、分母及口徑，建立共同分析基準。",
+          "next": "trend",
+          "minutes": 100,
+          "feedback": "分析目的與資料可比性已確認。",
+          "effects": {
+            "anger": 0,
+            "pressure": -8,
+            "collaboration": 33,
+            "confidence": 28
+          },
+          "grant": [
+            "purpose"
+          ],
+          "drop": []
+        },
+        {
+          "text": "由各窗口共同核對定義與來源，將一致資料交由你分析。",
+          "next": "trendAlt",
+          "minutes": 120,
+          "feedback": "共同分析基準建立。",
+          "effects": {
+            "anger": 1,
+            "pressure": -6,
+            "collaboration": 35,
+            "confidence": 26
+          },
+          "grant": [
+            "purpose"
+          ],
+          "drop": []
+        },
+        {
+          "text": "不核對口徑，直接以各部門原始總數比較。",
+          "next": "scopeGap",
+          "minutes": 80,
+          "feedback": "未確認的口徑使比較可能失真。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -10,
+            "confidence": -23
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "scopeGap": {
+      "title": "分母不一樣，結果也不一樣",
+      "scene": "品質指出首次合格數和最後放行數不能混用；工程提醒等待工時也被計入投入。你必須先統一資料定義。",
+      "choices": [
+        {
+          "text": "補查資料來源與統計口徑，建立一致基準。",
+          "next": "trendAlt",
+          "minutes": 110,
+          "feedback": "可比較資料已確認。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 26,
+            "confidence": 26
+          },
+          "grant": [
+            "purpose"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各窗口共同核對原始紀錄及分母。",
+          "next": "trend",
+          "minutes": 120,
+          "feedback": "分析基準修正。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 30,
+            "confidence": 28
+          },
+          "grant": [
+            "purpose"
+          ],
+          "drop": []
+        },
+        {
+          "text": "把差異列在備註，不再核對。",
+          "next": "scope",
+          "minutes": 80,
+          "feedback": "未解決的口徑問題造成重工。",
+          "effects": {
+            "anger": 22,
+            "pressure": 18,
+            "collaboration": -13,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "trend": {
+      "title": "數字變多，是不是表現變好？",
+      "scene": "六個月資料（月份／產量／首次良率／工時／單位成本）：\n1月 10,000／98.5%／2,000／100元\n2月 10,500／98.2%／2,150／102元\n3月 11,200／97.8%／2,400／105元\n4月 11,800／96.9%／2,650／109元\n5月 12,500／96.2%／2,950／114元\n6月 13,000／95.5%／3,200／120元",
+      "choices": [
+        {
+          "text": "計算每工時產出、各指標變化幅度及六個月趨勢，檢視彼此關聯。",
+          "next": "cause",
+          "minutes": 100,
+          "feedback": "辨識產量成長但效率、品質與成本同步惡化。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 36
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以一月為基準建立指數，再用效率與良率核對趨勢。",
+          "next": "causeAlt",
+          "minutes": 115,
+          "feedback": "以可比較指標辨識同一問題。",
+          "effects": {
+            "anger": 1,
+            "pressure": -7,
+            "collaboration": 13,
+            "confidence": 34
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以產量增加30%為主要成果，其他數字放附件。",
+          "next": "outputOnly",
+          "minutes": 70,
+          "feedback": "產量成長掩蓋效率與品質惡化。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -10,
+            "confidence": -24
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "把六個月平均值當成整體結論。",
+          "next": "average",
+          "minutes": 80,
+          "feedback": "平均值掩蓋持續惡化的方向。",
+          "effects": {
+            "anger": 15,
+            "pressure": 14,
+            "collaboration": -8,
+            "confidence": -22
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "trendAlt": {
+      "title": "數字變多，是不是表現變好？",
+      "scene": "六個月資料（月份／產量／首次良率／工時／單位成本）：\n1月 10,000／98.5%／2,000／100元\n2月 10,500／98.2%／2,150／102元\n3月 11,200／97.8%／2,400／105元\n4月 11,800／96.9%／2,650／109元\n5月 12,500／96.2%／2,950／114元\n6月 13,000／95.5%／3,200／120元",
+      "choices": [
+        {
+          "text": "計算每工時產出、各指標變化幅度及六個月趨勢，檢視彼此關聯。",
+          "next": "cause",
+          "minutes": 100,
+          "feedback": "辨識產量成長但效率、品質與成本同步惡化。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 36
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以一月為基準建立指數，再用效率與良率核對趨勢。",
+          "next": "causeAlt",
+          "minutes": 115,
+          "feedback": "以可比較指標辨識同一問題。",
+          "effects": {
+            "anger": 1,
+            "pressure": -7,
+            "collaboration": 13,
+            "confidence": 34
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以產量增加30%為主要成果，其他數字放附件。",
+          "next": "outputOnly",
+          "minutes": 70,
+          "feedback": "產量成長掩蓋效率與品質惡化。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -10,
+            "confidence": -24
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "把六個月平均值當成整體結論。",
+          "next": "average",
+          "minutes": 80,
+          "feedback": "平均值掩蓋持續惡化的方向。",
+          "effects": {
+            "anger": 15,
+            "pressure": 14,
+            "collaboration": -8,
+            "confidence": -22
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "outputOnly": {
+      "title": "多做三千件，多花一千二百工時",
+      "scene": "主管問：「產量增加30%，工時增加60%，這樣算是改善嗎？」你還沒有用分母衡量效率。",
+      "choices": [
+        {
+          "text": "補算每工時產出及品質成本趨勢，揭露整體表現。",
+          "next": "cause",
+          "minutes": 95,
+          "feedback": "趨勢與效率問題確認。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 10,
+            "confidence": 31
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "將各指標轉成同基準指數，辨識差異。",
+          "next": "causeAlt",
+          "minutes": 105,
+          "feedback": "可比趨勢建立。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 11,
+            "confidence": 30
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "堅持產量是主要績效，其他指標由各部門負責。",
+          "next": "average",
+          "minutes": 85,
+          "feedback": "整體營運判斷仍缺失。",
+          "effects": {
+            "anger": 24,
+            "pressure": 21,
+            "collaboration": -26,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "average": {
+      "title": "平均值很安靜，趨勢很吵",
+      "scene": "六個月平均良率並不能描述從98.5%降到95.5%的變化；成本也逐月上升。",
+      "choices": [
+        {
+          "text": "保留平均值作背景，補做逐月與單位效率分析。",
+          "next": "causeAlt",
+          "minutes": 105,
+          "feedback": "趨勢與指標關聯確認。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 10,
+            "confidence": 31
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以基準月份比較產量與工時增幅，並檢視良率成本。",
+          "next": "cause",
+          "minutes": 95,
+          "feedback": "有效辨識效率損失。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 11,
+            "confidence": 31
+          },
+          "grant": [
+            "trend"
+          ],
+          "drop": []
+        },
+        {
+          "text": "再製作更詳細的平均值分部門報告。",
+          "next": "outputOnly",
+          "minutes": 95,
+          "feedback": "分析仍停留於描述。",
+          "effects": {
+            "anger": 22,
+            "pressure": 21,
+            "collaboration": -12,
+            "confidence": -24
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "cause": {
+      "title": "有趨勢，不等於知道原因",
+      "scene": "產量+30%、工時+60%；每工時產出由5降至4.0625件（-18.75%），首次良率下降3個百分點，單位成本+20%。這些趨勢指出效率問題，但尚未證明原因。 工程懷疑停機，品質懷疑重工，製造懷疑換線等待。",
+      "choices": [
+        {
+          "text": "核對工時明細、重工紀錄及停機等待紀錄，確認分類互斥且可追溯。",
+          "next": "impact",
+          "minutes": 220,
+          "feedback": "取得可核對的效率損失構成。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 23,
+            "confidence": 39
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請各專業窗口平行驗證假設，再核對同一批次與工時紀錄。",
+          "next": "impactAlt",
+          "minutes": 240,
+          "feedback": "各方共同確認損失來源。",
+          "effects": {
+            "anger": 1,
+            "pressure": -10,
+            "collaboration": 27,
+            "confidence": 37
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接認定良率下降造成全部工時增加。",
+          "next": "assumption",
+          "minutes": 80,
+          "feedback": "相關性不能證明全部因果。",
+          "effects": {
+            "anger": 17,
+            "pressure": 15,
+            "collaboration": -14,
+            "confidence": -28
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "要求每個部門各自提出降成本比例，不查損失來源。",
+          "next": "generic",
+          "minutes": 90,
+          "feedback": "目標缺少可驗證的原因依據。",
+          "effects": {
+            "anger": 15,
+            "pressure": 16,
+            "collaboration": -22,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "causeAlt": {
+      "title": "有趨勢，不等於知道原因",
+      "scene": "產量+30%、工時+60%；每工時產出由5降至4.0625件（-18.75%），首次良率下降3個百分點，單位成本+20%。這些趨勢指出效率問題，但尚未證明原因。 工程懷疑停機，品質懷疑重工，製造懷疑換線等待。",
+      "choices": [
+        {
+          "text": "核對工時明細、重工紀錄及停機等待紀錄，確認分類互斥且可追溯。",
+          "next": "impact",
+          "minutes": 220,
+          "feedback": "取得可核對的效率損失構成。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 23,
+            "confidence": 39
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請各專業窗口平行驗證假設，再核對同一批次與工時紀錄。",
+          "next": "impactAlt",
+          "minutes": 240,
+          "feedback": "各方共同確認損失來源。",
+          "effects": {
+            "anger": 1,
+            "pressure": -10,
+            "collaboration": 27,
+            "confidence": 37
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接認定良率下降造成全部工時增加。",
+          "next": "assumption",
+          "minutes": 80,
+          "feedback": "相關性不能證明全部因果。",
+          "effects": {
+            "anger": 17,
+            "pressure": 15,
+            "collaboration": -14,
+            "confidence": -28
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "要求每個部門各自提出降成本比例，不查損失來源。",
+          "next": "generic",
+          "minutes": 90,
+          "feedback": "目標缺少可驗證的原因依據。",
+          "effects": {
+            "anger": 15,
+            "pressure": 16,
+            "collaboration": -22,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "assumption": {
+      "title": "相關，不是因果",
+      "scene": "品質紀錄顯示重工確有增加，但工程也有停機與換線等待。不能把所有效率下降都歸給品質。",
+      "choices": [
+        {
+          "text": "以互斥分類核對工時與原始紀錄，查證各類損失。",
+          "next": "impact",
+          "minutes": 210,
+          "feedback": "原因證據補齊。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 18,
+            "confidence": 34
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "邀請相關窗口共同核對批次及工時明細。",
+          "next": "impactAlt",
+          "minutes": 230,
+          "feedback": "取得可追溯的原因證據。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 23,
+            "confidence": 34
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "維持原判斷，請品質承擔全部改善。",
+          "next": "generic",
+          "minutes": 90,
+          "feedback": "錯誤歸因消耗合作及可信度。",
+          "effects": {
+            "anger": 24,
+            "pressure": 22,
+            "collaboration": -30,
+            "confidence": -30
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "generic": {
+      "title": "四句話可以用在任何部門",
+      "scene": "提升效率、降低成本、改善品質、強化管理。主管問：「具體是改善哪一項損失？要多少資源？」",
+      "choices": [
+        {
+          "text": "回到工時分類及原始紀錄，查證改善對象。",
+          "next": "impact",
+          "minutes": 220,
+          "feedback": "改善方向建立在事實上。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 19,
+            "confidence": 34
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "分工驗證各項損失，再共同確認原因。",
+          "next": "impactAlt",
+          "minutes": 240,
+          "feedback": "原因證據整合。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 34
+          },
+          "grant": [
+            "cause"
+          ],
+          "drop": []
+        },
+        {
+          "text": "要求各部門自行提出更積極的百分比。",
+          "next": "assumption",
+          "minutes": 100,
+          "feedback": "空泛目標仍缺因果依據。",
+          "effects": {
+            "anger": 23,
+            "pressure": 21,
+            "collaboration": -25,
+            "confidence": -22
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "impact": {
+      "title": "把問題量化成改善機會",
+      "scene": "6月13,000件若維持1月效率，基準需2,600工時；實際3,200，多600工時。經同口徑紀錄核對，超額工時可分為重工280、換線等待200、設備停機120，分類互斥且合計600。這是相對基準的損失分解，不代表全部都可立即消除，也不能直接等同全部成本差額。",
+      "choices": [
+        {
+          "text": "比較各損失占比、可改善幅度、資源與風險，建立策略優先順序。",
+          "next": "strategy",
+          "minutes": 100,
+          "feedback": "量化600工時及三類改善機會。",
+          "effects": {
+            "anger": 0,
+            "pressure": -8,
+            "collaboration": 17,
+            "confidence": 25
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各窗口共同估算可回收工時及實施限制，保留不確定性。",
+          "next": "strategyAlt",
+          "minutes": 115,
+          "feedback": "量化機會與限制。",
+          "effects": {
+            "anger": 1,
+            "pressure": -6,
+            "collaboration": 22,
+            "confidence": 24
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "把600工時全部當成可立即節省的人力。",
+          "next": "overclaim",
+          "minutes": 80,
+          "feedback": "基準差距不等於可立即節省的人力。",
+          "effects": {
+            "anger": 18,
+            "pressure": 17,
+            "collaboration": -18,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "impactAlt": {
+      "title": "把問題量化成改善機會",
+      "scene": "6月13,000件若維持1月效率，基準需2,600工時；實際3,200，多600工時。經同口徑紀錄核對，超額工時可分為重工280、換線等待200、設備停機120，分類互斥且合計600。這是相對基準的損失分解，不代表全部都可立即消除，也不能直接等同全部成本差額。",
+      "choices": [
+        {
+          "text": "比較各損失占比、可改善幅度、資源與風險，建立策略優先順序。",
+          "next": "strategy",
+          "minutes": 100,
+          "feedback": "量化600工時及三類改善機會。",
+          "effects": {
+            "anger": 0,
+            "pressure": -8,
+            "collaboration": 17,
+            "confidence": 25
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各窗口共同估算可回收工時及實施限制，保留不確定性。",
+          "next": "strategyAlt",
+          "minutes": 115,
+          "feedback": "量化機會與限制。",
+          "effects": {
+            "anger": 1,
+            "pressure": -6,
+            "collaboration": 22,
+            "confidence": 24
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "把600工時全部當成可立即節省的人力。",
+          "next": "overclaim",
+          "minutes": 80,
+          "feedback": "基準差距不等於可立即節省的人力。",
+          "effects": {
+            "anger": 18,
+            "pressure": 17,
+            "collaboration": -18,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "overclaim": {
+      "title": "理論差距不是現金",
+      "scene": "工程指出部分換線時間是必要的，品質也不能跳過必要檢驗。600工時是改善機會的上限，不是已實現的節省。",
+      "choices": [
+        {
+          "text": "分別評估可改善幅度、成本與必要限制。",
+          "next": "strategy",
+          "minutes": 100,
+          "feedback": "修正效益估算。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 14,
+            "confidence": 23
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "由各窗口共同估算可行方案與風險。",
+          "next": "strategyAlt",
+          "minutes": 120,
+          "feedback": "建立合理改善機會。",
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 18,
+            "confidence": 23
+          },
+          "grant": [
+            "impact"
+          ],
+          "drop": []
+        },
+        {
+          "text": "維持600工時全數節省的承諾。",
+          "next": "impactAlt",
+          "minutes": 95,
+          "feedback": "不切實際的承諾增加重工。",
+          "effects": {
+            "anger": 24,
+            "pressure": 24,
+            "collaboration": -22,
+            "confidence": -28
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "strategy": {
+      "title": "策略不是把所有改善都列進去",
+      "scene": "三個可先試行的策略：A 重工改善，預估減少280工時的30%＝84工時/月，需品質工程支援；B 換線準備改善，預估減少200的40%＝80工時/月，需生管與製造協作；C 先做停機預防，預估減少120的50%＝60工時/月，需設備維護支援。均為待驗證的估算，不能承諾已實現；本期資源只足以先試行一項。",
+      "choices": [
+        {
+          "text": "優先試行A，依84工時/月估算及品質改善機會提出資源需求。",
+          "next": "routeA",
+          "minutes": 85,
+          "feedback": "形成重工改善優先策略。",
+          "effects": {
+            "anger": 0,
+            "pressure": -5,
+            "collaboration": 20,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "優先試行B，考量80工時/月與可迅速協調的換線準備。",
+          "next": "routeB",
+          "minutes": 85,
+          "feedback": "形成換線準備優先策略。",
+          "effects": {
+            "anger": 0,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "優先試行C，考量設備風險及可安排的維護資源。",
+          "next": "routeC",
+          "minutes": 85,
+          "feedback": "形成停機預防優先策略。",
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 19,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "三項全部列為最高優先，要求各部門立即執行。",
+          "next": "priorityGap",
+          "minutes": 90,
+          "feedback": "有限資源沒有明確配置，策略無法落地。",
+          "effects": {
+            "anger": 18,
+            "pressure": 20,
+            "collaboration": -28,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "strategyAlt": {
+      "title": "策略不是把所有改善都列進去",
+      "scene": "三個可先試行的策略：A 重工改善，預估減少280工時的30%＝84工時/月，需品質工程支援；B 換線準備改善，預估減少200的40%＝80工時/月，需生管與製造協作；C 先做停機預防，預估減少120的50%＝60工時/月，需設備維護支援。均為待驗證的估算，不能承諾已實現；本期資源只足以先試行一項。",
+      "choices": [
+        {
+          "text": "優先試行A，依84工時/月估算及品質改善機會提出資源需求。",
+          "next": "routeA",
+          "minutes": 85,
+          "feedback": "形成重工改善優先策略。",
+          "effects": {
+            "anger": 0,
+            "pressure": -5,
+            "collaboration": 20,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "優先試行B，考量80工時/月與可迅速協調的換線準備。",
+          "next": "routeB",
+          "minutes": 85,
+          "feedback": "形成換線準備優先策略。",
+          "effects": {
+            "anger": 0,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "優先試行C，考量設備風險及可安排的維護資源。",
+          "next": "routeC",
+          "minutes": 85,
+          "feedback": "形成停機預防優先策略。",
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 19,
+            "confidence": 18
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "三項全部列為最高優先，要求各部門立即執行。",
+          "next": "priorityGap",
+          "minutes": 90,
+          "feedback": "有限資源沒有明確配置，策略無法落地。",
+          "effects": {
+            "anger": 18,
+            "pressure": 20,
+            "collaboration": -28,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "priorityGap": {
+      "title": "全部第一，等於沒有第一",
+      "scene": "各部門只有一組改善支援資源。沒有優先順序，三項方案都可能停在排程表。",
+      "choices": [
+        {
+          "text": "先選重工改善，保留其餘兩項及啟動條件。",
+          "next": "routeA",
+          "minutes": 80,
+          "feedback": "明確優先策略。",
+          "effects": {
+            "anger": 3,
+            "pressure": -3,
+            "collaboration": 17,
+            "confidence": 16
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先選換線準備，明列資源與其餘方案。",
+          "next": "routeB",
+          "minutes": 80,
+          "feedback": "明確優先策略。",
+          "effects": {
+            "anger": 3,
+            "pressure": -3,
+            "collaboration": 18,
+            "confidence": 16
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先選設備停機預防，交代資源及風險取捨。",
+          "next": "routeC",
+          "minutes": 80,
+          "feedback": "明確優先策略。",
+          "effects": {
+            "anger": 3,
+            "pressure": -3,
+            "collaboration": 16,
+            "confidence": 16
+          },
+          "grant": [
+            "strategy"
+          ],
+          "drop": []
+        },
+        {
+          "text": "要求所有部門自行找資源，維持三項同時最高優先。",
+          "next": "strategyAlt",
+          "minutes": 105,
+          "feedback": "資源衝突尚未處理。",
+          "effects": {
+            "anger": 25,
+            "pressure": 24,
+            "collaboration": -30,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeA": {
+      "title": "把重工改善變成行動計畫",
+      "scene": "你選定重工改善，預估每月回收84工時，並與品質與工程討論。先針對主要重工類型做受控試行，不省略必要檢驗。主管需要知道如何驗證，而不是先把效益算進已完成成果。",
+      "choices": [
+        {
+          "text": "與責任窗口確認兩週試行、基準、資源與追蹤指標，明列停止或調整條件。",
+          "next": "finalA",
+          "minutes": 150,
+          "feedback": "策略有責任人、期限與驗證計畫，效益仍為預估。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 25,
+            "confidence": 36
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排兩週分階段試行及每週檢視，核對指標與必要授權。",
+          "next": "finalA",
+          "minutes": 170,
+          "feedback": "形成可執行且可驗證的計畫。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 34
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接將預估節省寫成已達成效益。",
+          "next": "verifyA",
+          "minutes": 80,
+          "feedback": "尚未試行，不可宣稱成果已實現。",
+          "effects": {
+            "anger": 22,
+            "pressure": 18,
+            "collaboration": -14,
+            "confidence": -32
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verifyA": {
+      "title": "預估不能寫成實績",
+      "scene": "重工改善尚未試行；預估84工時/月需要後續代表性比較。報告應區分已知損失與待驗證效益。",
+      "choices": [
+        {
+          "text": "修正報告，明列責任、兩週試行、基準及驗證方式。",
+          "next": "finalA",
+          "minutes": 140,
+          "feedback": "預估及實績區分清楚。",
+          "effects": {
+            "anger": 4,
+            "pressure": -6,
+            "collaboration": 19,
+            "confidence": 33
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各方確認試行範圍、檢視節點及必要授權。",
+          "next": "finalA",
+          "minutes": 160,
+          "feedback": "可驗證計畫完成。",
+          "effects": {
+            "anger": 4,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 32
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "保留已節省的寫法，等未來實績再調整。",
+          "next": "routeA",
+          "minutes": 100,
+          "feedback": "報告可信度再受損。",
+          "effects": {
+            "anger": 26,
+            "pressure": 23,
+            "collaboration": -18,
+            "confidence": -35
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalA": {
+      "title": "結論不是請主管自行判讀",
+      "scene": "報告已確認產量成長但效率下降，量化600工時差距與來源，建議優先重工改善（預估84工時/月），由品質與工程負責兩週試行。追蹤：同類產品重工工時、首次良率、每工時產出與交付品質。其他方案保留，待資源與試行結果再決定。",
+      "choices": [
+        {
+          "text": "交付明確結論、策略取捨及待驗證效益，確認主管與責任窗口理解下一步。",
+          "next": "done",
+          "minutes": 55,
+          "feedback": "分析結論及可執行建議正式交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -10,
+            "collaboration": 18,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "建議優先重工改善；預估每月回收84工時，待兩週試行驗證。"
+        },
+        {
+          "text": "以短會說明趨勢、原因、策略及不確定性，交付一頁結論與證據附件。",
+          "next": "done",
+          "minutes": 75,
+          "feedback": "主管取得可用決策依據，窗口了解責任。",
+          "effects": {
+            "anger": 1,
+            "pressure": -8,
+            "collaboration": 22,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "已交付重工改善優先策略及驗證計畫。"
+        },
+        {
+          "text": "只寄出完整圖表與明細，讓主管自行選擇策略。",
+          "next": "handoffA",
+          "minutes": 70,
+          "feedback": "數據再次取代結論。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -20,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffA": {
+      "title": "附件齊了，建議在哪裡？",
+      "scene": "主管收到報告，問：「所以你建議先做哪一個？為什麼？」重工改善已具備決策依據，但正式結論還沒有交付。",
+      "choices": [
+        {
+          "text": "補交明確建議、取捨、責任及驗證方式。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "分析結論完成交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 17,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "優先重工改善的分析建議正式交付。"
+        },
+        {
+          "text": "直接短會說明理由與後續驗證，確認接收。",
+          "next": "done",
+          "minutes": 85,
+          "feedback": "決策資訊正式交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "主管與相關窗口已取得重工改善建議。"
+        },
+        {
+          "text": "再寄一份更完整的數字附件。",
+          "next": "finalA",
+          "minutes": 100,
+          "feedback": "資料增加但沒有結論。",
+          "effects": {
+            "anger": 23,
+            "pressure": 21,
+            "collaboration": -22,
+            "confidence": -23
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeB": {
+      "title": "把換線準備改善變成行動計畫",
+      "scene": "你選定換線準備改善，預估每月回收80工時，並與生管與製造討論。先在核准範圍內試行換線前準備，不擅改正式排程。主管需要知道如何驗證，而不是先把效益算進已完成成果。",
+      "choices": [
+        {
+          "text": "與責任窗口確認兩週試行、基準、資源與追蹤指標，明列停止或調整條件。",
+          "next": "finalB",
+          "minutes": 150,
+          "feedback": "策略有責任人、期限與驗證計畫，效益仍為預估。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 25,
+            "confidence": 36
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排兩週分階段試行及每週檢視，核對指標與必要授權。",
+          "next": "finalB",
+          "minutes": 170,
+          "feedback": "形成可執行且可驗證的計畫。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 34
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接將預估節省寫成已達成效益。",
+          "next": "verifyB",
+          "minutes": 80,
+          "feedback": "尚未試行，不可宣稱成果已實現。",
+          "effects": {
+            "anger": 22,
+            "pressure": 18,
+            "collaboration": -14,
+            "confidence": -32
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verifyB": {
+      "title": "預估不能寫成實績",
+      "scene": "換線準備改善尚未試行；預估80工時/月需要後續代表性比較。報告應區分已知損失與待驗證效益。",
+      "choices": [
+        {
+          "text": "修正報告，明列責任、兩週試行、基準及驗證方式。",
+          "next": "finalB",
+          "minutes": 140,
+          "feedback": "預估及實績區分清楚。",
+          "effects": {
+            "anger": 4,
+            "pressure": -6,
+            "collaboration": 19,
+            "confidence": 33
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各方確認試行範圍、檢視節點及必要授權。",
+          "next": "finalB",
+          "minutes": 160,
+          "feedback": "可驗證計畫完成。",
+          "effects": {
+            "anger": 4,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 32
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "保留已節省的寫法，等未來實績再調整。",
+          "next": "routeB",
+          "minutes": 100,
+          "feedback": "報告可信度再受損。",
+          "effects": {
+            "anger": 26,
+            "pressure": 23,
+            "collaboration": -18,
+            "confidence": -35
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalB": {
+      "title": "結論不是請主管自行判讀",
+      "scene": "報告已確認產量成長但效率下降，量化600工時差距與來源，建議優先換線準備改善（預估80工時/月），由生管與製造負責兩週試行。追蹤：同類換線等待工時、每工時產出、首次良率及交付。其他方案保留，待資源與試行結果再決定。",
+      "choices": [
+        {
+          "text": "交付明確結論、策略取捨及待驗證效益，確認主管與責任窗口理解下一步。",
+          "next": "done",
+          "minutes": 55,
+          "feedback": "分析結論及可執行建議正式交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -10,
+            "collaboration": 18,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "建議優先換線準備改善；預估每月回收80工時，待兩週試行驗證。"
+        },
+        {
+          "text": "以短會說明趨勢、原因、策略及不確定性，交付一頁結論與證據附件。",
+          "next": "done",
+          "minutes": 75,
+          "feedback": "主管取得可用決策依據，窗口了解責任。",
+          "effects": {
+            "anger": 1,
+            "pressure": -8,
+            "collaboration": 22,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "已交付換線準備改善優先策略及驗證計畫。"
+        },
+        {
+          "text": "只寄出完整圖表與明細，讓主管自行選擇策略。",
+          "next": "handoffB",
+          "minutes": 70,
+          "feedback": "數據再次取代結論。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -20,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffB": {
+      "title": "附件齊了，建議在哪裡？",
+      "scene": "主管收到報告，問：「所以你建議先做哪一個？為什麼？」換線準備改善已具備決策依據，但正式結論還沒有交付。",
+      "choices": [
+        {
+          "text": "補交明確建議、取捨、責任及驗證方式。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "分析結論完成交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 17,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "優先換線準備改善的分析建議正式交付。"
+        },
+        {
+          "text": "直接短會說明理由與後續驗證，確認接收。",
+          "next": "done",
+          "minutes": 85,
+          "feedback": "決策資訊正式交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "主管與相關窗口已取得換線準備改善建議。"
+        },
+        {
+          "text": "再寄一份更完整的數字附件。",
+          "next": "finalB",
+          "minutes": 100,
+          "feedback": "資料增加但沒有結論。",
+          "effects": {
+            "anger": 23,
+            "pressure": 21,
+            "collaboration": -22,
+            "confidence": -23
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "routeC": {
+      "title": "把設備停機預防變成行動計畫",
+      "scene": "你選定設備停機預防，預估每月回收60工時，並與工程與維護討論。先依核准維護程序試行，不擅改設備或安全規範。主管需要知道如何驗證，而不是先把效益算進已完成成果。",
+      "choices": [
+        {
+          "text": "與責任窗口確認兩週試行、基準、資源與追蹤指標，明列停止或調整條件。",
+          "next": "finalC",
+          "minutes": 150,
+          "feedback": "策略有責任人、期限與驗證計畫，效益仍為預估。",
+          "effects": {
+            "anger": 0,
+            "pressure": -12,
+            "collaboration": 25,
+            "confidence": 36
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "安排兩週分階段試行及每週檢視，核對指標與必要授權。",
+          "next": "finalC",
+          "minutes": 170,
+          "feedback": "形成可執行且可驗證的計畫。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 24,
+            "confidence": 34
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "直接將預估節省寫成已達成效益。",
+          "next": "verifyC",
+          "minutes": 80,
+          "feedback": "尚未試行，不可宣稱成果已實現。",
+          "effects": {
+            "anger": 22,
+            "pressure": 18,
+            "collaboration": -14,
+            "confidence": -32
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "verifyC": {
+      "title": "預估不能寫成實績",
+      "scene": "設備停機預防尚未試行；預估60工時/月需要後續代表性比較。報告應區分已知損失與待驗證效益。",
+      "choices": [
+        {
+          "text": "修正報告，明列責任、兩週試行、基準及驗證方式。",
+          "next": "finalC",
+          "minutes": 140,
+          "feedback": "預估及實績區分清楚。",
+          "effects": {
+            "anger": 4,
+            "pressure": -6,
+            "collaboration": 19,
+            "confidence": 33
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "與各方確認試行範圍、檢視節點及必要授權。",
+          "next": "finalC",
+          "minutes": 160,
+          "feedback": "可驗證計畫完成。",
+          "effects": {
+            "anger": 4,
+            "pressure": -5,
+            "collaboration": 22,
+            "confidence": 32
+          },
+          "grant": [
+            "measure"
+          ],
+          "drop": []
+        },
+        {
+          "text": "保留已節省的寫法，等未來實績再調整。",
+          "next": "routeC",
+          "minutes": 100,
+          "feedback": "報告可信度再受損。",
+          "effects": {
+            "anger": 26,
+            "pressure": 23,
+            "collaboration": -18,
+            "confidence": -35
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "finalC": {
+      "title": "結論不是請主管自行判讀",
+      "scene": "報告已確認產量成長但效率下降，量化600工時差距與來源，建議優先設備停機預防（預估60工時/月），由工程與維護負責兩週試行。追蹤：同類設備停機工時、每工時產出、首次良率及交付。其他方案保留，待資源與試行結果再決定。",
+      "choices": [
+        {
+          "text": "交付明確結論、策略取捨及待驗證效益，確認主管與責任窗口理解下一步。",
+          "next": "done",
+          "minutes": 55,
+          "feedback": "分析結論及可執行建議正式交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -10,
+            "collaboration": 18,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "建議優先設備停機預防；預估每月回收60工時，待兩週試行驗證。"
+        },
+        {
+          "text": "以短會說明趨勢、原因、策略及不確定性，交付一頁結論與證據附件。",
+          "next": "done",
+          "minutes": 75,
+          "feedback": "主管取得可用決策依據，窗口了解責任。",
+          "effects": {
+            "anger": 1,
+            "pressure": -8,
+            "collaboration": 22,
+            "confidence": 22
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "已交付設備停機預防優先策略及驗證計畫。"
+        },
+        {
+          "text": "只寄出完整圖表與明細，讓主管自行選擇策略。",
+          "next": "handoffC",
+          "minutes": 70,
+          "feedback": "數據再次取代結論。",
+          "effects": {
+            "anger": 14,
+            "pressure": 13,
+            "collaboration": -20,
+            "confidence": -18
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoffC": {
+      "title": "附件齊了，建議在哪裡？",
+      "scene": "主管收到報告，問：「所以你建議先做哪一個？為什麼？」設備停機預防已具備決策依據，但正式結論還沒有交付。",
+      "choices": [
+        {
+          "text": "補交明確建議、取捨、責任及驗證方式。",
+          "next": "done",
+          "minutes": 60,
+          "feedback": "分析結論完成交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -6,
+            "collaboration": 17,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "優先設備停機預防的分析建議正式交付。"
+        },
+        {
+          "text": "直接短會說明理由與後續驗證，確認接收。",
+          "next": "done",
+          "minutes": 85,
+          "feedback": "決策資訊正式交付。",
+          "effects": {
+            "anger": 3,
+            "pressure": -5,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "主管與相關窗口已取得設備停機預防建議。"
+        },
+        {
+          "text": "再寄一份更完整的數字附件。",
+          "next": "finalC",
+          "minutes": 100,
+          "feedback": "資料增加但沒有結論。",
+          "effects": {
+            "anger": 23,
+            "pressure": 21,
+            "collaboration": -22,
+            "confidence": -23
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    }
+  },
+  "endingText": "工廠生產表現分析報告已交付。主管取得了趨勢、原因證據、量化影響與優先改善建議；預估效益仍待試行驗證，並非已實現的節省。",
+  "note": "虛構教學數據及策略估算，非真實工廠資訊。",
+  "validation": {
+    "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+    "testedRoutes": 6000,
+    "reachedNodes": 34,
+    "totalNodes": 34,
+    "choices": 110,
+    "outcomes": {
+      "win": 3626,
+      "conditional": 2299,
+      "anger": 73,
+      "both": 1,
+      "pressure": 1
+    },
+    "distinctReviews": {
+      "win": 1523,
+      "conditional": 2026,
+      "anger": 73,
+      "both": 1,
+      "pressure": 1
+    },
+    "qualifiedOpeningStrategyCombinations": [
+      "AA",
+      "AB",
+      "AC",
+      "BA",
+      "BB",
+      "BC",
+      "CA",
+      "CB",
+      "CC",
+      "DA",
+      "DB",
+      "DC"
+    ],
+    "extremeStrategy": {
+      "result": "anger",
+      "steps": 14
+    }
+  }
+};
+window.CHAPTER_DATA=window.CHAPTER08;</script><script>(function(root){"use strict";
+const keys=["anger","pressure","collaboration","confidence"],clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+function change(x,r){if(!r)return x;return clamp(x+(r>0?Math.max(1,Math.round((100-x)*r/100)):-Math.max(1,Math.round(x*(-r)/100))));}
+function initial(d){return {stage:"start",...d.initialMetrics,minutes:0,flags:[],history:[],result:null,qualified:false,reasons:[]};}
+function assess(s){const reasons=[];if(s.collaboration<60)reasons.push("團隊協作值低於60%：你完成了這次任務，但團隊尚未具備共同承接下一個專案的條件。");if(s.confidence<80)reasons.push("成果可信度低於80%：主管尚無足夠信心再次交付專案給你。");return reasons;}
+function step(d,s,i){if(s.result)throw Error("ended");const c=d.stages[s.stage].choices[i];if(!c)throw Error("invalid choice");const flags=new Set(s.flags);for(const f of c.drop||[])flags.delete(f);const fresh=c.grant.filter(f=>!flags.has(f));for(const f of c.grant)flags.add(f);const metrics={},delta={};for(const k of keys){let r=c.effects[k];if(!fresh.length&&((k==="anger"||k==="pressure")?r<0:r>0))r=0;metrics[k]=change(s[k],r);delta[k]=metrics[k]-s[k];}const minutes=s.minutes+c.minutes;let result=null,reasons=[],qualified=false;if(metrics.anger>=100&&metrics.pressure>=100)result="both";else if(metrics.anger>=100)result="anger";else if(metrics.pressure>=100)result="pressure";else if(minutes>d.deadline)result="deadline";else if(c.next==="done"){if(!d.required.every(f=>flags.has(f)))throw Error("incomplete win");reasons=assess(metrics);qualified=!reasons.length;result=qualified?"win":"conditional";}const history=[...s.history,{stage:s.stage,choiceIndex:i,choice:c.text,delta,metrics,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next:c.next,gained:fresh,lost:(c.drop||[]).filter(f=>s.flags.includes(f)&&!flags.has(f))}];return {stage:c.next,...metrics,minutes,flags:[...flags],history,result,qualified,reasons};}
+function ending(s,d){const complete=s.result==="win"||s.result==="conditional",lowTeam=s.collaboration<60,lowTrust=s.confidence<80;const title=complete?(lowTeam&&lowTrust?"專案結束了，團隊與信任卻付出了代價":lowTeam?"事情做完了，但團隊向心力也散了":lowTrust?"事情做完了，但信任沒有跟上":"事情做好了，團隊也成長了"):({anger:"主管決定換人接手",pressure:"事情還沒做完，專案已經失控",both:"專案失控，信任也耗盡了",deadline:"時間到了，事情卻還沒完成"})[s.result];const reasons=[];if(complete){if(lowTeam)reasons.push("團隊協作值 "+s.collaboration+"%（未達60%）：任務雖已完成，但合作關係受到損耗，團隊尚未具備共同承接下一項專案的條件。");if(lowTrust)reasons.push("成果可信度 "+s.confidence+"%（未達80%）：成果雖已交付，累積的處理方式仍讓主管對成果的可靠性與再次授權有所保留。");if(!lowTeam&&!lowTrust)reasons.push("必要成果已取得，團隊協作與成果可信度均達要求。");if(s.anger>=80)reasons.push("主管怒氣值 "+s.anger+"%：雖然任務完成，處理過程已使主管高度不滿，後續仍需修復管理信任。");if(s.pressure>=80)reasons.push("專案壓力值 "+s.pressure+"%：雖然完成交付，過程中的風險與重工已使專案接近失控。");}else{if(s.anger>=100)reasons.push("主管怒氣值達100%：主管已收回處理權。");if(s.pressure>=100)reasons.push("專案壓力值達100%：累積風險已超出遊戲可控制範圍。");if(s.minutes>d.deadline)reasons.push("已超出約定的任務期限。");const missing=d.required.filter(f=>!s.flags.includes(f));if(missing.length)reasons.push("尚未取得："+missing.map(f=>d.evidence[f]).join("、")+"。");if(lowTeam)reasons.push("團隊協作值 "+s.collaboration+"%：合作關係仍待改善。");if(lowTrust)reasons.push("成果可信度 "+s.confidence+"%：仍缺足夠的可信成果或處理紀錄。");}return {title,reasons};}
+root.TaskEngine={initial,step,change,assess,ending,keys};
+})(typeof window!=="undefined"?window:globalThis);</script><script>window.ReviewProfiles = {
+  "version": "1.7",
+  "profiles": {
+    "CH01": {
+      "subject": "部門彙總報告",
+      "win": "你把分散的章節、資料來源與交付時程整合成會議可使用的報告。真正的價值不只是交件，而是整份內容有人負責。",
+      "team": "報告交出去了，但這次彙整過程消耗了同事之間的合作關係。下一次共同交付前，需要重新建立分工、支援與交接的默契。",
+      "trust": "報告已交付，但處理過程留下的可信度損耗，使主管仍需要額外確認資料來源與審閱紀錄。",
+      "failure": "報告彙整不能只看個別章節或排版；會議需要的是可使用的整體成果。",
+      "next": "先掌握整份報告的缺口與相依時程，協調作者修正，再覆核正式交付版本。"
+    },
+    "CH02": {
+      "subject": "內部申請流程上線確認",
+      "win": "你把跨部門的回覆轉化為測試、時段與人力的實際確認，而不是將寄信或收到訊息當成結案。",
+      "team": "上線準備已有結論，但跨部門協調過程留下合作損耗；下次需要重建三方對共同時段與責任的信任。",
+      "trust": "準備結果已交付，但先前的確認方式讓主管仍需額外核對測試、時段及人力證據。",
+      "failure": "寄出訊息不代表依賴已解除；上線準備仍要由實際測試與資源確認支撐。",
+      "next": "直接確認實際卡點、責任與回覆期限，將測試、時段及支援人力整合成可用結論。"
+    },
+    "CH03": {
+      "subject": "內部物品領用流程改善",
+      "win": "你把流程改版轉化為使用者實際能操作、時間與錯誤均獲改善的成果，沒有把文件或單一數字當成結案。",
+      "team": "流程改善已完成，但推動過程消耗了使用者與團隊的合作關係；後續仍需要重建共同改善的默契。",
+      "trust": "改善已交付，但先前處理過程的可信度損耗，使主管仍需確認操作與前後量測證據。",
+      "failure": "發布新版不是改善完成；使用者能否操作、效率與錯誤是否改善才是關鍵。",
+      "next": "從現場障礙出發，保留代表性前後數據與獨立操作驗證，避免用單一指標代替整體成果。"
+    },
+    "CH04": {
+      "subject": "製程品質與產能風險管理",
+      "win": "你將批次趨勢轉化為風險分級、受控處置與驗證，並交付後續監測責任，而非只把異常轉交主管。",
+      "team": "風險處理已有成果，但跨專業窗口的合作受到損耗；後續監測與必要升級仍需重新建立共同責任。",
+      "trust": "風險處理已交付，但先前的查證與判斷方式留下可信度損耗，主管仍需確認控制證據與剩餘風險。",
+      "failure": "風險不會因平均值、單批改善或通知主管而消失，必須依程序控制並驗證。",
+      "next": "核對可比較趨勢、量化影響、依程序控制與驗證；必要通報不能省略。"
+    },
+    "CH05": {
+      "subject": "新產品量產準備審查",
+      "win": "你讓研發、製造、品質與供應鏈的成果對齊同一量產準備目標，完成共同審查，而不是四份個別完成報告。",
+      "team": "量產準備審查完成了，但各部門的合作關係在過程中受到損耗，尚未形成足以支持下一項共同任務的向心力。",
+      "trust": "量產準備審查已交付，但先前的版本、資源或驗收處理方式使主管仍需額外確認整體成果的可靠性。",
+      "failure": "個別部門的完成率不能代替共同量產準備，版本、規格、資源及驗收必須相容。",
+      "next": "從共同驗收條件倒推各方輸出、接收責任及相依順序，驗證整體準備而非個別完成率。"
+    },
+    "CH06": {
+      "subject": "新產品包裝設計定案",
+      "win": "你把各部門的問題收斂成有效決策點，以客戶、成本、工時、設備及運輸證據支持包裝定案。",
+      "team": "包裝終於定案，但這次決策過程消耗了各部門的合作意願；下一次需要讓不同專業意見有明確處理方式。",
+      "trust": "包裝設計已定案，但先前的決策過程留下可信度損耗，主管仍需核對同版試作與驗證依據。",
+      "failure": "會議、票數與偏好不能替代有效決策點；包裝必須有可比較的必要條件與驗證結果。",
+      "next": "將疑慮分類成必要條件、待查證事實與可取捨項目，再形成有權限、有證據的正式結論。"
+    },
+    "CH07": {
+      "subject": "新產品試產準備",
+      "win": "你讓可自主協調的準備持續推進，並對需要資源決策的事項取得正式確認，沒有讓主管成為所有工作的入口。",
+      "team": "試產準備完成了，但協調方式消耗了窗口之間的合作關係；團隊仍需建立足以支持自主運作的信任。",
+      "trust": "試產準備已交付，但先前的安排方式留下可信度損耗，主管仍需核對權限、資源及準備證據。",
+      "failure": "主管不在不代表所有工作都要停下；自主也不能以擅自改動既有生產承諾為代價。",
+      "next": "區分可自主推進與需授權的事項，先核實資源、替代方案及影響，再取得必要決策。"
+    },
+    "CH08": {
+      "subject": "工廠生產表現分析",
+      "win": "你把六個月的生產數字轉化為可查證的趨勢、原因判斷與有優先順序的改善策略，讓主管能據以決策。",
+      "team": "分析報告已交付，但跨部門查證與形成策略的過程消耗了合作關係；下次應讓各窗口共同確認資料與改善責任。",
+      "trust": "分析報告已交付，但先前的數據口徑、歸因或策略推論使主管仍需額外核對分析的可信度。",
+      "failure": "數字和圖表不是分析的終點；需要把趨勢、原因證據與策略取捨連結成可用結論。",
+      "next": "先確認決策問題與可比口徑，再量化趨勢、查證原因、比較策略及預期效益，明確交代結論與追蹤方式。"
+    }
+  },
+  "topics": {
+    "CH01": {
+      "inventory": "報告缺口盤點",
+      "schedule": "補件時程與責任安排",
+      "team": "共同交付協調",
+      "correct": "錯誤數據查證修正",
+      "receive": "章節補齊或正式範圍調整",
+      "review": "整份報告交叉覆核",
+      "deliver": "正式報告交接"
+    },
+    "CH02": {
+      "scope": "上線範圍釐清",
+      "dependencies": "三方依賴查證",
+      "authority": "授權及資源安排",
+      "test": "實際測試驗收",
+      "time": "上線時段確認",
+      "people": "支援人力確認",
+      "deliver": "完整準備結果交付"
+    },
+    "CH03": {
+      "observe": "現場操作觀察",
+      "repair": "流程缺陷修正",
+      "adopt": "使用者獨立操作驗收",
+      "measure": "代表性效益量測",
+      "improve": "時間與品質改善",
+      "deliver": "完整驗收交付"
+    },
+    "CH04": {
+      "data": "批次趨勢核對",
+      "risk": "風險分級",
+      "contain": "暫時控制與必要通報",
+      "investigate": "受控根因查證",
+      "dispose": "受影響批次處置",
+      "verify": "多批控制驗證",
+      "monitor": "剩餘風險監測交付"
+    },
+    "CH05": {
+      "goal": "共同量產目標對齊",
+      "owners": "交接責任確認",
+      "tech": "正式製程核准",
+      "quality": "品質規格核准",
+      "resources": "資源相容確認",
+      "pilot": "代表性試產驗收",
+      "deliver": "共同審查交付"
+    },
+    "CH06": {
+      "criteria": "共同決策條件",
+      "owners": "查證責任與期限",
+      "facts": "包裝試作與比較證據",
+      "decision": "設計方向及取捨",
+      "validated": "同版改良驗證",
+      "deliver": "包裝正式定案交接"
+    },
+    "CH07": {
+      "scope": "自主與授權界線",
+      "owners": "各窗口分工",
+      "prep": "獨立準備推進",
+      "facts": "資源及影響查證",
+      "decision": "正式排程或必要授權",
+      "verify": "完整準備覆核",
+      "deliver": "正式交接"
+    },
+    "CH08": {
+      "purpose": "分析目的與統計口徑",
+      "trend": "可比較的趨勢分析",
+      "cause": "效率損失來源查證",
+      "impact": "量化影響與改善機會",
+      "strategy": "可行策略及取捨",
+      "measure": "責任、時程與效果驗證計畫",
+      "deliver": "分析結論及建議正式交付"
+    }
+  }
+};
+</script><script>(function(root){"use strict";
+const labels={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"},keys=Object.keys(labels);
+const adverse=(h,k)=>(k==="anger"||k==="pressure"?1:-1)*(h.delta[k]||0);
+function review(s,d){const p=root.ReviewProfiles.profiles[d.id],topics=root.ReviewProfiles.topics[d.id],complete=s.result==="win"||s.result==="conditional",lowTeam=s.collaboration<60,lowTrust=s.confidence<80;const chapter=complete?(s.result==="win"?p.win:[lowTeam?p.team:"",lowTrust?p.trust:""].filter(Boolean).join(" ")):p.failure;let seen=new Set();const rows=s.history.map((h,i)=>{const choice=d.stages[h.stage].choices[h.choiceIndex]||d.stages[h.stage].choices.find(c=>c.text===h.choice&&c.next===h.next);const gained=h.gained||[];const lost=h.lost||[];const issue=keys.filter(k=>adverse(h,k)>0),benefit=keys.filter(k=>adverse(h,k)<0);const next=d.stages[h.next];const signature=h.stage+"|"+h.choice;const repeated=seen.has(signature);seen.add(signature);return {round:i+1,stage:d.stages[h.stage].title,choice:h.choice,feedback:h.feedback,next:next?next.title:h.next==="done"?"正式交付":h.next,minutes:h.minutes,totalMinutes:h.totalMinutes,delta:h.delta,metrics:h.metrics,gained:gained.map(f=>topics[f]||d.evidence[f]||f),lost:lost.map(f=>topics[f]||d.evidence[f]||f),issue,benefit,repeated,weight:issue.reduce((a,k)=>a+adverse(h,k),0),goodWeight:benefit.reduce((a,k)=>a-adverse(h,k),0)+gained.length*4};});
+const target=complete?[...(lowTeam?["collaboration"]:[]),...(lowTrust?["confidence"]:[]),...(s.anger>=80?["anger"]:[]),...(s.pressure>=80?["pressure"]:[])]:[...(s.anger>=100?["anger"]:[]),...(s.pressure>=100?["pressure"]:[])];const highlights=[];const used=new Set();const add=(r,kind,why)=>{if(!r||used.has(r.round))return;used.add(r.round);highlights.push({round:r.round,kind,why,choice:r.choice,feedback:r.feedback,stage:r.stage,delta:r.delta,gained:r.gained});};
+for(const k of target){const candidates=rows.filter(r=>adverse(r,k)>0).sort((a,b)=>adverse(b,k)-adverse(a,k)||a.round-b.round);add(candidates[0],"cost",labels[k]+"的主要損耗");}
+if(s.result==="deadline"||(!complete&&s.minutes>d.deadline)){const last=rows.at(-1);add(last,"cost","超出期限的最後一次決策");}
+const negatives=rows.filter(r=>r.weight>0).sort((a,b)=>b.weight-a.weight||a.round-b.round);if(!highlights.some(x=>x.kind==="cost"))add(negatives[0],"cost","處理過程的主要代價");const repeat=rows.find(r=>r.repeated&&r.weight>0);add(repeat,"cost","重複遇到的阻礙");const good=rows.filter(r=>r.gained.length||r.goodWeight>0).sort((a,b)=>b.goodWeight-a.goodWeight||a.round-b.round);add(good[0],"gain","推進任務的關鍵行動");if(highlights.length<4)add(good.find(r=>!used.has(r.round)),"gain","另一項有效進展");if(!complete)add(rows.at(-1),"end","任務終止時的決策");highlights.sort((a,b)=>a.round-b.round);
+const totals=Object.fromEntries(keys.map(k=>[k,rows.reduce((a,r)=>a+(r.delta[k]||0),0)]));const costs=rows.filter(r=>r.weight>0),gains=rows.filter(r=>r.gained.length>0);const summary="這次"+p.subject+"共經歷 "+rows.length+" 次決策；其中 "+costs.length+" 次出現至少一項指標損耗，"+gains.length+" 次取得新的必要成果。"+(rows.some(r=>r.repeated)?"過程中也曾重複選擇相同處理方式。":"");const missing=d.required.filter(f=>!s.flags.includes(f)).map(f=>topics[f]||d.evidence[f]);return{chapter,summary,highlights,rows,totals,missing,next:p.next};}
+root.DecisionReview={review,labels};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine,keys=E.keys,names={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"};let state;
+const fmt=m=>Math.floor(m/60)+"時"+String(m%60).padStart(2,"0")+"分";
+function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;render();window.scrollTo(0,0)}
+function animate(k,d){const el=$("delta-"+k);el.textContent=d?(d>0?"+":"")+d:"";el.className="metric-delta";if(d){el.classList.add((k==="anger"||k==="pressure")?(d>0?"bad":"good"):(d>0?"good":"bad"));void el.offsetWidth;el.classList.add("pop");}}
+function render(previous){for(const k of keys){const v=state[k];$("num-"+k).textContent=v+"%";$("fill-"+k).style.width=v+"%";$("bar-"+k).setAttribute("aria-valuenow",v);if(previous)animate(k,v-previous[k]);else $("delta-"+k).textContent="";}
+$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+"/"+data.required.length;$("task-fill").style.width=(100*state.flags.length/data.required.length)+"%";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();const detail=DecisionReview.review(state,data);for(const h of detail.rows){const li=document.createElement("li");li.id="decision-"+h.round;li.tabIndex=-1;li.textContent="第 "+h.round+" 次｜"+h.stage+"｜"+h.choice;const sm=document.createElement("small");sm.textContent="實際後果："+h.feedback+"\n後續情境："+h.next+"｜耗時 "+fmt(h.minutes)+"（累計 "+fmt(h.totalMinutes)+"）\n"+keys.map(k=>names[k]+" "+(h.metrics[k]-h.delta[k])+"% → "+h.metrics[k]+"%（"+(h.delta[k]>0?"+":"")+h.delta[k]+"）").join(" · ")+(h.gained.length?"\n新增成果："+h.gained.join("、"):"")+(h.lost.length?"\n失去成果："+h.lost.join("、"):"")+(h.repeated?"\n曾重複採取相同行動。":"");li.append(sm);$("history").append(li)}
+if(state.result){$("decision").hidden=true;$("result").hidden=false;const complete=state.result==="win"||state.result==="conditional";$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE · 完整通關":state.result==="conditional"?"MISSION COMPLETE · 有條件完成":"GAME OVER";const evaluation=E.ending(state,data);$("resultTitle").textContent=evaluation.title;$("resultText").textContent=complete?data.endingText+" "+(data.stages[state.history.at(-1).stage].choices[state.history.at(-1).choiceIndex].ending||""):({anger:"主管對你的處理方式已失去信任，決定改由其他人接手。",pressure:"累積的工作延誤、資源或品質風險已超出可控制範圍。",both:"工作風險與管理信任同時到達極限。",deadline:"即使仍有補救方法，約定的任務時限已經過去。"})[state.result];$("resultReasons").replaceChildren();for(const reason of evaluation.reasons){const li=document.createElement("li");li.textContent=reason;$("resultReasons").append(li)}$("chapterReview").textContent=detail.chapter;$("reviewSummary").textContent=detail.summary;$("reviewNext").textContent=detail.next;$("reviewHighlights").replaceChildren();for(const h of detail.highlights){const item=document.createElement("div");item.className="review-item review-"+h.kind;const title=document.createElement("strong");title.textContent="第 "+h.round+" 次決策｜"+h.why;const choice=document.createElement("p");choice.textContent=h.stage+"：你選擇「"+h.choice+"」";const impact=document.createElement("p");impact.textContent=h.feedback+"；"+keys.filter(k=>h.delta[k]!==0).map(k=>names[k]+(h.delta[k]>0?"+":"")+h.delta[k]+"百分點").join("、")+(h.gained.length?"；取得："+h.gained.join("、"):"");const link=document.createElement("button");link.type="button";link.className="review-link";link.textContent="對照第 "+h.round+" 次工作紀錄";link.onclick=()=>{$("historyBox").open=true;const row=$("decision-"+h.round);row.scrollIntoView({block:"center"});row.focus({preventScroll:true})};item.append(title,choice,impact,link);$("reviewHighlights").append(item)}$("historyBox").open=true;$("showHistory").onclick=()=>{$("historyBox").open=true;$("historyBox").scrollIntoView({block:"start"})};$("lesson").textContent=keys.map(k=>names[k]+" "+state[k]+"%").join("｜")+"｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。數值不是總分，成果也不能靠分數代替。";$("resultTitle").focus({preventScroll:true});return}
+const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{const before=state;state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render(before);window.scrollTo({top:0,behavior:"auto"});};$("options").append(b)});$("title").focus({preventScroll:true})}
+$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
