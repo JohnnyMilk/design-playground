@@ -28,7 +28,7 @@
       ],
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.1",
+        "version": "1.2",
         "engine": "task-engine.js",
         "chapters": [
           {
@@ -106,9 +106,32 @@
               "mergedContinuationScenes": 12,
               "unusedPhaseNodesRemoved": 0
             }
+          },
+          {
+            "id": "CH05",
+            "validation": {
+              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+              "states": 43924,
+              "stages": 24,
+              "winStates": 5339,
+              "lossStates": 2705,
+              "highAngerWinStates": 3133,
+              "terminal": {
+                "anger": 2705,
+                "win": 5339
+              },
+              "openingBranches": 4,
+              "firstSuccess": {
+                "A": true,
+                "B": true,
+                "C": true,
+                "D": true
+              },
+              "selfLoops": 0
+            }
           }
         ],
-        "note": "任務因果、成果旗標、時間、怒氣及有事件的補救迴圈已實作；真人試玩待驗證。"
+        "note": "五章採用任務因果、成果旗標、時間、怒氣及有事件的補救迴圈；真人試玩待驗證。"
       }
     },
     {
@@ -119,7 +142,14 @@
       "principle": "每章是完整故事，保留開場、人物、任務及核心教育精神；每個選項應帶來具體且不同的後續情境或結局。錯誤選項進入有因果的問題與補救分支，不以停留原題代替劇情。重工可以回到相容階段，但應交代新事件與累積後果。正向路徑可合流於相同工作狀態，避免無意義的繼續按鈕或過度複雜的支線。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.1"
+        "version": "1.2",
+        "chapters": [
+          "CH01",
+          "CH02",
+          "CH03",
+          "CH04",
+          "CH05"
+        ]
       }
     }
   ],
