@@ -4,7 +4,7 @@
   "title": "主管不在就不會做事？",
   "version": "0.1",
   "date": "2026-12-11",
-  "status": "PROPOSED",
+  "status": "IMPLEMENTED",
   "background": "公司準備新產品試產。上星期例行會議主管當面交辦玩家協調試產準備，星期四開始試產。星期一主管出差且大部分時間開會。製造設備時段與另一生產任務衝突；品質可調整檢驗人力但需要試產時段；工程大部分準備完成，等待後續安排。玩家透過 Teams 詢問主管未獲回覆，一天過去，主管來電：「我今天沒辦法看 Teams。試產準備得怎麼樣了？」",
   "playerGoal": "星期四上午9點前，完成新產品試產準備。",
   "internalGoal": "區分可自行協調的工作、專業責任、需授權的生產優先順序及資源決策；並行推進可做事項，查證衝突與替代方案，必要時依代理授權取得決策，完成試產準備及正式交接。",
@@ -54,5 +54,40 @@
     "GAME-003",
     "GAME-004"
   ],
-  "note": "虛構教學情境。故事、選項、初始數值均為待確認提案；尚未實作。"
+  "note": "使用者已確認製作；資源、授權、時間及分支為虛構遊戲設定，真人試玩待驗證。",
+  "confirmedScope": {
+    "status": "CONFIRMED",
+    "date": "2026-12-11",
+    "theme": "自主判斷與授權界線；主管出差時的試產準備。"
+  },
+  "implementation": {
+    "version": "1.5",
+    "path": "play-ch07.html",
+    "scenario": "chapter-07-scenario.json",
+    "validation": {
+      "method": "bounded breadth-first exploration using equivalent V1.3 engine transitions; not exhaustive if capped",
+      "testedStates": 120000,
+      "exhaustive": false,
+      "reachedNodes": 29,
+      "totalNodes": 29,
+      "outcomes": {
+        "win": 8728,
+        "conditional": 9640
+      },
+      "qualifiedOpeningAndScheduleCombinations": [
+        "A:AM",
+        "A:PM",
+        "B:AM",
+        "B:PM",
+        "C:AM",
+        "C:PM",
+        "D:AM",
+        "D:PM"
+      ],
+      "extremeStrategy": {
+        "result": "pressure",
+        "steps": 14
+      }
+    }
+  }
 }
