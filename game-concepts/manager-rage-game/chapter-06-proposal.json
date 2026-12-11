@@ -4,7 +4,7 @@
   "title": "討論了半天，沒有結論",
   "version": "0.3",
   "date": "2026-12-11",
-  "status": "PROPOSED",
+  "status": "IMPLEMENTED",
   "role": "新產品包裝設計協調負責人",
   "background": "公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」",
   "playerGoal": "星期五前，完成新產品包裝設計定案。",
@@ -54,7 +54,7 @@
     "GAME-003",
     "GAME-004"
   ],
-  "note": "使用者已確認主題、考量範圍及會議決策精神；三款方案細節、測試數值、選項及初始指標仍為提案，尚未實作。不得以投票取代必要品質及安全要求，不強制單一包裝風格為正解。",
+  "note": "使用者確認主題及考量範圍；虛構測試數值及情節已實作，真人試玩待驗證。",
   "confirmedScope": {
     "status": "CONFIRMED",
     "date": "2026-12-11",
@@ -102,5 +102,39 @@
     "比較符合必要條件的方案",
     "釐清取捨及決策權限",
     "形成具體定案與後續責任交接"
-  ]
+  ],
+  "implementation": {
+    "version": "1.4",
+    "path": "play-ch06.html",
+    "scenario": "chapter-06-scenario.json",
+    "validation": {
+      "method": "bounded breadth-first exploration with equivalent V1.3 engine transitions; not exhaustive if capped",
+      "testedStates": 120000,
+      "exhaustive": false,
+      "reachedNodes": 30,
+      "totalNodes": 30,
+      "outcomes": {
+        "win": 13550,
+        "conditional": 9217
+      },
+      "qualifiedOpeningAndDesignCombinations": [
+        "AA",
+        "AB",
+        "AC",
+        "BA",
+        "BB",
+        "BC",
+        "CA",
+        "CB",
+        "CC",
+        "DA",
+        "DB",
+        "DC"
+      ],
+      "extremeStrategy": {
+        "result": "pressure",
+        "steps": 16
+      }
+    }
+  }
 }
