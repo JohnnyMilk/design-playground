@@ -28,7 +28,7 @@
       ],
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.5",
+        "version": "1.7",
         "engine": "task-engine.js",
         "chapters": [
           {
@@ -278,6 +278,54 @@
                 "steps": 14
               }
             }
+          },
+          {
+            "id": "CH08",
+            "initialMetrics": {
+              "anger": 30,
+              "pressure": 40,
+              "collaboration": 50,
+              "confidence": 35
+            },
+            "validation": {
+              "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+              "testedRoutes": 6000,
+              "reachedNodes": 34,
+              "totalNodes": 34,
+              "choices": 110,
+              "outcomes": {
+                "win": 3626,
+                "conditional": 2299,
+                "anger": 73,
+                "both": 1,
+                "pressure": 1
+              },
+              "distinctReviews": {
+                "win": 1523,
+                "conditional": 2026,
+                "anger": 73,
+                "both": 1,
+                "pressure": 1
+              },
+              "qualifiedOpeningStrategyCombinations": [
+                "AA",
+                "AB",
+                "AC",
+                "BA",
+                "BB",
+                "BC",
+                "CA",
+                "CB",
+                "CC",
+                "DA",
+                "DB",
+                "DC"
+              ],
+              "extremeStrategy": {
+                "result": "anger",
+                "steps": 14
+              }
+            }
           }
         ],
         "note": "GAME-003 新增四指標及完成資格判定。"
@@ -291,7 +339,7 @@
       "principle": "每章是完整故事，保留開場、人物、任務及核心教育精神；每個選項應帶來具體且不同的後續情境或結局。錯誤選項進入有因果的問題與補救分支，不以停留原題代替劇情。重工可以回到相容階段，但應交代新事件與累積後果。正向路徑可合流於相同工作狀態，避免無意義的繼續按鈕或過度複雜的支線。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.5",
+        "version": "1.7",
         "chapters": [
           "CH01",
           "CH02",
@@ -299,7 +347,8 @@
           "CH04",
           "CH05",
           "CH06",
-          "CH07"
+          "CH07",
+          "CH08"
         ]
       }
     },
@@ -313,7 +362,7 @@
       "mobile": "雙欄兩列細條，數值變動短暫動畫，任務成果與故事選項優先；小螢幕長內容可捲動。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.5",
+        "version": "1.7",
         "chapters": [
           {
             "id": "CH01",
@@ -592,6 +641,54 @@
                 "steps": 14
               }
             }
+          },
+          {
+            "id": "CH08",
+            "initialMetrics": {
+              "anger": 30,
+              "pressure": 40,
+              "collaboration": 50,
+              "confidence": 35
+            },
+            "validation": {
+              "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+              "testedRoutes": 6000,
+              "reachedNodes": 34,
+              "totalNodes": 34,
+              "choices": 110,
+              "outcomes": {
+                "win": 3626,
+                "conditional": 2299,
+                "anger": 73,
+                "both": 1,
+                "pressure": 1
+              },
+              "distinctReviews": {
+                "win": 1523,
+                "conditional": 2026,
+                "anger": 73,
+                "both": 1,
+                "pressure": 1
+              },
+              "qualifiedOpeningStrategyCombinations": [
+                "AA",
+                "AB",
+                "AC",
+                "BA",
+                "BB",
+                "BC",
+                "CA",
+                "CB",
+                "CC",
+                "DA",
+                "DB",
+                "DC"
+              ],
+              "extremeStrategy": {
+                "result": "anger",
+                "steps": 14
+              }
+            }
           }
         ],
         "limitations": "數值為初版平衡設計；有界狀態探索非完整枚舉，真人試玩及實機手機版待驗證。"
@@ -605,7 +702,7 @@
       "principle": "玩家開場只知道故事背景、實際交辦事項及已存在的期限；不預告數值門檻、通關條件、工作品質等級、解題步驟或驗收攻略。玩家透過決策後果與結局自行理解管理要求。完整內部規則與成果判定仍保留，結局照常說明未達標原因。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.5",
+        "version": "1.7",
         "chapters": [
           "CH01",
           "CH02",
@@ -613,9 +710,10 @@
           "CH04",
           "CH05",
           "CH06",
-          "CH07"
+          "CH07",
+          "CH08"
         ],
-        "scope": "七章開場只呈現實際目標；不提示通關門檻。"
+        "scope": "八章開場只呈現實際目標；不提示通關門檻。"
       }
     },
     {
@@ -626,7 +724,7 @@
       "principle": "結局不一律以能否承接下一專案作標題。依團隊協作、成果可信度及提前失敗原因提供差異化評語，保留任務完成事實；多項不足時同時說明。完整通關或有條件完成時怒氣或壓力達80%另附高管理成本提醒；此80%僅為評語門檻，不改變通關規則。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.5.1",
+        "version": "1.7",
         "chapters": [
           "CH01",
           "CH02",
@@ -634,7 +732,8 @@
           "CH04",
           "CH05",
           "CH06",
-          "CH07"
+          "CH07",
+          "CH08"
         ],
         "engine": "task-engine.js",
         "scope": "共用 ending 評語函式；原始劇情、選項、初始數值、時間及通關判定不變。"
@@ -648,7 +747,7 @@
       "principle": "結局須同時呈現結果標題、章節專屬評語及依實際決策歷史組成的個人回顧；同一結局可因路徑不同得到不同評語。保留全程工作紀錄、實際後果、四項指標前後值與增減、耗時與成果變動。結局關鍵決策須可定位到工作紀錄，不推測未發生的行為。",
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.6",
+        "version": "1.7",
         "chapters": [
           "CH01",
           "CH02",
@@ -656,7 +755,8 @@
           "CH04",
           "CH05",
           "CH06",
-          "CH07"
+          "CH07",
+          "CH08"
         ],
         "files": [
           "task-engine.js",
@@ -668,7 +768,46 @@
           "seededPlaythroughs": 7000,
           "method": "actual JavaScript engine and review executed; each chapter 1000 seeded terminal paths; verified history length, actual choice references and delta conservation; script syntax checks; not exhaustive nor real browser test"
         },
-        "selection": "優先選取未達標指標的最大實際損耗、超時末次決策、重複阻礙、有效成果及終止決策；並依時間排序。使用原本每一選項的專屬後果，不新增虛構行為。原通關判定不變。"
+        "selection": "優先選取未達標指標的最大實際損耗、超時末次決策、重複阻礙、有效成果及終止決策；並依時間排序。使用原本每一選項的專屬後果，不新增虛構行為。原通關判定不變。",
+        "chapter08Coverage": {
+          "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+          "testedRoutes": 6000,
+          "reachedNodes": 34,
+          "totalNodes": 34,
+          "choices": 110,
+          "outcomes": {
+            "win": 3626,
+            "conditional": 2299,
+            "anger": 73,
+            "both": 1,
+            "pressure": 1
+          },
+          "distinctReviews": {
+            "win": 1523,
+            "conditional": 2026,
+            "anger": 73,
+            "both": 1,
+            "pressure": 1
+          },
+          "qualifiedOpeningStrategyCombinations": [
+            "AA",
+            "AB",
+            "AC",
+            "BA",
+            "BB",
+            "BC",
+            "CA",
+            "CB",
+            "CC",
+            "DA",
+            "DB",
+            "DC"
+          ],
+          "extremeStrategy": {
+            "result": "anger",
+            "steps": 14
+          }
+        }
       }
     }
   ],
