@@ -23,7 +23,7 @@ window.CHAPTER03 = {
   "stages": {
     "start": {
       "title": "觀察現場",
-      "scene": "小 A 用舊流程，小 B 指出新版漏掉資料，小 C 不知道改版。你如何確認真正原因？",
+      "scene": "小 A 用舊流程，小 B 指出新版漏掉資料，小 C 不知道改版。你如何確認真正原因？\n\n新版流程已經完成——至少在你的上週報告裡是這樣。",
       "choices": [
         {
           "text": "觀察三人各完成一筆作業，記錄重工與資訊缺漏。",
@@ -34,7 +34,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "先比較新舊表單，再請三人示範差異。",
@@ -45,7 +51,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "先統計新版使用率，依使用率判斷是否需要再調查。",
@@ -54,7 +66,13 @@ window.CHAPTER03 = {
           "next": "start_path3",
           "feedback": "使用率不能指出具體流程缺陷。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先和小 B 詳談錯誤範例，再找小 A、小 C 核實。",
@@ -65,7 +83,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         }
       ]
     },
@@ -82,7 +106,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
@@ -93,7 +123,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "先補充操作文件，暫不修改表單。",
@@ -102,7 +138,13 @@ window.CHAPTER03 = {
           "next": "repair_path3",
           "feedback": "必要欄位仍缺，現場仍需補查。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先要求全員切換，再依使用回饋修正。",
@@ -111,7 +153,13 @@ window.CHAPTER03 = {
           "next": "repair_path4",
           "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -128,7 +176,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
@@ -139,7 +193,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "先補充操作文件，暫不修改表單。",
@@ -148,7 +208,13 @@ window.CHAPTER03 = {
           "next": "repair_path3",
           "feedback": "必要欄位仍缺，現場仍需補查。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先要求全員切換，再依使用回饋修正。",
@@ -157,7 +223,13 @@ window.CHAPTER03 = {
           "next": "repair_path4",
           "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -174,7 +246,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "比較表單並請三人示範。",
@@ -185,7 +263,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "再統計一輪使用率。",
@@ -194,7 +278,13 @@ window.CHAPTER03 = {
           "next": "start_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "以使用率推定大家不習慣。",
@@ -203,7 +293,13 @@ window.CHAPTER03 = {
           "next": "start_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -220,7 +316,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "比較表單並請三人示範。",
@@ -231,7 +333,13 @@ window.CHAPTER03 = {
           "grant": [
             "observe"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 22
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -240,7 +348,13 @@ window.CHAPTER03 = {
           "next": "start_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -257,7 +371,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
@@ -268,7 +388,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "先補充操作文件，暫不修改表單。",
@@ -277,7 +403,13 @@ window.CHAPTER03 = {
           "next": "repair_path3",
           "feedback": "必要欄位仍缺，現場仍需補查。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先要求全員切換，再依使用回饋修正。",
@@ -286,7 +418,13 @@ window.CHAPTER03 = {
           "next": "repair_path4",
           "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -303,7 +441,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請小 A、小 B 共同檢查修正版，再確認切換安排。",
@@ -314,7 +458,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "先補充操作文件，暫不修改表單。",
@@ -323,7 +473,13 @@ window.CHAPTER03 = {
           "next": "repair_path3",
           "feedback": "必要欄位仍缺，現場仍需補查。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先要求全員切換，再依使用回饋修正。",
@@ -332,7 +488,13 @@ window.CHAPTER03 = {
           "next": "repair_path4",
           "feedback": "缺欄位造成積壓；回到受控修正。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -349,7 +511,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "安排同事互相示範，最後三人各自實作驗收。",
@@ -360,7 +528,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 18
+          }
         },
         {
           "text": "辦一次說明會並收集出席紀錄。",
@@ -369,7 +543,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3",
           "feedback": "尚未確認實作能力。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先讓小 A、小 B 試跑，小 C 另約時段確認。",
@@ -378,7 +558,13 @@ window.CHAPTER03 = {
           "next": "adopt_path4",
           "feedback": "前兩人已試用，但完整採用仍未驗收。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -395,7 +581,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "安排同事互相示範，最後三人各自實作驗收。",
@@ -406,7 +598,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 18
+          }
         },
         {
           "text": "辦一次說明會並收集出席紀錄。",
@@ -415,7 +613,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3",
           "feedback": "尚未確認實作能力。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先讓小 A、小 B 試跑，小 C 另約時段確認。",
@@ -424,13 +628,19 @@ window.CHAPTER03 = {
           "next": "adopt_path4",
           "feedback": "前兩人已試用，但完整採用仍未驗收。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "repair_path3": {
       "title": "說明文件更厚了",
-      "scene": "小 B 看完新說明，仍需額外查數量單位，因為表單本身沒有欄位。",
+      "scene": "小 B 看完新說明，仍需額外查數量單位，因為表單本身沒有欄位。\n\n操作手冊越來越厚，表單還是少一格。",
       "choices": [
         {
           "text": "修正必要欄位及提示，確認安全切換。",
@@ -441,7 +651,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請使用者共同檢查修正版再安排試用。",
@@ -452,7 +668,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "再補更多操作說明。",
@@ -461,7 +683,13 @@ window.CHAPTER03 = {
           "next": "repair_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "要求小 B 自行記住單位。",
@@ -470,7 +698,13 @@ window.CHAPTER03 = {
           "next": "repair_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -487,7 +721,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "請使用者共同檢查修正版再安排試用。",
@@ -498,7 +738,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -507,7 +753,13 @@ window.CHAPTER03 = {
           "next": "repair_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -524,7 +776,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "與使用者共同修正並確認積壓處理。",
@@ -535,7 +793,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "繼續要求使用新版，事後補資料。",
@@ -544,7 +808,13 @@ window.CHAPTER03 = {
           "next": "repair_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "再發一次強制切換通知。",
@@ -553,7 +823,13 @@ window.CHAPTER03 = {
           "next": "repair_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -25,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -570,7 +846,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 10,
+            "confidence": 12
+          }
         },
         {
           "text": "與使用者共同修正並確認積壓處理。",
@@ -581,7 +863,13 @@ window.CHAPTER03 = {
           "grant": [
             "repair"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 14,
+            "confidence": 12
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -590,7 +878,13 @@ window.CHAPTER03 = {
           "next": "repair_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -607,7 +901,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "安排同事互相示範，最後三人各自實作驗收。",
@@ -618,7 +918,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 18
+          }
         },
         {
           "text": "辦一次說明會並收集出席紀錄。",
@@ -627,7 +933,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3",
           "feedback": "尚未確認實作能力。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先讓小 A、小 B 試跑，小 C 另約時段確認。",
@@ -636,7 +948,13 @@ window.CHAPTER03 = {
           "next": "adopt_path4",
           "feedback": "前兩人已試用，但完整採用仍未驗收。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -653,7 +971,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "請同事分段記錄耗時，確認是否是必要控制或重工。",
@@ -664,7 +988,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "先以錯誤率下降作為改善完成的證據。",
@@ -673,7 +1003,13 @@ window.CHAPTER03 = {
           "next": "measure_path3",
           "feedback": "速度目標仍未達成，不能結案。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "增加一批量測，確認13分鐘是否具代表性。",
@@ -684,7 +1020,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         }
       ]
     },
@@ -701,7 +1043,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "請同事分段記錄耗時，確認是否是必要控制或重工。",
@@ -712,7 +1060,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "先以錯誤率下降作為改善完成的證據。",
@@ -721,7 +1075,13 @@ window.CHAPTER03 = {
           "next": "measure_path3",
           "feedback": "速度目標仍未達成，不能結案。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "增加一批量測，確認13分鐘是否具代表性。",
@@ -732,13 +1092,19 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         }
       ]
     },
     "adopt_path3": {
       "title": "出席不等於會做",
-      "scene": "說明會結束，小 C 實作時仍不確定欄位怎麼填。",
+      "scene": "說明會結束，小 C 實作時仍不確定欄位怎麼填。\n\n簽到表全滿，實作成績卻還沒出來。",
       "choices": [
         {
           "text": "安排三人各自操作並記錄驗收。",
@@ -749,7 +1115,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 18
+          }
         },
         {
           "text": "先示範，再由每人獨立完成。",
@@ -760,7 +1132,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "再辦一次說明會。",
@@ -769,7 +1147,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "收集簽名確認已讀。",
@@ -778,7 +1162,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -795,7 +1185,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 18
+          }
         },
         {
           "text": "先示範，再由每人獨立完成。",
@@ -806,7 +1202,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -815,7 +1217,13 @@ window.CHAPTER03 = {
           "next": "adopt_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -832,7 +1240,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "安排小 C 示範並確認三人的完整紀錄。",
@@ -843,7 +1257,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "先以兩人成功代表全員。",
@@ -852,7 +1272,13 @@ window.CHAPTER03 = {
           "next": "adopt_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "再等小 C 自己有空。",
@@ -861,7 +1287,13 @@ window.CHAPTER03 = {
           "next": "adopt_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 16,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -878,7 +1310,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "安排小 C 示範並確認三人的完整紀錄。",
@@ -889,7 +1327,13 @@ window.CHAPTER03 = {
           "grant": [
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 32,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -898,7 +1342,13 @@ window.CHAPTER03 = {
           "next": "adopt_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -915,7 +1365,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "請同事分段記錄耗時，確認是否是必要控制或重工。",
@@ -926,7 +1382,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "先以錯誤率下降作為改善完成的證據。",
@@ -935,7 +1397,13 @@ window.CHAPTER03 = {
           "next": "measure_path3",
           "feedback": "速度目標仍未達成，不能結案。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "增加一批量測，確認13分鐘是否具代表性。",
@@ -946,7 +1414,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         }
       ]
     },
@@ -964,7 +1438,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
@@ -976,7 +1456,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "只測最快的幾筆來證明速度提升。",
@@ -985,7 +1471,13 @@ window.CHAPTER03 = {
           "next": "improve_path3",
           "feedback": "取樣不具可比性，需要重新驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
@@ -994,7 +1486,13 @@ window.CHAPTER03 = {
           "next": "improve_path4",
           "feedback": "短期安排不等於原目標完成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1012,7 +1510,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
@@ -1024,7 +1528,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "只測最快的幾筆來證明速度提升。",
@@ -1033,7 +1543,13 @@ window.CHAPTER03 = {
           "next": "improve_path3",
           "feedback": "取樣不具可比性，需要重新驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
@@ -1042,13 +1558,19 @@ window.CHAPTER03 = {
           "next": "improve_path4",
           "feedback": "短期安排不等於原目標完成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "measure_path3": {
       "title": "主管看見另一個指標",
-      "scene": "你展示錯誤下降，主管問為何速度從12變13分鐘。原改善目標仍未達成。",
+      "scene": "你展示錯誤下降，主管問為何速度從12變13分鐘。原改善目標仍未達成。\n\n錯誤少了，速度慢了；主管看著另一個數字沒有說話。",
       "choices": [
         {
           "text": "保留完整前後數據，分析重複輸入。",
@@ -1059,7 +1581,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "請同事分段記錄耗時及必要控制。",
@@ -1070,7 +1598,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "繼續只報品質改善。",
@@ -1079,7 +1613,13 @@ window.CHAPTER03 = {
           "next": "measure_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "再製作一份錯誤率圖表。",
@@ -1088,7 +1628,13 @@ window.CHAPTER03 = {
           "next": "measure_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 29,
+            "pressure": 21,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1105,7 +1651,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "請同事分段記錄耗時及必要控制。",
@@ -1116,7 +1668,13 @@ window.CHAPTER03 = {
           "grant": [
             "measure"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": 5,
+            "collaboration": 3,
+            "confidence": 30
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1125,7 +1683,13 @@ window.CHAPTER03 = {
           "next": "measure_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1143,7 +1707,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
@@ -1155,7 +1725,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "只測最快的幾筆來證明速度提升。",
@@ -1164,7 +1740,13 @@ window.CHAPTER03 = {
           "next": "improve_path3",
           "feedback": "取樣不具可比性，需要重新驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
@@ -1173,7 +1755,13 @@ window.CHAPTER03 = {
           "next": "improve_path4",
           "feedback": "短期安排不等於原目標完成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1191,7 +1779,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "調整資訊呈現與欄位帶入，保留控制點並重新驗證。",
@@ -1203,7 +1797,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "只測最快的幾筆來證明速度提升。",
@@ -1212,7 +1812,13 @@ window.CHAPTER03 = {
           "next": "improve_path3",
           "feedback": "取樣不具可比性，需要重新驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "先以品質優先取得短期試跑同意，速度改善留待下一輪。",
@@ -1221,7 +1827,13 @@ window.CHAPTER03 = {
           "next": "improve_path4",
           "feedback": "短期安排不等於原目標完成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1239,7 +1851,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。"
+          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "在例會展示前後數據和實際操作，確認接收與持續觀察。",
@@ -1251,7 +1869,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。"
+          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "只報告時間縮短33%，不附品質及採用證據。",
@@ -1260,7 +1884,13 @@ window.CHAPTER03 = {
           "next": "deliver_path3",
           "feedback": "驗收證據不完整。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "再做一份漂亮的成果簡報，不先交付現有證據。",
@@ -1269,7 +1899,13 @@ window.CHAPTER03 = {
           "next": "deliver_path4",
           "feedback": "多做簡報尚未完成驗收交接。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 8,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1287,7 +1923,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。"
+          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "在例會展示前後數據和實際操作，確認接收與持續觀察。",
@@ -1299,7 +1941,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。"
+          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "只報告時間縮短33%，不附品質及採用證據。",
@@ -1308,7 +1956,13 @@ window.CHAPTER03 = {
           "next": "deliver_path3",
           "feedback": "驗收證據不完整。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "再做一份漂亮的成果簡報，不先交付現有證據。",
@@ -1317,7 +1971,13 @@ window.CHAPTER03 = {
           "next": "deliver_path4",
           "feedback": "多做簡報尚未完成驗收交接。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 8,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1335,7 +1995,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 53
+          }
         },
         {
           "text": "保留控制點，調整欄位後重新驗證。",
@@ -1347,7 +2013,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "再挑選幾筆速度最快的紀錄。",
@@ -1356,7 +2028,13 @@ window.CHAPTER03 = {
           "next": "improve_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "改用最佳單筆時間回報。",
@@ -1365,7 +2043,13 @@ window.CHAPTER03 = {
           "next": "improve_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         }
       ]
     },
@@ -1383,7 +2067,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 53
+          }
         },
         {
           "text": "保留控制點，調整欄位後重新驗證。",
@@ -1395,7 +2085,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1404,7 +2100,13 @@ window.CHAPTER03 = {
           "next": "improve_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1422,7 +2124,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "保留必要控制，調整欄位並測量。",
@@ -1434,7 +2142,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 53
+          }
         },
         {
           "text": "維持短期試跑，暫不改善速度。",
@@ -1443,7 +2157,13 @@ window.CHAPTER03 = {
           "next": "improve_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 13,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "以試跑同意當成完成依據。",
@@ -1452,7 +2172,13 @@ window.CHAPTER03 = {
           "next": "improve_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1470,7 +2196,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 42,
+            "confidence": 56
+          }
         },
         {
           "text": "保留必要控制，調整欄位並測量。",
@@ -1482,7 +2214,13 @@ window.CHAPTER03 = {
             "improve",
             "adopt"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 42,
+            "confidence": 53
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1491,7 +2229,13 @@ window.CHAPTER03 = {
           "next": "improve_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1509,7 +2253,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。"
+          "ending": "你交付完整前後數據、三人操作及積壓紀錄，並安排後續觀察。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "在例會展示前後數據和實際操作，確認接收與持續觀察。",
@@ -1521,7 +2271,13 @@ window.CHAPTER03 = {
             "deliver"
           ],
           "drop": [],
-          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。"
+          "ending": "你展示實際操作與前後數據，主管確認改善已完成，持續觀察另有安排。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "只報告時間縮短33%，不附品質及採用證據。",
@@ -1530,7 +2286,13 @@ window.CHAPTER03 = {
           "next": "deliver_path3",
           "feedback": "驗收證據不完整。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "再做一份漂亮的成果簡報，不先交付現有證據。",
@@ -1539,7 +2301,13 @@ window.CHAPTER03 = {
           "next": "deliver_path4",
           "feedback": "多做簡報尚未完成驗收交接。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 8,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1556,7 +2324,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "直接展示完整數據及三人操作紀錄。",
@@ -1567,7 +2341,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "繼續只強調時間縮短。",
@@ -1576,7 +2356,13 @@ window.CHAPTER03 = {
           "next": "deliver_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "請主管先接受單一指標。",
@@ -1585,7 +2371,13 @@ window.CHAPTER03 = {
           "next": "deliver_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -1602,7 +2394,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "直接展示完整數據及三人操作紀錄。",
@@ -1613,7 +2411,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1622,13 +2426,19 @@ window.CHAPTER03 = {
           "next": "deliver_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
     "deliver_path4": {
       "title": "簡報做完，驗收還在等",
-      "scene": "新簡報已完成，但現有證據未正式交接。",
+      "scene": "新簡報已完成，但現有證據未正式交接。\n\n簡報已經很漂亮，驗收還在門外排隊。",
       "choices": [
         {
           "text": "交付現有完整驗收紀錄。",
@@ -1639,7 +2449,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "用短會確認成果與接收。",
@@ -1650,7 +2466,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "再調整簡報版面。",
@@ -1659,7 +2481,13 @@ window.CHAPTER03 = {
           "next": "deliver_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "等下次會議才交付。",
@@ -1668,7 +2496,13 @@ window.CHAPTER03 = {
           "next": "deliver_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 16,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1685,7 +2519,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 23
+          }
         },
         {
           "text": "用短會確認成果與接收。",
@@ -1696,7 +2536,13 @@ window.CHAPTER03 = {
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 20
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1705,13 +2551,19 @@ window.CHAPTER03 = {
           "next": "deliver_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     }
   },
   "id": "CH03",
-  "version": "1.1",
+  "version": "1.3",
   "status": "IMPLEMENTED",
   "initialAnger": 45,
   "openingTitle": "完成了？・星期一09:00",
@@ -1722,25 +2574,54 @@ window.CHAPTER03 = {
     "MGR-013",
     "MGR-014",
     "MGR-015",
-    "GAME-001"
+    "GAME-001",
+    "GAME-003"
   ],
   "legacyVersion": "0.8",
   "validation": {
-    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-    "states": 59611,
-    "stages": 38,
-    "winStates": 6548,
-    "lossStates": 2547,
-    "highAngerWinStates": 3597,
-    "terminal": {
-      "anger": 2547,
-      "win": 6548
+    "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+    "testedStates": 100000,
+    "exhaustive": false,
+    "reachedNodes": 38,
+    "totalNodes": 38,
+    "outcomes": {
+      "win": 14338,
+      "conditional": 5283
     },
-    "mainStages": 6,
-    "distinctNarrativeBranches": 32,
-    "mergedContinuationScenes": 12,
-    "unusedPhaseNodesRemoved": 0
+    "examples": {
+      "win": {
+        "metrics": {
+          "anger": 48,
+          "pressure": 25,
+          "collaboration": 85,
+          "confidence": 92
+        },
+        "flags": 6
+      },
+      "conditional": {
+        "metrics": {
+          "anger": 57,
+          "pressure": 34,
+          "collaboration": 82,
+          "confidence": 76
+        },
+        "flags": 6
+      }
+    },
+    "storyGraphPreserved": true
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
-  "endingText": "三位同事能獨立操作，平均時間由12降至8分鐘，錯誤由4降至1筆，無新增積壓。改善效果有實際驗收證據。"
+  "endingText": "三位同事能獨立操作，平均時間由12降至8分鐘，錯誤由4降至1筆，無新增積壓。改善效果有實際驗收證據。",
+  "initialMetrics": {
+    "anger": 45,
+    "pressure": 45,
+    "collaboration": 45,
+    "confidence": 40
+  },
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
+  }
 };
