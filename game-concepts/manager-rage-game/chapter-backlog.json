@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -201,11 +201,19 @@
       "goal": "整理事實和選項，取得適當決策並完成必要行動與交接。",
       "initialAnger": 30,
       "status": "PROPOSED",
-      "chapter": null,
+      "chapter": "CH06",
       "ruleIds": [
         "MGR-011",
         "MGR-014"
-      ]
+      ],
+      "proposal": "chapter-06-proposal.json",
+      "playerGoal": "星期五前，完成物料交接延誤問題的改善。",
+      "initialMetricsProposal": {
+        "anger": 30,
+        "pressure": 40,
+        "collaboration": 48,
+        "confidence": 40
+      }
     },
     {
       "id": "SC-005",
