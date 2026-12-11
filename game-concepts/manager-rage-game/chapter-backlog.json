@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至四章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -17,8 +17,29 @@
       "ruleIds": [
         "MGR-011",
         "MGR-012",
-        "MGR-013"
-      ]
+        "MGR-013",
+        "GAME-001"
+      ],
+      "implementation": {
+        "version": "1.0",
+        "path": "play-ch01.html",
+        "validation": {
+          "method": "reachable unique states (stage, anger, time, evidence), not route count",
+          "states": 15856,
+          "winStates": 5496,
+          "lossStates": 463,
+          "highAngerWinStates": 2272,
+          "loopWinTransitions": 10119,
+          "stages": 5,
+          "loopNodes": 5,
+          "allPositiveStages": 1,
+          "terminalTypes": [
+            "anger",
+            "win",
+            "deadline"
+          ]
+        }
+      }
     },
     {
       "id": "SC-002",
@@ -33,48 +54,26 @@
         "MGR-011",
         "MGR-013",
         "MGR-014",
-        "MGR-015"
+        "MGR-015",
+        "GAME-001"
       ],
       "implementation": {
-        "version": "0.7.1",
+        "version": "1.0",
         "path": "play-ch02.html",
         "validation": {
-          "nodes": 43,
-          "reached": 43,
-          "wins": 94,
-          "losses": 75,
-          "min": 3,
-          "max": 8,
-          "endingCounts": {
-            "winA": 20,
-            "winB": 13,
-            "winScope": 4,
-            "winC": 17,
-            "winD": 26,
-            "winE": 14
-          },
-          "firstBranches": {
-            "A": {
-              "wins": 20,
-              "losses": 16
-            },
-            "B": {
-              "wins": 16,
-              "losses": 14
-            },
-            "C": {
-              "wins": 17,
-              "losses": 14
-            },
-            "D": {
-              "wins": 27,
-              "losses": 18
-            },
-            "E": {
-              "wins": 14,
-              "losses": 13
-            }
-          }
+          "method": "reachable unique states (stage, anger, time, evidence), not route count",
+          "states": 18639,
+          "winStates": 5689,
+          "lossStates": 586,
+          "highAngerWinStates": 2903,
+          "loopWinTransitions": 9190,
+          "stages": 6,
+          "loopNodes": 6,
+          "allPositiveStages": 2,
+          "terminalTypes": [
+            "anger",
+            "win"
+          ]
         }
       }
     },
@@ -120,48 +119,26 @@
         "MGR-012",
         "MGR-013",
         "MGR-014",
-        "MGR-015"
+        "MGR-015",
+        "GAME-001"
       ],
       "implementation": {
-        "version": "0.8",
+        "version": "1.0",
         "path": "play-ch03.html",
         "validation": {
-          "nodes": 40,
-          "reached": 40,
-          "wins": 92,
-          "losses": 80,
-          "min": 3,
-          "max": 8,
-          "endingCounts": {
-            "winA": 8,
-            "winF": 46,
-            "winB": 7,
-            "winC": 6,
-            "winD": 17,
-            "winE": 8
-          },
-          "firstBranches": {
-            "A": {
-              "wins": 16,
-              "losses": 14
-            },
-            "B": {
-              "wins": 14,
-              "losses": 13
-            },
-            "C": {
-              "wins": 12,
-              "losses": 12
-            },
-            "D": {
-              "wins": 34,
-              "losses": 26
-            },
-            "E": {
-              "wins": 16,
-              "losses": 15
-            }
-          }
+          "method": "reachable unique states (stage, anger, time, evidence), not route count",
+          "states": 36575,
+          "winStates": 9599,
+          "lossStates": 1224,
+          "highAngerWinStates": 5863,
+          "loopWinTransitions": 17336,
+          "stages": 6,
+          "loopNodes": 6,
+          "allPositiveStages": 1,
+          "terminalTypes": [
+            "anger",
+            "win"
+          ]
         }
       }
     },
@@ -179,48 +156,26 @@
         "MGR-013",
         "MGR-014",
         "MGR-015",
-        "MGR-016"
+        "MGR-016",
+        "GAME-001"
       ],
       "implementation": {
-        "version": "0.9.1",
+        "version": "1.0",
         "path": "play-ch04.html",
         "validation": {
-          "nodes": 38,
-          "reached": 38,
-          "wins": 90,
-          "losses": 78,
-          "min": 3,
-          "max": 8,
-          "endingCounts": {
-            "winA": 8,
-            "winF": 45,
-            "winB": 7,
-            "winC": 8,
-            "winD": 15,
-            "winE": 7
-          },
-          "firstBranches": {
-            "A": {
-              "wins": 16,
-              "losses": 14
-            },
-            "B": {
-              "wins": 14,
-              "losses": 13
-            },
-            "C": {
-              "wins": 16,
-              "losses": 14
-            },
-            "D": {
-              "wins": 30,
-              "losses": 24
-            },
-            "E": {
-              "wins": 14,
-              "losses": 13
-            }
-          }
+          "method": "reachable unique states (stage, anger, time, evidence), not route count",
+          "states": 16930,
+          "winStates": 6042,
+          "lossStates": 967,
+          "highAngerWinStates": 4992,
+          "loopWinTransitions": 10314,
+          "stages": 6,
+          "loopNodes": 6,
+          "allPositiveStages": 5,
+          "terminalTypes": [
+            "anger",
+            "win"
+          ]
         }
       }
     },
