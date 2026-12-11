@@ -1,5 +1,5 @@
 {
-  "version": "2.8",
+  "version": "2.9",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -493,10 +493,20 @@
       "background": "主管上星期例行會議交辦分析近六個月工廠生產表現及改善方向。玩家收集製造、品質、工程、生管資料，製作二十多頁表格圖表；例行會議上主管問：「所以，你從這些數字看到了什麼？」玩家逐一解釋數字，主管再問：「這些數字我自己也會看。我想知道的是，現在有什麼問題？接下來我們應該做什麼？」",
       "goal": "釐清分析目的、驗證口徑與可比性、辨識趨勢及相互關係、區分已知事實與待驗證原因、量化影響、比較改善策略、形成明確結論與可執行建議及驗證安排。",
       "initialAnger": 30,
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "chapter": "CH08",
       "ruleIds": [
-        "MGR-012"
+        "MGR-011",
+        "MGR-012",
+        "MGR-014",
+        "MGR-016",
+        "MGR-017",
+        "GAME-001",
+        "GAME-002",
+        "GAME-003",
+        "GAME-004",
+        "GAME-005",
+        "GAME-006"
       ],
       "proposal": "chapter-08-proposal.json",
       "playerGoal": "星期五前，完成工廠生產表現分析報告。",
@@ -509,6 +519,55 @@
       "confirmedTheme": {
         "status": "CONFIRMED",
         "principle": "量化不是只提供數字；應從數據產生分析、趨勢、策略與結論。"
+      },
+      "initialMetrics": {
+        "anger": 30,
+        "pressure": 40,
+        "collaboration": 50,
+        "confidence": 35
+      },
+      "implementation": {
+        "version": "1.7",
+        "path": "play-ch08.html",
+        "validation": {
+          "method": "actual engine and review, seeded random and evidence-biased terminal playthroughs; not exhaustive",
+          "testedRoutes": 6000,
+          "reachedNodes": 34,
+          "totalNodes": 34,
+          "choices": 110,
+          "outcomes": {
+            "win": 3626,
+            "conditional": 2299,
+            "anger": 73,
+            "both": 1,
+            "pressure": 1
+          },
+          "distinctReviews": {
+            "win": 1523,
+            "conditional": 2026,
+            "anger": 73,
+            "both": 1,
+            "pressure": 1
+          },
+          "qualifiedOpeningStrategyCombinations": [
+            "AA",
+            "AB",
+            "AC",
+            "BA",
+            "BB",
+            "BC",
+            "CA",
+            "CB",
+            "CC",
+            "DA",
+            "DB",
+            "DC"
+          ],
+          "extremeStrategy": {
+            "result": "anger",
+            "steps": 14
+          }
+        }
       }
     },
     {
