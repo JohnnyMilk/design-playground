@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一章｜消失的工作進度</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 01 · V1.1</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第一章｜消失的工作進度</h1><p>上星期主管指定你負責彙整部門報告，星期四16:00前交付，供星期五09:00跨部門會議使用。你沒有設定中間收件與審閱時間，也未逐日追蹤。直到今天開始整合才發現：小 A已交的初稿有兩筆錯誤數據、小 B的章節遲遲未交、小 C自己的部分已完成。整份報告只有約六成可用，交付期限已過。主管問：「我請你負責彙整整份報告，怎麼到今天才發現來不及？明天的會議要用，你現在打算怎麼處理？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五09:00會議前交付經全篇審閱、可核實的完整報告；如經授權縮減範圍，須交付全部約定內容並記錄延後項目。</p><p>初始怒氣 25%。怒氣是失敗限制，不是工作目標。依事情處理順序完成必要成果；錯誤可能造成重工、時間及累積怒氣。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>消失的工作進度</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">25%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.1 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER01 = {
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 01 · V1.1</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第一章｜消失的工作進度</h1><p>上星期主管指定你負責彙整部門報告，星期四16:00前交付，供星期五09:00跨部門會議使用。你沒有設定中間收件與審閱時間，也未逐日追蹤。直到今天開始整合才發現：小 A已交的初稿有兩筆錯誤數據、小 B的章節遲遲未交、小 C自己的部分已完成。整份報告只有約六成可用，交付期限已過。主管問：「我請你負責彙整整份報告，怎麼到今天才發現來不及？明天的會議要用，你現在打算怎麼處理？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五09:00會議前交付經全篇審閱、可核實的完整報告；如經授權縮減範圍，須交付全部約定內容並記錄延後項目。</p><p>初始怒氣 25%。怒氣是失敗限制，不是工作目標。每個決策會帶你進入新的故事情境。依實際工作順序完成必要成果；錯誤會帶來不同事件及補救機會。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>消失的工作進度</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">25%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.1 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER01 = {
   "num": "01",
   "title": "消失的工作進度",
   "deadline": 990,
@@ -75,30 +75,102 @@
     },
     "start_path1": {
       "title": "缺漏清單攤開",
-      "scene": "你逐章核對，發現小 A 的數字與來源不一致，小 B 的章節空白。小 C 拿著已完成的部分問能否先交。",
+      "scene": "你逐章核對，發現小 A 的數字與來源不一致，小 B 的章節空白。小 C 拿著已完成的部分問能否先交。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
     },
     "start_path2": {
       "title": "先找到小 B",
-      "scene": "小 B 說還有兩張表需要整理。你取得預計交件時間後，回頭清查全篇，發現小 A 的兩筆錯誤。",
+      "scene": "小 B 說還有兩張表需要整理。你取得預計交件時間後，回頭清查全篇，發現小 A 的兩筆錯誤。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
@@ -188,15 +260,51 @@
     },
     "start_path4": {
       "title": "從會議需求倒推",
-      "scene": "你核對明早議程，標出會議必需的數據與章節，確認目前缺口。",
+      "scene": "你核對明早議程，標出會議必需的數據與章節，確認目前缺口。\n\n小 A 兩筆數字需回查來源，小 B 尚未交件，小 C 個人部分已完成。你需保留全篇審閱時間。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "三人平行處理，設定今晚收件及明早覆核的檢查點。",
           "anger": 0,
-          "minutes": 1,
-          "next": "plan",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 20,
+          "next": "plan_path1",
+          "feedback": "各項工作已有期限與責任人。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
+          "anger": 1,
+          "minutes": 30,
+          "next": "plan_path2",
+          "feedback": "已確認支援分工與收件時點。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
+          "drop": []
+        },
+        {
+          "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
+          "anger": 8,
+          "minutes": 60,
+          "next": "plan_path3",
+          "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
+          "anger": 4,
+          "minutes": 35,
+          "next": "plan_path4",
+          "feedback": "交付範圍與團隊時程已確認。",
+          "grant": [
+            "schedule",
+            "team"
+          ],
           "drop": []
         }
       ]
@@ -254,30 +362,102 @@
     },
     "plan_path1": {
       "title": "三個人同時動起來",
-      "scene": "小 A 回查來源，小 B 補件，小 C 協助整理。你留出今晚收件及明早覆核的時間。",
+      "scene": "小 A 回查來源，小 B 補件，小 C 協助整理。你留出今晚收件及明早覆核的時間。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
     },
     "plan_path2": {
       "title": "小 C 加入共同交付",
-      "scene": "小 C 原本準備單獨交件，聽完安排後同意支援小 A，你則追蹤小 B。",
+      "scene": "小 C 原本準備單獨交件，聽完安排後同意支援小 A，你則追蹤小 B。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
@@ -371,15 +551,51 @@
     },
     "plan_path4": {
       "title": "會議範圍確定",
-      "scene": "主管確認會議必須使用的內容，你依此安排小 A、小 B 與小 C 的工作及覆核時段。",
+      "scene": "主管確認會議必須使用的內容，你依此安排小 A、小 B 與小 C 的工作及覆核時段。\n\n小 A 提供來源資料，小 B 還需整理部分內容。小 C 可支援，但不能代替原作者確認數字。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "請小 A 核實兩筆數字，並與小 B 同步補件；確認來源與作者覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "fix",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 150,
+          "next": "fix_path1",
+          "feedback": "兩筆錯誤修正、遲交章節取得。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
+          "anger": 2,
+          "minutes": 120,
+          "next": "fix_path2",
+          "feedback": "共同補件及作者核對完成。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
+          "anger": 9,
+          "minutes": 60,
+          "next": "fix_path3",
+          "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
+          "drop": []
+        },
+        {
+          "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
+          "anger": 5,
+          "minutes": 110,
+          "next": "fix_path4",
+          "feedback": "授權範圍內內容已取得，延後責任已記錄。",
+          "grant": [
+            "correct",
+            "receive"
+          ],
           "drop": []
         }
       ]
@@ -437,14 +653,45 @@
     },
     "fix_path1": {
       "title": "兩筆數字都有來源",
-      "scene": "小 A 提供修正來源，小 B 也補齊章節。你將作者確認的資料納入報告。",
+      "scene": "小 A 提供修正來源，小 B 也補齊章節。你將作者確認的資料納入報告。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -452,14 +699,45 @@
     },
     "fix_path2": {
       "title": "團隊把缺口補起來",
-      "scene": "你重算兩筆數字，小 A 完成覆核；小 C 協助小 B 整理，三人的資料終於齊備。",
+      "scene": "你重算兩筆數字，小 A 完成覆核；小 C 協助小 B 整理，三人的資料終於齊備。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -554,14 +832,45 @@
     },
     "fix_path4": {
       "title": "會議內容正式縮減",
-      "scene": "小 B 確認部分非必要資料來不及。主管正式同意延後該部分，你記下責任與期限，核實所有保留內容。",
+      "scene": "小 B 確認部分非必要資料來不及。主管正式同意延後該部分，你記下責任與期限，核實所有保留內容。\n\n所有約定章節已取得。需要確認全篇數字、口徑、前後矛盾及完整性，而非只合併檔案。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "逐章通讀，交叉核對總表、圖表及來源，請作者修正並再次覆核。",
           "anger": 0,
-          "minutes": 1,
-          "next": "review",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 100,
+          "next": "review_path1",
+          "feedback": "全篇審閱及修正驗證完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
+          "anger": 1,
+          "minutes": 80,
+          "next": "review_path2",
+          "feedback": "全篇覆核及共同交付品質確認完成。",
+          "grant": [
+            "review"
+          ],
+          "drop": []
+        },
+        {
+          "text": "以各作者已確認的章節為準，只核對目錄及格式。",
+          "anger": 10,
+          "minutes": 40,
+          "next": "review_path3",
+          "feedback": "交叉章節口徑尚未確認，需補審。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
+          "anger": 5,
+          "minutes": 55,
+          "next": "review_path4",
+          "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
           "drop": []
         }
@@ -615,14 +924,47 @@
     },
     "review_path1": {
       "title": "全篇交叉核對",
-      "scene": "你發現總表與其中一章口徑不同，請作者修正並再次覆核；整份約定內容現在一致。",
+      "scene": "你發現總表與其中一章口徑不同，請作者修正並再次覆核；整份約定內容現在一致。\n\n全篇已審閱。星期四16:00原期限已過，會議前仍須交付正式版本。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "正式交付並確認會議使用者取得正確版本及範圍。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 15,
+          "next": "done",
+          "feedback": "報告已正式交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+        },
+        {
+          "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
+          "anger": 0,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "會議使用者取得可用報告。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+        },
+        {
+          "text": "先將各章節分別發出，等會議再確認使用版本。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "缺少統一正式版本與接收確認。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一輪額外格式調整後才交付。",
+          "anger": 3,
+          "minutes": 35,
+          "next": "deliver_path4",
+          "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
           "drop": []
         }
@@ -630,14 +972,47 @@
     },
     "review_path2": {
       "title": "兩人平行覆核",
-      "scene": "小 C 核對總表，你逐章閱讀。兩人交換結果，修正了跨章節不一致。",
+      "scene": "小 C 核對總表，你逐章閱讀。兩人交換結果，修正了跨章節不一致。\n\n全篇已審閱。星期四16:00原期限已過，會議前仍須交付正式版本。",
       "choices": [
         {
-          "text": "依已確認的結果，進入下一項工作。",
+          "text": "正式交付並確認會議使用者取得正確版本及範圍。",
           "anger": 0,
-          "minutes": 1,
-          "next": "deliver",
-          "feedback": "工作依實際成果推進。",
+          "minutes": 15,
+          "next": "done",
+          "feedback": "報告已正式交付。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+        },
+        {
+          "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
+          "anger": 0,
+          "minutes": 20,
+          "next": "done",
+          "feedback": "會議使用者取得可用報告。",
+          "grant": [
+            "deliver"
+          ],
+          "drop": [],
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+        },
+        {
+          "text": "先將各章節分別發出，等會議再確認使用版本。",
+          "anger": 7,
+          "minutes": 20,
+          "next": "deliver_path3",
+          "feedback": "缺少統一正式版本與接收確認。",
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "再做一輪額外格式調整後才交付。",
+          "anger": 3,
+          "minutes": 35,
+          "next": "deliver_path4",
+          "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
           "drop": []
         }
@@ -1053,14 +1428,20 @@
   },
   "legacyVersion": "0.6.2",
   "validation": {
-    "method": "reachable unique states (stage, anger, time, evidence)",
-    "states": 64873,
+    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+    "states": 27933,
     "stages": 30,
-    "winStates": 11708,
-    "lossStates": 2509,
-    "highAngerWinStates": 5650,
+    "winStates": 3744,
+    "lossStates": 850,
+    "highAngerWinStates": 1489,
+    "terminal": {
+      "anger": 850,
+      "win": 3744
+    },
+    "mainStages": 5,
     "distinctNarrativeBranches": 25,
-    "mainStages": 5
+    "mergedContinuationScenes": 11,
+    "unusedPhaseNodesRemoved": 0
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
   "endingText": "明早會議取得經全篇覆核的正式報告；即使原期限曾逾期，你仍完成約定範圍、團隊協作與正式交付。"
