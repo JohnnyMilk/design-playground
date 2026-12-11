@@ -1,0 +1,5 @@
+(function(root){"use strict";
+function initial(data){return {stage:"start",anger:data.initialAnger,minutes:0,flags:[],history:[],result:null};}
+function step(data,state,index){if(state.result)throw Error("ended");const stage=data.stages[state.stage],c=stage.choices[index];if(!c)throw Error("invalid choice");const flags=new Set(state.flags);for(const f of c.drop||[])flags.delete(f);for(const f of c.grant||[])flags.add(f);const anger=Math.max(0,Math.min(100,state.anger+c.anger));const minutes=state.minutes+c.minutes;let next=c.next,result=null;const all=data.required.every(f=>flags.has(f));if(anger>=100)result="anger";else if(minutes>data.deadline)result="deadline";else if(next==="done"){if(!all)throw Error("incomplete win");result="win";}const history=[...state.history,{stage:state.stage,choice:c.text,delta:anger-state.anger,anger,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next}];return {stage:next,anger,minutes,flags:[...flags],history,result};}
+root.TaskEngine={initial,step};
+})(typeof window!=="undefined"?window:globalThis);
