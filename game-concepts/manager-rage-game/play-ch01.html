@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使命必達｜第一章｜消失的工作進度</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 01 · V1.1</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第一章｜消失的工作進度</h1><p>上星期主管指定你負責彙整部門報告，星期四16:00前交付，供星期五09:00跨部門會議使用。你沒有設定中間收件與審閱時間，也未逐日追蹤。直到今天開始整合才發現：小 A已交的初稿有兩筆錯誤數據、小 B的章節遲遲未交、小 C自己的部分已完成。整份報告只有約六成可用，交付期限已過。主管問：「我請你負責彙整整份報告，怎麼到今天才發現來不及？明天的會議要用，你現在打算怎麼處理？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五09:00會議前交付經全篇審閱、可核實的完整報告；如經授權縮減範圍，須交付全部約定內容並記錄延後項目。</p><p>初始怒氣 25%。怒氣是失敗限制，不是工作目標。每個決策會帶你進入新的故事情境。依實際工作順序完成必要成果；錯誤會帶來不同事件及補救機會。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>消失的工作進度</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">25%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.1 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER01 = {
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 01 · V1.3</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第一章｜消失的工作進度</h1><p>上星期主管指定你負責彙整部門報告，星期四16:00前交付，供星期五09:00跨部門會議使用。你沒有設定中間收件與審閱時間，也未逐日追蹤。直到今天開始整合才發現：小 A已交的初稿有兩筆錯誤數據、小 B的章節遲遲未交、小 C自己的部分已完成。整份報告只有約六成可用，交付期限已過。主管問：「我請你負責彙整整份報告，怎麼到今天才發現來不及？明天的會議要用，你現在打算怎麼處理？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五09:00會議前交付經全篇審閱、可核實的完整報告；如經授權縮減範圍，須交付全部約定內容並記錄延後項目。</p><p>怒氣與專案壓力達100%會提前結束；任務完成後，團隊協作至少60%、成果可信度至少80%才能完整通關。數值不預告選項效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>消失的工作進度</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.3 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER01 = {
   "num": "01",
   "title": "消失的工作進度",
   "deadline": 990,
@@ -27,7 +27,7 @@
   "stages": {
     "start": {
       "title": "清查報告",
-      "scene": "目前只有約六成可用。明早會議不能使用未核實的數字。你先怎麼分配剩餘時間？",
+      "scene": "目前只有約六成可用。明早會議不能使用未核實的數字。你先怎麼分配剩餘時間？\n\n報告檔案不少，但能上會議桌的內容只有六成。",
       "choices": [
         {
           "text": "先逐章清點缺漏及資料來源，再排補救時程。",
@@ -38,7 +38,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 14
+          }
         },
         {
           "text": "先找小 B 確認交件時間，再清查其他章節。",
@@ -49,7 +55,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 14
+          }
         },
         {
           "text": "先整理已有六成內容，待其餘資料到齊再查。",
@@ -58,7 +70,13 @@
           "next": "start_path3",
           "feedback": "排版先完成，仍不知道全篇缺口；必須回到清查。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先核對會議必需內容，再逐章盤點資料缺漏。",
@@ -69,7 +87,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 17
+          }
         }
       ]
     },
@@ -87,7 +111,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
@@ -99,7 +129,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
@@ -108,7 +144,13 @@
           "next": "plan_path3",
           "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
@@ -120,7 +162,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         }
       ]
     },
@@ -138,7 +186,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
@@ -150,7 +204,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
@@ -159,7 +219,13 @@
           "next": "plan_path3",
           "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
@@ -171,13 +237,19 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         }
       ]
     },
     "start_path3": {
       "title": "排版完成，內容還是空的",
-      "scene": "你整理好六成內容，小 C 問：「剩下的要留白嗎？」你才發現未確認缺件及來源。",
+      "scene": "你整理好六成內容，小 C 問：「剩下的要留白嗎？」你才發現未確認缺件及來源。\n\n版面已經像正式報告，內容卻還在等人。",
       "choices": [
         {
           "text": "先盤點每章缺漏與來源，列出責任人。",
@@ -188,7 +260,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 14
+          }
         },
         {
           "text": "先找小 B 確認交件，再核對其他章節。",
@@ -199,7 +277,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 17
+          }
         },
         {
           "text": "繼續整理已完成部分，暫不清查。",
@@ -208,7 +292,13 @@
           "next": "start_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 27,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -9
+          }
         },
         {
           "text": "等資料全部到齊才開始清查。",
@@ -217,7 +307,13 @@
           "next": "start_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 23,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -234,7 +330,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 14
+          }
         },
         {
           "text": "先找小 B 確認交件，再核對其他章節。",
@@ -245,7 +347,13 @@
           "grant": [
             "inventory"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 17
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -254,7 +362,13 @@
           "next": "start_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -272,7 +386,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
@@ -284,7 +404,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
@@ -293,7 +419,13 @@
           "next": "plan_path3",
           "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
@@ -305,7 +437,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         }
       ]
     },
@@ -323,7 +461,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "請小 C 協助核對小 A 的來源，自己追小 B；約定共同交付。",
@@ -335,7 +479,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "依章節順序逐一收件、逐一校對，最後統一安排。",
@@ -344,7 +494,13 @@
           "next": "plan_path3",
           "feedback": "串行安排讓未收件章節無法排定；要重排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先與主管確認必需範圍及最晚交付點，再協調三人。",
@@ -356,7 +512,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         }
       ]
     },
@@ -374,7 +536,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -4,
+            "collaboration": 25,
+            "confidence": 43
+          }
         },
         {
           "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
@@ -386,7 +554,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
@@ -395,7 +569,13 @@
           "next": "fix_path3",
           "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
@@ -407,7 +587,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 40
+          }
         }
       ]
     },
@@ -425,7 +611,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -4,
+            "collaboration": 25,
+            "confidence": 43
+          }
         },
         {
           "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
@@ -437,7 +629,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
@@ -446,7 +644,13 @@
           "next": "fix_path3",
           "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
@@ -458,13 +662,19 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 40
+          }
         }
       ]
     },
     "plan_path3": {
       "title": "等完一章又一章",
-      "scene": "小 A 還在查資料，小 B 不知道你何時需要章節，小 C 已準備離開。串行收件讓剩餘工作無法安排。",
+      "scene": "小 A 還在查資料，小 B 不知道你何時需要章節，小 C 已準備離開。串行收件讓剩餘工作無法安排。\n\n大家都在忙，只是沒有在同一個時程上忙。",
       "choices": [
         {
           "text": "重新安排平行補件與共同覆核時段。",
@@ -476,7 +686,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "先確認會議範圍，再安排三人的交付時點。",
@@ -488,7 +704,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         },
         {
           "text": "繼續依章節順序等候。",
@@ -497,7 +719,13 @@
           "next": "plan_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先把小 C 的部分獨立交出。",
@@ -506,7 +734,13 @@
           "next": "plan_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -524,7 +758,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 50,
+            "confidence": 9
+          }
         },
         {
           "text": "先確認會議範圍，再安排三人的交付時點。",
@@ -536,7 +776,13 @@
             "schedule",
             "team"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 46,
+            "confidence": 6
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -545,7 +791,13 @@
           "next": "plan_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -563,7 +815,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -4,
+            "collaboration": 25,
+            "confidence": 43
+          }
         },
         {
           "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
@@ -575,7 +833,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
@@ -584,7 +848,13 @@
           "next": "fix_path3",
           "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
@@ -596,7 +866,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 40
+          }
         }
       ]
     },
@@ -614,7 +890,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -4,
+            "collaboration": 25,
+            "confidence": 43
+          }
         },
         {
           "text": "自己先用來源重算，再請小 A 覆核；請小 C 協助小 B 整理。",
@@ -626,7 +908,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "先將疑似正確的數字填入，等小 A 有空再確認。",
@@ -635,7 +923,13 @@
           "next": "fix_path3",
           "feedback": "數字仍未核實，必須重新確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "若小 B 無法按時補齊，取得主管對會議範圍調整的授權，核實保留內容及小 A 數字。",
@@ -647,7 +941,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 40
+          }
         }
       ]
     },
@@ -664,7 +964,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
@@ -675,7 +981,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "以各作者已確認的章節為準，只核對目錄及格式。",
@@ -684,7 +996,13 @@
           "next": "review_path3",
           "feedback": "交叉章節口徑尚未確認，需補審。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
@@ -693,7 +1011,13 @@
           "next": "review_path4",
           "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -710,7 +1034,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
@@ -721,7 +1051,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "以各作者已確認的章節為準，只核對目錄及格式。",
@@ -730,7 +1066,13 @@
           "next": "review_path3",
           "feedback": "交叉章節口徑尚未確認，需補審。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
@@ -739,7 +1081,13 @@
           "next": "review_path4",
           "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -757,7 +1105,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 25,
+            "confidence": 40
+          }
         },
         {
           "text": "自己重算後請小 A 覆核，安排小 C 協助補件。",
@@ -769,7 +1123,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "先保留猜測值，等作者有空再確認。",
@@ -778,7 +1138,13 @@
           "next": "fix_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "把數字移到附錄，暫不查證。",
@@ -787,7 +1153,13 @@
           "next": "fix_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 23,
+            "pressure": 22,
+            "collaboration": -4,
+            "confidence": -23
+          }
         }
       ]
     },
@@ -805,7 +1177,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 25,
+            "confidence": 40
+          }
         },
         {
           "text": "自己重算後請小 A 覆核，安排小 C 協助補件。",
@@ -817,7 +1195,13 @@
             "correct",
             "receive"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 21,
+            "confidence": 43
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -826,7 +1210,13 @@
           "next": "fix_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -843,7 +1233,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
@@ -854,7 +1250,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "以各作者已確認的章節為準，只核對目錄及格式。",
@@ -863,7 +1265,13 @@
           "next": "review_path3",
           "feedback": "交叉章節口徑尚未確認，需補審。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
@@ -872,7 +1280,13 @@
           "next": "review_path4",
           "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -889,7 +1303,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你通讀全篇並整合覆核結果。",
@@ -900,7 +1320,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "以各作者已確認的章節為準，只核對目錄及格式。",
@@ -909,7 +1335,13 @@
           "next": "review_path3",
           "feedback": "交叉章節口徑尚未確認，需補審。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先發預覽給會議使用者，依回饋再安排全篇審閱。",
@@ -918,7 +1350,13 @@
           "next": "review_path4",
           "feedback": "預覽不是正式報告，仍須完成全篇審閱。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -936,7 +1374,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
@@ -948,7 +1392,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "先將各章節分別發出，等會議再確認使用版本。",
@@ -957,7 +1407,13 @@
           "next": "deliver_path3",
           "feedback": "缺少統一正式版本與接收確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "再做一輪額外格式調整後才交付。",
@@ -966,7 +1422,13 @@
           "next": "deliver_path4",
           "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -984,7 +1446,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
@@ -996,7 +1464,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "先將各章節分別發出，等會議再確認使用版本。",
@@ -1005,7 +1479,13 @@
           "next": "deliver_path3",
           "feedback": "缺少統一正式版本與接收確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "再做一輪額外格式調整後才交付。",
@@ -1014,13 +1494,19 @@
           "next": "deliver_path4",
           "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "review_path3": {
       "title": "目錄對了，數字不對",
-      "scene": "你只核對格式，會議使用者試讀時發現總表與章節數字不同。需要補做全篇覆核。",
+      "scene": "你只核對格式，會議使用者試讀時發現總表與章節數字不同。需要補做全篇覆核。\n\n目錄沒問題，數字倒是各有各的想法。",
       "choices": [
         {
           "text": "通讀全篇並交叉核對來源、總表與章節。",
@@ -1031,7 +1517,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你完成全篇覆核。",
@@ -1042,7 +1534,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "請作者自行確認各自章節即可。",
@@ -1051,7 +1549,13 @@
           "next": "review_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         },
         {
           "text": "先修正被指出的一處，其他章節不再查。",
@@ -1060,7 +1564,13 @@
           "next": "review_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 31,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -9
+          }
         }
       ]
     },
@@ -1077,7 +1587,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "請小 C 平行核對總表，你完成全篇覆核。",
@@ -1088,7 +1604,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 41
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1097,7 +1619,13 @@
           "next": "review_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1114,7 +1642,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "安排小 C 協助總表，自己通讀全篇。",
@@ -1125,7 +1659,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 38
+          }
         },
         {
           "text": "再發一份新版預覽，等待下一輪意見。",
@@ -1134,7 +1674,13 @@
           "next": "review_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 13,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "只在預覽加註尚待確認。",
@@ -1143,7 +1689,13 @@
           "next": "review_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1160,7 +1712,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 41
+          }
         },
         {
           "text": "安排小 C 協助總表，自己通讀全篇。",
@@ -1171,7 +1729,13 @@
           "grant": [
             "review"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 5,
+            "confidence": 38
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1180,7 +1744,13 @@
           "next": "review_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1198,7 +1768,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。"
+          "ending": "會議使用者收到經覆核的正式報告，確認可供明早使用。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "當面說明已驗證報告、延後項目（如有）及版本位置，確認接收。",
@@ -1210,7 +1786,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。"
+          "ending": "你當面確認正式版本及延後項目，接收者知道會議應使用哪些內容。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "先將各章節分別發出，等會議再確認使用版本。",
@@ -1219,7 +1801,13 @@
           "next": "deliver_path3",
           "feedback": "缺少統一正式版本與接收確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "再做一輪額外格式調整後才交付。",
@@ -1228,13 +1816,19 @@
           "next": "deliver_path4",
           "feedback": "格式調整消耗時間，尚未正式交付。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 6,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "deliver_path3": {
       "title": "到底用哪一份？",
-      "scene": "各章節分別送出後，會議使用者問哪一份才是正式報告。內容雖已覆核，交接仍未完成。",
+      "scene": "各章節分別送出後，會議使用者問哪一份才是正式報告。內容雖已覆核，交接仍未完成。\n\n現在最需要的不是更多附件，而是一個大家都認得的正式版本。",
       "choices": [
         {
           "text": "合併已覆核內容，確認唯一正式版本及接收。",
@@ -1245,7 +1839,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "當面確認正式報告位置與使用範圍。",
@@ -1256,7 +1856,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "請接收者自行合併。",
@@ -1265,7 +1871,13 @@
           "next": "deliver_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "等明早會議再決定版本。",
@@ -1274,7 +1886,13 @@
           "next": "deliver_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1291,7 +1909,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "當面確認正式報告位置與使用範圍。",
@@ -1302,7 +1926,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1311,7 +1941,13 @@
           "next": "deliver_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1328,7 +1964,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "直接向使用者交接已覆核版本。",
@@ -1339,7 +1981,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "再調整一輪圖表配色。",
@@ -1348,7 +1996,13 @@
           "next": "deliver_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "等待所有作者確認版面再交。",
@@ -1357,7 +2011,13 @@
           "next": "deliver_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 16,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1374,7 +2034,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 18
+          }
         },
         {
           "text": "直接向使用者交接已覆核版本。",
@@ -1385,7 +2051,13 @@
           "grant": [
             "deliver"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 21
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1394,13 +2066,19 @@
           "next": "deliver_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     }
   },
   "id": "CH01",
-  "version": "1.1",
+  "version": "1.3",
   "status": "IMPLEMENTED",
   "initialAnger": 25,
   "openingTitle": "交付逾期・星期四16:30",
@@ -1409,7 +2087,8 @@
     "MGR-011",
     "MGR-012",
     "MGR-013",
-    "GAME-001"
+    "GAME-001",
+    "GAME-003"
   ],
   "background": {
     "status": "CONFIRMED",
@@ -1428,26 +2107,66 @@
   },
   "legacyVersion": "0.6.2",
   "validation": {
-    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-    "states": 27933,
-    "stages": 30,
-    "winStates": 3744,
-    "lossStates": 850,
-    "highAngerWinStates": 1489,
-    "terminal": {
-      "anger": 850,
-      "win": 3744
+    "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+    "testedStates": 100000,
+    "exhaustive": false,
+    "reachedNodes": 30,
+    "totalNodes": 30,
+    "outcomes": {
+      "win": 21317,
+      "conditional": 13693
     },
-    "mainStages": 5,
-    "distinctNarrativeBranches": 25,
-    "mergedContinuationScenes": 11,
-    "unusedPhaseNodesRemoved": 0
+    "examples": {
+      "win": {
+        "metrics": {
+          "anger": 27,
+          "pressure": 25,
+          "collaboration": 81,
+          "confidence": 88
+        },
+        "flags": 7
+      },
+      "conditional": {
+        "metrics": {
+          "anger": 48,
+          "pressure": 38,
+          "collaboration": 54,
+          "confidence": 83
+        },
+        "flags": 7
+      }
+    },
+    "storyGraphPreserved": true
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
-  "endingText": "明早會議取得經全篇覆核的正式報告；即使原期限曾逾期，你仍完成約定範圍、團隊協作與正式交付。"
+  "endingText": "明早會議取得經全篇覆核的正式報告；即使原期限曾逾期，你仍完成約定範圍、團隊協作與正式交付。",
+  "initialMetrics": {
+    "anger": 25,
+    "pressure": 40,
+    "collaboration": 42,
+    "confidence": 43
+  },
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
+  }
 };
 window.CHAPTER_DATA=window.CHAPTER01;</script><script>(function(root){"use strict";
-function initial(data){return {stage:"start",anger:data.initialAnger,minutes:0,flags:[],history:[],result:null};}
-function step(data,state,index){if(state.result)throw Error("ended");const stage=data.stages[state.stage],c=stage.choices[index];if(!c)throw Error("invalid choice");const flags=new Set(state.flags);for(const f of c.drop||[])flags.delete(f);for(const f of c.grant||[])flags.add(f);const anger=Math.max(0,Math.min(100,state.anger+c.anger));const minutes=state.minutes+c.minutes;let next=c.next,result=null;const all=data.required.every(f=>flags.has(f));if(anger>=100)result="anger";else if(minutes>data.deadline)result="deadline";else if(next==="done"){if(!all)throw Error("incomplete win");result="win";}const history=[...state.history,{stage:state.stage,choice:c.text,delta:anger-state.anger,anger,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next}];return {stage:next,anger,minutes,flags:[...flags],history,result};}
-root.TaskEngine={initial,step};
-})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine;let state;const fmt=m=>Math.floor(m/60)+"小時"+String(m%60).padStart(2,"0")+"分";function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;render();window.scrollTo(0,0)}function render(){const a=state.anger;$("anger").textContent=a+"%";$("fill").style.width=a+"%";$("bar").setAttribute("aria-valuenow",a);$("meter").style.setProperty("--heat",a>=80?"#ff6e65":a>=60?"#ff8d66":a>=40?"#f6a04d":"#eeb05a");$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+" / "+data.required.length+" 項已取得";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes)+"｜"+(h.delta>0?"+":"")+h.delta+"百分點 → "+h.anger+"%";const sm=document.createElement("small");sm.textContent=h.feedback;li.append(sm);$("history").append(li)}if(state.result){$("decision").hidden=true;$("result").hidden=false;$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE":"GAME OVER";$("resultTitle").textContent=state.result==="win"?"任務已完成":state.result==="anger"?"主管已終止你的處理權":"超出本關處理時限";$("resultText").textContent=state.result==="win"?data.endingText:"尚未完成所有必要成果，或已超出遊戲限制。";$("lesson").textContent="最終怒氣 "+a+"%｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。怒氣不作為成功評分。";$("historyBox").open=true;$("resultTitle").focus();return}const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render()};$("options").append(b)});$("title").focus({preventScroll:true})}$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
+const keys=["anger","pressure","collaboration","confidence"],clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+function change(x,r){if(!r)return x;return clamp(x+(r>0?Math.max(1,Math.round((100-x)*r/100)):-Math.max(1,Math.round(x*(-r)/100))));}
+function initial(d){return {stage:"start",...d.initialMetrics,minutes:0,flags:[],history:[],result:null,qualified:false,reasons:[]};}
+function assess(s){const reasons=[];if(s.collaboration<60)reasons.push("團隊協作值低於60%：你完成了這次任務，但團隊尚未具備共同承接下一個專案的條件。");if(s.confidence<80)reasons.push("成果可信度低於80%：主管尚無足夠信心再次交付專案給你。");return reasons;}
+function step(d,s,i){if(s.result)throw Error("ended");const c=d.stages[s.stage].choices[i];if(!c)throw Error("invalid choice");const flags=new Set(s.flags);for(const f of c.drop||[])flags.delete(f);const fresh=c.grant.filter(f=>!flags.has(f));for(const f of c.grant)flags.add(f);const metrics={},delta={};for(const k of keys){let r=c.effects[k];if(!fresh.length&&((k==="anger"||k==="pressure")?r<0:r>0))r=0;metrics[k]=change(s[k],r);delta[k]=metrics[k]-s[k];}const minutes=s.minutes+c.minutes;let result=null,reasons=[],qualified=false;if(metrics.anger>=100&&metrics.pressure>=100)result="both";else if(metrics.anger>=100)result="anger";else if(metrics.pressure>=100)result="pressure";else if(minutes>d.deadline)result="deadline";else if(c.next==="done"){if(!d.required.every(f=>flags.has(f)))throw Error("incomplete win");reasons=assess(metrics);qualified=!reasons.length;result=qualified?"win":"conditional";}const history=[...s.history,{stage:s.stage,choice:c.text,delta,metrics,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next:c.next}];return {stage:c.next,...metrics,minutes,flags:[...flags],history,result,qualified,reasons};}
+root.TaskEngine={initial,step,change,assess,keys};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine,keys=E.keys,names={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"};let state;
+const fmt=m=>Math.floor(m/60)+"時"+String(m%60).padStart(2,"0")+"分";
+function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;render();window.scrollTo(0,0)}
+function animate(k,d){const el=$("delta-"+k);el.textContent=d?(d>0?"+":"")+d:"";el.className="metric-delta";if(d){el.classList.add((k==="anger"||k==="pressure")?(d>0?"bad":"good"):(d>0?"good":"bad"));void el.offsetWidth;el.classList.add("pop");}}
+function render(previous){for(const k of keys){const v=state[k];$("num-"+k).textContent=v+"%";$("fill-"+k).style.width=v+"%";$("bar-"+k).setAttribute("aria-valuenow",v);if(previous)animate(k,v-previous[k]);else $("delta-"+k).textContent="";}
+$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+"/"+data.required.length;$("task-fill").style.width=(100*state.flags.length/data.required.length)+"%";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes);const sm=document.createElement("small");sm.textContent=h.feedback+"｜"+keys.map(k=>names[k]+(h.delta[k]>0?"+":"")+h.delta[k]+" → "+h.metrics[k]+"%").join(" · ");li.append(sm);$("history").append(li)}
+if(state.result){$("decision").hidden=true;$("result").hidden=false;const complete=state.result==="win"||state.result==="conditional";$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE · 完整通關":state.result==="conditional"?"MISSION COMPLETE · 有條件完成":"GAME OVER";$("resultTitle").textContent=({win:"任務完成，具備承接下一個專案的條件",conditional:"事情做完了，但還不能接下一個專案",anger:"主管收回專案處理權",pressure:"專案失控，已無法繼續",both:"失去信任，專案亦已失控",deadline:"超出任務期限"})[state.result];$("resultText").textContent=complete?data.endingText:({anger:"主管對你的處理方式已失去信任，決定改由其他人接手。",pressure:"累積的工作延誤、資源或品質風險已超出可控制範圍。",both:"工作風險與管理信任同時到達極限。",deadline:"即使仍有補救方法，約定的任務時限已經過去。"})[state.result];$("resultReasons").replaceChildren();for(const reason of state.reasons||[]){const li=document.createElement("li");li.textContent=reason;$("resultReasons").append(li)}if(state.result==="win"){const li=document.createElement("li");li.textContent="團隊協作達60%、成果可信度達80%，且全部必要任務成果已取得。";$("resultReasons").append(li)}$("lesson").textContent=keys.map(k=>names[k]+" "+state[k]+"%").join("｜")+"｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。數值不是總分，成果也不能靠分數代替。";$("resultTitle").focus({preventScroll:true});return}
+const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{const before=state;state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render(before);window.scrollTo({top:0,behavior:"auto"});};$("options").append(b)});$("title").focus({preventScroll:true})}
+$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
