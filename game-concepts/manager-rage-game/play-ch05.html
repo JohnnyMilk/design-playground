@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使命必達｜第五章｜到底誰在負責？</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 05 · V1.2</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第五章｜到底誰在負責？</h1><p>新產品從研發轉入正式量產。例行會議上，研發表示技術資料已移交，製造等待正式製程條件，品質尚有檢驗規格待確認，供應鏈等待正式生產計畫。各部門各有進度，整體卻無法確認何時可以正式量產。主管問：「所以現在到底還缺什麼？什麼時候可以量產？」</p></div><section class="panel"><h2>任務目標</h2><p>釐清共同量產目標及必要條件，確認責任與依賴，解決跨部門交接缺口，完成約定範圍的量產準備驗證；不以個別部門完成率或日期承諾代替驗收。</p><p>情境時限：星期一09:00至星期五17:00，完成量產準備審查。<br>初始怒氣 40%。怒氣是失敗限制，不是工作目標。每個決策會帶你進入新的故事情境。依實際工作順序完成必要成果；錯誤會帶來不同事件及補救機會。選項不預告效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>到底誰在負責？</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="meterhead"><div><div class="tag">主管怒氣｜失敗限制</div><div class="value" id="anger">40%</div></div></div><div class="bar" role="progressbar" aria-label="主管怒氣" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" id="bar"><span id="fill"></span></div><div class="taskmeta"><div><span class="tag">經過時間／情境時限</span><strong id="time"></strong></div><div><span class="tag">任務成果</span><strong id="progress"></strong></div></div><details><summary>任務成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>本次工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.2 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER05 = {
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 05 · V1.3</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第五章｜到底誰在負責？</h1><p>新產品從研發轉入正式量產。例行會議上，研發表示技術資料已移交，製造等待正式製程條件，品質尚有檢驗規格待確認，供應鏈等待正式生產計畫。各部門各有進度，整體卻無法確認何時可以正式量產。主管問：「所以現在到底還缺什麼？什麼時候可以量產？」</p></div><section class="panel"><h2>任務目標</h2><p>釐清共同量產目標及必要條件，確認責任與依賴，解決跨部門交接缺口，完成約定範圍的量產準備驗證；不以個別部門完成率或日期承諾代替驗收。</p><p>怒氣與專案壓力達100%會提前結束；任務完成後，團隊協作至少60%、成果可信度至少80%才能完整通關。數值不預告選項效果。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>到底誰在負責？</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.3 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER05 = {
   "id": "CH05",
   "num": "05",
   "title": "到底誰在負責？",
-  "version": "1.2",
+  "version": "1.3",
   "status": "IMPLEMENTED",
   "initialAnger": 40,
   "deadline": 6240,
@@ -20,7 +20,8 @@
     "MGR-016",
     "MGR-017",
     "GAME-001",
-    "GAME-002"
+    "GAME-002",
+    "GAME-003"
   ],
   "evidence": {
     "goal": "共同量產準備目標及驗收條件",
@@ -43,7 +44,7 @@
   "stages": {
     "start": {
       "title": "四個部門，四個答案",
-      "scene": "例行會議結束。研發的技術文件已移交，製造等正式製程條件，品質等檢驗規格確認，供應鏈等生產計畫。原定本週五要完成量產準備審查。你要如何整合？",
+      "scene": "例行會議結束。研發的技術文件已移交，製造等正式製程條件，品質等檢驗規格確認，供應鏈等生產計畫。原定本週五要完成量產準備審查。你要如何整合？\n\n四個部門，四個進度；唯一還沒有答案的是整個專案。",
       "choices": [
         {
           "text": "請各部門重新整理未完成項目、負責人及預計完成日期，再由你進行彙整。",
@@ -52,7 +53,13 @@
           "next": "lists",
           "feedback": "四份清單已取得，但彼此的前置條件與完成日期不一致。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         },
         {
           "text": "先從正式量產的必要條件往回推，逐項確認目前缺少的成果及相依關係。",
@@ -61,7 +68,13 @@
           "next": "gap",
           "feedback": "從量產驗收條件倒推，發現製程條件與檢驗規格之間沒有明確交接責任。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         },
         {
           "text": "優先請研發與製造確認製程條件，待雙方取得共識後，再安排其他部門的工作。",
@@ -70,7 +83,13 @@
           "next": "two",
           "feedback": "研發與製造先取得初步共識，但尚未確認品質要求。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         },
         {
           "text": "先建立一個預定量產日期，讓各部門依照這個日期回推自己的工作計畫。",
@@ -79,13 +98,19 @@
           "next": "calendar",
           "feedback": "各部門排出符合日期的計畫，尚未核對依賴是否成立。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 6,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         }
       ]
     },
     "lists": {
       "title": "四份工作清單",
-      "scene": "研發說文件已經交了，製造卻說收到的是試作版；品質安排週四完成檢驗規格，但需先取得正式製程版本；供應鏈預定週三備料。清單都有負責人和日期，卻無法接起來。",
+      "scene": "研發說文件已經交了，製造卻說收到的是試作版；品質安排週四完成檢驗規格，但需先取得正式製程版本；供應鏈預定週三備料。清單都有負責人和日期，卻無法接起來。\n\n四份計畫單獨看都很漂亮，放在一起卻像拼錯的拼圖。",
       "choices": [
         {
           "text": "把四份清單合併，按各部門承諾日期追蹤。",
@@ -94,7 +119,13 @@
           "next": "calendar",
           "feedback": "日期被合併了，前置依賴仍互相矛盾。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "召集四方核對同一套量產驗收條件及每項交接的輸出、接收人。",
@@ -106,7 +137,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 52,
+            "confidence": 23
+          }
         },
         {
           "text": "先請研發與製造處理版本差異，再安排品質與供應鏈。",
@@ -115,7 +152,13 @@
           "next": "two",
           "feedback": "先處理了技術問題，但品質條件仍未整合。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         },
         {
           "text": "從驗收條件倒推所有清單缺口，再找各方確認。",
@@ -124,7 +167,13 @@
           "next": "gap",
           "feedback": "跨部門責任缺口變得清楚。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          }
         }
       ]
     },
@@ -142,7 +191,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 52,
+            "confidence": 23
+          }
         },
         {
           "text": "把版本確認列為研發待辦，其他部門先照各自時程做。",
@@ -151,7 +206,13 @@
           "next": "two",
           "feedback": "技術先處理，品質與生產仍可能不一致。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "把交接缺口集中列入量產審查清單，與四方逐項確認接收標準。",
@@ -163,7 +224,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 52,
+            "confidence": 20
+          }
         },
         {
           "text": "請各部門主管先決定誰負責，等他們通知你。",
@@ -172,7 +239,13 @@
           "next": "waiting",
           "feedback": "責任問題被上拋，交接未確立。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -190,7 +263,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 48,
+            "confidence": 20
+          }
         },
         {
           "text": "先讓研發與製造定案，再請品質自行更新規格。",
@@ -199,7 +278,13 @@
           "next": "mismatch",
           "feedback": "品質發現新版條件仍有未確認的驗收項目。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "保留技術已確認的差異紀錄，依量產條件補齊各方交接責任。",
@@ -211,7 +296,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 48,
+            "confidence": 20
+          }
         },
         {
           "text": "先排一個日期，讓各部門自己跟上。",
@@ -220,13 +311,19 @@
           "next": "calendar",
           "feedback": "日期未能消除版本及驗收依賴。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "calendar": {
       "title": "時程表上的不可能",
-      "scene": "時程表顯示供應鏈週三備料、品質週四確認檢驗規格、製程條件週五才核准。照這個順序，前面兩項只能依暫定版本執行。",
+      "scene": "時程表顯示供應鏈週三備料、品質週四確認檢驗規格、製程條件週五才核准。照這個順序，前面兩項只能依暫定版本執行。\n\n品質週四要確認規格，製程週五才核准。這張時程表似乎需要時光機。",
       "choices": [
         {
           "text": "把目標日期當限制，重排版本核准、規格、備料與試產的依賴。",
@@ -238,7 +335,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 48,
+            "confidence": 20
+          }
         },
         {
           "text": "維持日期，要求各方先按暫定版本準備。",
@@ -247,7 +350,13 @@
           "next": "mismatch",
           "feedback": "暫定版本與正式驗收要求不一致，已產生重工。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "區分可平行的準備與必須等正式版本的工作，確認各方責任。",
@@ -259,7 +368,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 52,
+            "confidence": 20
+          }
         },
         {
           "text": "先請主管核定量產日期，再由各方自行調整。",
@@ -268,13 +383,19 @@
           "next": "waiting",
           "feedback": "日期獲討論，但仍沒有可執行的交接安排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "waiting": {
       "title": "主管不是交接負責人",
-      "scene": "各部門主管回覆可以配合，卻仍沒有人說明誰提交正式製程版本、誰確認檢驗規格與接收。主管問：「你現在需要我決定哪一件事？」",
+      "scene": "各部門主管回覆可以配合，卻仍沒有人說明誰提交正式製程版本、誰確認檢驗規格與接收。主管問：「你現在需要我決定哪一件事？」\n\n大家都說可以配合，至於配合誰，還沒人說清楚。",
       "choices": [
         {
           "text": "帶著具體交接缺口，先與四方確認責任及共同驗收條件。",
@@ -286,7 +407,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -13,
+            "collaboration": 52,
+            "confidence": 23
+          }
         },
         {
           "text": "把需要主管決策的資源缺口另列，其餘交接先直接協調。",
@@ -298,7 +425,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 48,
+            "confidence": 20
+          }
         },
         {
           "text": "繼續等待各主管指定負責人。",
@@ -307,7 +440,13 @@
           "next": "lists",
           "feedback": "各方又送來清單，依賴仍未確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -325,7 +464,13 @@
             "tech",
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 47
+          }
         },
         {
           "text": "先完成正式製程版本核准，再安排品質確認對應規格。",
@@ -336,7 +481,13 @@
           "grant": [
             "tech"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 20
+          }
         },
         {
           "text": "先請供應鏈依暫定版本全面備料，以保住日期。",
@@ -345,7 +496,13 @@
           "next": "prematerial",
           "feedback": "備料先行，但正式版本仍未核准。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "以審查清單逐項確認交接，先核准製程及檢驗規格，再安排資源。",
@@ -357,7 +514,13 @@
             "tech",
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 17,
+            "confidence": 44
+          }
         }
       ]
     },
@@ -375,7 +538,13 @@
             "tech",
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 47
+          }
         },
         {
           "text": "先完成正式製程條件核准，品質再依版本完成驗證。",
@@ -386,7 +555,13 @@
           "grant": [
             "tech"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 23
+          }
         },
         {
           "text": "先收齊各部門已完成的文件，視為交接完成。",
@@ -395,7 +570,13 @@
           "next": "mismatch",
           "feedback": "文件版本不一致，接收條件並未滿足。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "讓供應鏈先依暫定版全面安排物料。",
@@ -404,7 +585,13 @@
           "next": "prematerial",
           "feedback": "資源已暫排，尚不能確認可用性。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -422,7 +609,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -4,
+            "collaboration": 52,
+            "confidence": 20
+          }
         },
         {
           "text": "依量產審查清單補足各方接收標準，再安排正式核准。",
@@ -434,7 +627,13 @@
             "goal",
             "owners"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 48,
+            "confidence": 20
+          }
         },
         {
           "text": "要求品質以現有製程草稿直接完成規格。",
@@ -443,7 +642,13 @@
           "next": "two",
           "feedback": "未核准版本仍不足以完成品質交接。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -461,7 +666,13 @@
             "tech",
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -13,
+            "collaboration": 21,
+            "confidence": 44
+          }
         },
         {
           "text": "先完成製程正式核准並處理不相容安排，再確認品質。",
@@ -472,7 +683,13 @@
           "grant": [
             "tech"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 9,
+            "confidence": 20
+          }
         },
         {
           "text": "繼續依暫定版本準備，等正式版本再調整。",
@@ -481,7 +698,13 @@
           "next": "mismatch",
           "feedback": "版本差異造成額外重工。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 23,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -498,7 +721,13 @@
           "grant": [
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 27
+          }
         },
         {
           "text": "安排品質確認，同步保留供應鏈可平行的準備，完成正式規格核准。",
@@ -509,7 +738,13 @@
           "grant": [
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 24
+          }
         },
         {
           "text": "以製程已核准為由，先要求品質簽收草稿。",
@@ -518,7 +753,13 @@
           "next": "qualityreject",
           "feedback": "品質拒絕未確認的檢驗方法。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -535,7 +776,13 @@
           "grant": [
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 8,
+            "confidence": 24
+          }
         },
         {
           "text": "請品質與製造共同驗證檢驗方法，再依程序核准。",
@@ -546,7 +793,13 @@
           "grant": [
             "quality"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 27
+          }
         },
         {
           "text": "再請各部門主管確認是否可先使用草稿。",
@@ -555,7 +808,13 @@
           "next": "qualitywait",
           "feedback": "程序要求未改變，仍缺正式品質核准。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -20,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -572,7 +831,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 8
+          }
         },
         {
           "text": "先核對物料，再與製造及品質確認試產時段和人力。",
@@ -583,7 +848,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 11
+          }
         },
         {
           "text": "沿用供應鏈原排程，先通知各部門準備試產。",
@@ -592,7 +863,13 @@
           "next": "resourcegap",
           "feedback": "原排程與新版需求不符。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "按正式版本安排物料，但只暫訂試產人力。",
@@ -601,7 +878,13 @@
           "next": "resourcegap",
           "feedback": "物料可用，支援時段仍未正式確認。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 11,
+            "pressure": 8,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -618,7 +901,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 22,
+            "confidence": 11
+          }
         },
         {
           "text": "先完成物料核對，再安排各方相容時段。",
@@ -629,7 +918,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 11
+          }
         },
         {
           "text": "把已核准文件發給各方，要求照原日期準備。",
@@ -638,7 +933,13 @@
           "next": "resourcegap",
           "feedback": "發文件沒有確認資源是否可用。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先保留試產時段，確認正式物料與品質人力後再定案。",
@@ -649,7 +950,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 8
+          }
         }
       ]
     },
@@ -666,7 +973,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 11
+          }
         },
         {
           "text": "帶具體衝突與影響方案，取得必要資源決策並落實。",
@@ -677,7 +990,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 8
+          }
         },
         {
           "text": "維持原時段，要求品質窗口自己解決。",
@@ -686,7 +1005,13 @@
           "next": "resourceagain",
           "feedback": "品質支援仍未確認，試產時段再次流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -21,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -703,7 +1028,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -4,
+            "collaboration": 18,
+            "confidence": 8
+          }
         },
         {
           "text": "提出資源優先順序與影響，取得決策後落實。",
@@ -714,7 +1045,13 @@
           "grant": [
             "resources"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -9,
+            "collaboration": 18,
+            "confidence": 8
+          }
         },
         {
           "text": "再保留原時段，等人員自行到位。",
@@ -723,7 +1060,13 @@
           "next": "resourcegap",
           "feedback": "衝突仍然存在。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -740,7 +1083,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "先執行小規模受控試跑，再完成約定代表性試產及驗收。",
@@ -751,7 +1100,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "各部門文件都已核准，直接將試產列為完成。",
@@ -760,7 +1115,13 @@
           "next": "unverified",
           "feedback": "沒有實際試產驗收證據。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先只確認製造產出，再補品質與交接紀錄。",
@@ -769,7 +1130,13 @@
           "next": "partialpilot",
           "feedback": "製造試跑有產出，但品質及整體驗收尚未完成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 13,
+            "pressure": 9,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -786,7 +1153,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "分段驗證後完成代表性試產及全部驗收。",
@@ -797,7 +1170,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": 5,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "把已確認資源當成量產準備驗收結果。",
@@ -806,7 +1185,13 @@
           "next": "unverified",
           "feedback": "資源到位不是實際驗收。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "先確認製造產出，其他驗收稍後補做。",
@@ -815,7 +1200,13 @@
           "next": "partialpilot",
           "feedback": "只有部分試產證據。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 13,
+            "pressure": 9,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -832,7 +1223,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "分段驗證後完成代表性試產及正式驗收。",
@@ -843,7 +1240,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": 5,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "先請各部門簽名保證準備完成。",
@@ -852,7 +1255,13 @@
           "next": "partialpilot",
           "feedback": "簽名仍不能代替試產，僅能取得部分紀錄。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -869,7 +1278,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -4,
+            "collaboration": 7,
+            "confidence": 45
+          }
         },
         {
           "text": "請四方共同驗證缺漏，完成代表性試產並核對全部條件。",
@@ -880,7 +1295,13 @@
           "grant": [
             "pilot"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 11,
+            "confidence": 45
+          }
         },
         {
           "text": "先用已有產出或簽收紀錄宣布準備完成。",
@@ -889,7 +1310,13 @@
           "next": "unverified",
           "feedback": "尚未達到共同驗收條件。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -907,7 +1334,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "四方在同一份驗收紀錄上確認結果。"
+          "ending": "四方在同一份驗收紀錄上確認結果。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "安排短會讓各方確認共同驗收及接收責任，提交整體結論。",
@@ -919,7 +1352,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "主管取得可執行的量產準備結論。"
+          "ending": "主管取得可執行的量產準備結論。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "請各部門分別向主管回報自己完成的工作。",
@@ -928,7 +1367,13 @@
           "next": "handoff",
           "feedback": "個別成果已完成，但整體交接仍缺結論。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -946,7 +1391,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "各方確認共同目標及正式量產前待決策事項。"
+          "ending": "各方確認共同目標及正式量產前待決策事項。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "安排四方共同確認驗收紀錄及正式交付。",
@@ -958,7 +1409,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "所有約定準備事項已有可核實的證據。"
+          "ending": "所有約定準備事項已有可核實的證據。",
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "將額外測試報告交出，但不整理整體準備結論。",
@@ -967,7 +1424,13 @@
           "next": "handoff",
           "feedback": "證據存在，仍缺整體結論。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 15,
+            "pressure": 11,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -985,7 +1448,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "你終於交付了能讓整個團隊往前走的結論。"
+          "ending": "你終於交付了能讓整個團隊往前走的結論。",
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "直接安排短會，四方核對共同結論與接收責任。",
@@ -997,7 +1466,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "四方對齊同一個量產準備結論。"
+          "ending": "四方對齊同一個量產準備結論。",
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 23
+          }
         },
         {
           "text": "再請每個部門補一份個別完成報告。",
@@ -1006,13 +1481,19 @@
           "next": "handoffagain",
           "feedback": "資料增加，整體結論仍未形成。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
     "handoffagain": {
       "title": "第五份報告也沒有答案",
-      "scene": "主管桌上多了幾份報告。每個部門的工作看起來都很好，但共同驗收結論仍未交付。",
+      "scene": "主管桌上多了幾份報告。每個部門的工作看起來都很好，但共同驗收結論仍未交付。\n\n第五份報告送到了，主管還在等第一個完整答案。",
       "choices": [
         {
           "text": "使用已取得的完整證據，正式完成共同審查與交接。",
@@ -1024,7 +1505,13 @@
             "deliver"
           ],
           "drop": [],
-          "ending": "團隊不再各自宣告成功，而是完成共同目標。"
+          "ending": "團隊不再各自宣告成功，而是完成共同目標。",
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 16,
+            "confidence": 20
+          }
         },
         {
           "text": "再要求各部門自己整理個別結論。",
@@ -1033,7 +1520,13 @@
           "next": "handoff",
           "feedback": "整體結論仍由你負責。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 19,
+            "pressure": 14,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     }
@@ -1041,28 +1534,64 @@
   "endingText": "各部門不再只回報個別完成。研發、製造、品質及供應鏈以同一正式版本完成準備、代表性試產及共同驗收，正式交付量產準備審查結果。是否進入正式量產仍依公司正式授權程序決定。分工可以分開，但成功不能分開。",
   "note": "虛構教學情境；時間、怒氣及流程細節為遊戲設定，不代表實際公司或產業放行規範。",
   "validation": {
-    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-    "states": 43924,
-    "stages": 24,
-    "winStates": 5339,
-    "lossStates": 2705,
-    "highAngerWinStates": 3133,
-    "terminal": {
-      "anger": 2705,
-      "win": 5339
+    "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+    "testedStates": 100000,
+    "exhaustive": false,
+    "reachedNodes": 24,
+    "totalNodes": 24,
+    "outcomes": {
+      "win": 15075,
+      "conditional": 2986
     },
-    "openingBranches": 4,
-    "firstSuccess": {
-      "A": true,
-      "B": true,
-      "C": true,
-      "D": true
+    "examples": {
+      "win": {
+        "metrics": {
+          "anger": 47,
+          "pressure": 28,
+          "collaboration": 84,
+          "confidence": 91
+        },
+        "flags": 7
+      },
+      "conditional": {
+        "metrics": {
+          "anger": 57,
+          "pressure": 35,
+          "collaboration": 82,
+          "confidence": 76
+        },
+        "flags": 7
+      }
     },
-    "selfLoops": 0
+    "storyGraphPreserved": true
+  },
+  "initialMetrics": {
+    "anger": 40,
+    "pressure": 48,
+    "collaboration": 38,
+    "confidence": 42
+  },
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
   }
 };
 window.CHAPTER_DATA=window.CHAPTER05;</script><script>(function(root){"use strict";
-function initial(data){return {stage:"start",anger:data.initialAnger,minutes:0,flags:[],history:[],result:null};}
-function step(data,state,index){if(state.result)throw Error("ended");const stage=data.stages[state.stage],c=stage.choices[index];if(!c)throw Error("invalid choice");const flags=new Set(state.flags);for(const f of c.drop||[])flags.delete(f);for(const f of c.grant||[])flags.add(f);const anger=Math.max(0,Math.min(100,state.anger+c.anger));const minutes=state.minutes+c.minutes;let next=c.next,result=null;const all=data.required.every(f=>flags.has(f));if(anger>=100)result="anger";else if(minutes>data.deadline)result="deadline";else if(next==="done"){if(!all)throw Error("incomplete win");result="win";}const history=[...state.history,{stage:state.stage,choice:c.text,delta:anger-state.anger,anger,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next}];return {stage:next,anger,minutes,flags:[...flags],history,result};}
-root.TaskEngine={initial,step};
-})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine;let state;const fmt=m=>Math.floor(m/60)+"小時"+String(m%60).padStart(2,"0")+"分";function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;render();window.scrollTo(0,0)}function render(){const a=state.anger;$("anger").textContent=a+"%";$("fill").style.width=a+"%";$("bar").setAttribute("aria-valuenow",a);$("meter").style.setProperty("--heat",a>=80?"#ff6e65":a>=60?"#ff8d66":a>=40?"#f6a04d":"#eeb05a");$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+" / "+data.required.length+" 項已取得";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes)+"｜"+(h.delta>0?"+":"")+h.delta+"百分點 → "+h.anger+"%";const sm=document.createElement("small");sm.textContent=h.feedback;li.append(sm);$("history").append(li)}if(state.result){$("decision").hidden=true;$("result").hidden=false;$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE":"GAME OVER";$("resultTitle").textContent=state.result==="win"?"任務已完成":state.result==="anger"?"主管已終止你的處理權":"超出本關處理時限";$("resultText").textContent=state.result==="win"?data.endingText:"尚未完成所有必要成果，或已超出遊戲限制。";$("lesson").textContent="最終怒氣 "+a+"%｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。怒氣不作為成功評分。";$("historyBox").open=true;$("resultTitle").focus();return}const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render()};$("options").append(b)});$("title").focus({preventScroll:true})}$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
+const keys=["anger","pressure","collaboration","confidence"],clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+function change(x,r){if(!r)return x;return clamp(x+(r>0?Math.max(1,Math.round((100-x)*r/100)):-Math.max(1,Math.round(x*(-r)/100))));}
+function initial(d){return {stage:"start",...d.initialMetrics,minutes:0,flags:[],history:[],result:null,qualified:false,reasons:[]};}
+function assess(s){const reasons=[];if(s.collaboration<60)reasons.push("團隊協作值低於60%：你完成了這次任務，但團隊尚未具備共同承接下一個專案的條件。");if(s.confidence<80)reasons.push("成果可信度低於80%：主管尚無足夠信心再次交付專案給你。");return reasons;}
+function step(d,s,i){if(s.result)throw Error("ended");const c=d.stages[s.stage].choices[i];if(!c)throw Error("invalid choice");const flags=new Set(s.flags);for(const f of c.drop||[])flags.delete(f);const fresh=c.grant.filter(f=>!flags.has(f));for(const f of c.grant)flags.add(f);const metrics={},delta={};for(const k of keys){let r=c.effects[k];if(!fresh.length&&((k==="anger"||k==="pressure")?r<0:r>0))r=0;metrics[k]=change(s[k],r);delta[k]=metrics[k]-s[k];}const minutes=s.minutes+c.minutes;let result=null,reasons=[],qualified=false;if(metrics.anger>=100&&metrics.pressure>=100)result="both";else if(metrics.anger>=100)result="anger";else if(metrics.pressure>=100)result="pressure";else if(minutes>d.deadline)result="deadline";else if(c.next==="done"){if(!d.required.every(f=>flags.has(f)))throw Error("incomplete win");reasons=assess(metrics);qualified=!reasons.length;result=qualified?"win":"conditional";}const history=[...s.history,{stage:s.stage,choice:c.text,delta,metrics,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next:c.next}];return {stage:c.next,...metrics,minutes,flags:[...flags],history,result,qualified,reasons};}
+root.TaskEngine={initial,step,change,assess,keys};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine,keys=E.keys,names={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"};let state;
+const fmt=m=>Math.floor(m/60)+"時"+String(m%60).padStart(2,"0")+"分";
+function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;render();window.scrollTo(0,0)}
+function animate(k,d){const el=$("delta-"+k);el.textContent=d?(d>0?"+":"")+d:"";el.className="metric-delta";if(d){el.classList.add((k==="anger"||k==="pressure")?(d>0?"bad":"good"):(d>0?"good":"bad"));void el.offsetWidth;el.classList.add("pop");}}
+function render(previous){for(const k of keys){const v=state[k];$("num-"+k).textContent=v+"%";$("fill-"+k).style.width=v+"%";$("bar-"+k).setAttribute("aria-valuenow",v);if(previous)animate(k,v-previous[k]);else $("delta-"+k).textContent="";}
+$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+"/"+data.required.length;$("task-fill").style.width=(100*state.flags.length/data.required.length)+"%";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();for(const h of state.history){const li=document.createElement("li");li.textContent=h.choice+"｜"+fmt(h.minutes);const sm=document.createElement("small");sm.textContent=h.feedback+"｜"+keys.map(k=>names[k]+(h.delta[k]>0?"+":"")+h.delta[k]+" → "+h.metrics[k]+"%").join(" · ");li.append(sm);$("history").append(li)}
+if(state.result){$("decision").hidden=true;$("result").hidden=false;const complete=state.result==="win"||state.result==="conditional";$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE · 完整通關":state.result==="conditional"?"MISSION COMPLETE · 有條件完成":"GAME OVER";$("resultTitle").textContent=({win:"任務完成，具備承接下一個專案的條件",conditional:"事情做完了，但還不能接下一個專案",anger:"主管收回專案處理權",pressure:"專案失控，已無法繼續",both:"失去信任，專案亦已失控",deadline:"超出任務期限"})[state.result];$("resultText").textContent=complete?data.endingText:({anger:"主管對你的處理方式已失去信任，決定改由其他人接手。",pressure:"累積的工作延誤、資源或品質風險已超出可控制範圍。",both:"工作風險與管理信任同時到達極限。",deadline:"即使仍有補救方法，約定的任務時限已經過去。"})[state.result];$("resultReasons").replaceChildren();for(const reason of state.reasons||[]){const li=document.createElement("li");li.textContent=reason;$("resultReasons").append(li)}if(state.result==="win"){const li=document.createElement("li");li.textContent="團隊協作達60%、成果可信度達80%，且全部必要任務成果已取得。";$("resultReasons").append(li)}$("lesson").textContent=keys.map(k=>names[k]+" "+state[k]+"%").join("｜")+"｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。數值不是總分，成果也不能靠分數代替。";$("resultTitle").focus({preventScroll:true});return}
+const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{const before=state;state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render(before);window.scrollTo({top:0,behavior:"auto"});};$("options").append(b)});$("title").focus({preventScroll:true})}
+$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>
