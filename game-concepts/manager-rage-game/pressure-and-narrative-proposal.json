@@ -1,6 +1,6 @@
 {
   "id": "GAME-003-PROPOSAL",
-  "version": "0.2",
+  "version": "0.3",
   "date": "2026-12-11",
   "status": "PROPOSED",
   "scope": "全部五章及未來章節；不得變更已確認故事、人物、事件順序、任務成果與教育精神",
@@ -32,5 +32,43 @@
     "additionalProjectPressure": true,
     "projectPressureMeaning": "任務本身的交期、資源、品質及重工等風險",
     "dualIndicatorTermination": "兩指標均可影響提前結束；具體公式、門檻與組合尚待確認"
+  },
+  "fourIndicatorProposal": {
+    "status": "PROPOSED",
+    "indicators": [
+      {
+        "name": "主管怒氣值",
+        "direction": "low",
+        "meaning": "主管對行為與工作方式的評價"
+      },
+      {
+        "name": "專案壓力值",
+        "direction": "low",
+        "meaning": "交期、資源、品質與重工造成的任務風險"
+      },
+      {
+        "name": "團隊協作值",
+        "direction": "high",
+        "meaning": "共同目標、交接與協作的實際狀態"
+      },
+      {
+        "name": "成果可信度",
+        "direction": "high",
+        "meaning": "可核實的數據、品質、驗收與成果證據；誠實的失敗測試可增加知識可信度但不等於驗收通過"
+      }
+    ],
+    "termination": {
+      "anger": 100,
+      "pressure": 100,
+      "collaboration": "0 且實際合作中斷、無可行補救",
+      "confidence": "低可信度不得通關；只有證據完整性不可恢復或重大不可逆失敗才提前終止，不以開場低可信度直接判負",
+      "win": "必要任務成果完整且怒氣、壓力未達終止門檻；協作及可信度達章節適用的驗收門檻，建議示意60及80，待平衡與確認；指標不得代替專業驗收或憑重複行為刷分"
+    },
+    "design": "指標彼此獨立，不使用總分或四項同步增減；正向數值須有可追溯的實質進展；各章初值、門檻、比例及失敗條件待確認。保留原故事、節點歷程及教育精神。"
+  },
+  "mobileLayout": {
+    "status": "CONFIRMED_REQUIREMENT",
+    "goal": "手機單畫面優先；數值 UI 不宜過大",
+    "proposal": "四指標使用兩欄兩列緊湊細條與小字，任務進度單行；敘事與選項優先，歷史及成果清單放可展開區；選後短暫浮動增減、尊重 reduced motion；不固定全部內容在 viewport，長文、小螢幕或大字體允許自然捲動，不裁切文字；測試 360x640、390x844、430x932 CSS viewport。"
   }
 }
