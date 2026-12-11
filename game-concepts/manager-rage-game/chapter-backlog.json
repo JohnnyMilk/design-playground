@@ -1,5 +1,5 @@
 {
-  "version": "2.6",
+  "version": "2.7",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -424,15 +424,23 @@
     },
     {
       "id": "SC-007",
-      "title": "主管不在就不會做事",
+      "title": "主管不在就不會做事？",
       "focus": "自主判斷與授權界線",
-      "background": "公司準備新產品試產。上星期例行會議主管當面交辦玩家協調試產準備，星期四開始試產。星期一主管出差且大部分時間開會。製造設備時段與另一生產任務衝突；品質可調整檢驗人力但需要試產時段；工程大部分準備完成，等待後續安排。玩家透過 Teams 詢問主管未獲回覆，一天過去，主管來電：「我今天沒辦法看 Teams。試產準備得怎麼樣了？」",
+      "background": "公司正在準備一項新產品的試產。上星期的例行會議中，主管當面交代你負責協調試產準備工作，預計星期四開始試產。星期一主管前往外地出差，大部分時間都在開會。製造窗口表示原訂設備時段與另一項生產任務衝突；品質窗口可以調整檢驗人力，但需要試產時間；工程大部分準備完成，正在等待後續安排。你在 Teams 詢問主管應該怎麼處理，但一直沒收到回覆。一天過去了，星期二上午主管終於打電話給你：「我今天沒辦法一直看 Teams。試產準備得怎麼樣了？」你看著幾乎沒有變動的進度表。",
       "goal": "區分可自行協調的工作、專業責任、需授權的生產優先順序及資源決策；並行推進可做事項，查證衝突與替代方案，必要時依代理授權取得決策，完成試產準備及正式交接。",
       "initialAnger": 35,
-      "status": "PROPOSED",
+      "status": "IMPLEMENTED",
       "chapter": "CH07",
       "ruleIds": [
-        "MGR-011"
+        "MGR-011",
+        "MGR-014",
+        "MGR-015",
+        "MGR-016",
+        "MGR-017",
+        "GAME-001",
+        "GAME-002",
+        "GAME-003",
+        "GAME-004"
       ],
       "proposal": "chapter-07-proposal.json",
       "playerGoal": "星期四上午9點前，完成新產品試產準備。",
@@ -441,6 +449,41 @@
         "pressure": 45,
         "collaboration": 50,
         "confidence": 40
+      },
+      "initialMetrics": {
+        "anger": 35,
+        "pressure": 45,
+        "collaboration": 50,
+        "confidence": 40
+      },
+      "implementation": {
+        "version": "1.5",
+        "path": "play-ch07.html",
+        "validation": {
+          "method": "bounded breadth-first exploration using equivalent V1.3 engine transitions; not exhaustive if capped",
+          "testedStates": 120000,
+          "exhaustive": false,
+          "reachedNodes": 29,
+          "totalNodes": 29,
+          "outcomes": {
+            "win": 8728,
+            "conditional": 9640
+          },
+          "qualifiedOpeningAndScheduleCombinations": [
+            "A:AM",
+            "A:PM",
+            "B:AM",
+            "B:PM",
+            "C:AM",
+            "C:PM",
+            "D:AM",
+            "D:PM"
+          ],
+          "extremeStrategy": {
+            "result": "pressure",
+            "steps": 14
+          }
+        }
       }
     },
     {
