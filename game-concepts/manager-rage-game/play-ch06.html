@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你會怎麼做？｜第六章｜討論了半天，沒有結論</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 06 · V1.4</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第六章｜討論了半天，沒有結論</h1><p>公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五前，完成新產品包裝設計定案。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>討論了半天，沒有結論</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.4 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER06 = {
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 06 · V1.4.1</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第六章｜討論了半天，沒有結論</h1><p>公司正在進行新產品量產導入，產品本身已完成開發，但新包裝設計遲遲無法定案。例行會議上，行銷表示客戶對外觀仍有意見，製造表示現有設備可能無法使用，採購認為包裝成本偏高，品質對運輸過程中的皺褶、摔落及受潮仍有疑慮。各部門都提出了問題，而且每個問題似乎都有道理。同樣的議題已經連續討論三週，每次會議都有新的意見，卻始終沒有明確結論。主管翻開前三次的會議紀錄，問：「這些問題上星期不是就提過了嗎？所以現在到底卡在哪裡？我們需要決定什麼？」</p></div><section class="panel"><h2>任務目標</h2><p>星期五前，完成新產品包裝設計定案。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>討論了半天，沒有結論</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.4.1 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER06 = {
   "id": "CH06",
   "num": "06",
   "title": "討論了半天，沒有結論",
-  "version": "1.4",
+  "version": "1.4.1",
   "status": "IMPLEMENTED",
   "initialAnger": 30,
   "initialMetrics": {
@@ -15,8 +15,8 @@
   },
   "deadline": 6240,
   "timeLabel": "星期一09:00至星期五17:00（虛構情境）",
-  "openingTitle": "新產品包裝設計會議",
-  "opening": "公司準備推出新產品，主管上星期請玩家協調新包裝設計。設計團隊提出三款方案：A 質感型、B 實用型、C 創意型。三次會議仍無結論；各單位持續提出合理問題，但未區分必要條件、待查證事實、偏好、可取捨項目與真正需要決策的問題。會議開了兩個小時，唯一確定的是下次會議的時間。主管問：「你們討論這麼久，現在到底需要決定什麼？」",
+  "openingTitle": "量產導入例行會議",
+  "opening": "公司正在進行新產品量產導入，產品本身已完成開發，但新包裝設計遲遲無法定案。例行會議上，行銷表示客戶對外觀仍有意見，製造表示現有設備可能無法使用，採購認為包裝成本偏高，品質對運輸過程中的皺褶、摔落及受潮仍有疑慮。各部門都提出了問題，而且每個問題似乎都有道理。同樣的議題已經連續討論三週，每次會議都有新的意見，卻始終沒有明確結論。主管翻開前三次的會議紀錄，問：「這些問題上星期不是就提過了嗎？所以現在到底卡在哪裡？我們需要決定什麼？」",
   "playerGoal": "星期五前，完成新產品包裝設計定案。",
   "mission": "由各部門提出的問題辨識必要條件、待驗證事實、偏好及可取捨項目，形成可回答的決策點；安排必要查證與試作、比較方案，於權限內形成具體包裝定案或取得必要授權，記錄結論、責任及交付，避免把開會或列問題視為成果。",
   "thresholds": {
@@ -54,7 +54,7 @@
   "stages": {
     "start": {
       "title": "第四次會議，還要開嗎？",
-      "scene": "行銷想要質感，業務怕客戶不接受，製造問工時及機器，採購問價格，品質擔心皺褶、摔落與受潮，物流擔心堆疊。工程還在等結構圖。三款包裝各有人支持，會議紀錄倒是已經很厚。",
+      "scene": "行銷與業務仍在確認客戶對外觀的意見；製造問工時及現有機器，採購問價格，品質擔心皺褶、摔落與受潮，物流擔心堆疊。工程等著確認結構修改範圍。量產計畫還等包裝定案，會議紀錄倒是已經很厚。",
       "choices": [
         {
           "text": "再請各單位完整說明疑慮，逐項討論，直到大家取得共識。",
@@ -85,7 +85,7 @@
           "drop": []
         },
         {
-          "text": "整理三款外觀、成本與各單位意見，請主管選定。",
+          "text": "整理現有包裝及各單位意見，請主管決定修改方向。",
           "next": "boss",
           "minutes": 80,
           "feedback": "主管問哪些問題需要他決定。",
@@ -99,7 +99,7 @@
           "drop": []
         },
         {
-          "text": "先選一款有機會的方案安排打樣，請各單位依實際樣品提出問題。",
+          "text": "先針對現有包裝安排試作，請各單位依實際樣品提出問題。",
           "next": "sample",
           "minutes": 180,
           "feedback": "拿到初步樣品，但各方使用不同標準評價。",
@@ -116,7 +116,7 @@
     },
     "meeting": {
       "title": "會議紀錄又長了三頁",
-      "scene": "行銷嫌 B 太普通，製造說 A 不好裝，業務希望保留 C。有人提議再增加兩款。會議室的時鐘比決策進度走得快。",
+      "scene": "行銷希望保留現有視覺，製造希望簡化結構，採購建議替換材料。每個提案又牽出新的問題。會議室的時鐘比決策進度走得快。",
       "choices": [
         {
           "text": "把各方問題整理成必要條件、待查證事項與可取捨偏好。",
@@ -133,7 +133,7 @@
           "drop": []
         },
         {
-          "text": "先投票選出大家最喜歡的一款。",
+          "text": "先投票決定大家最支持的修改方向。",
           "next": "vote",
           "minutes": 45,
           "feedback": "投票有結果，但製造及品質疑慮未解。",
@@ -178,7 +178,7 @@
     },
     "boss": {
       "title": "主管不是包裝評審",
-      "scene": "主管看了三張渲染圖：「客戶能接受嗎？工廠做得出來嗎？運輸呢？這些要我猜嗎？」他同意處理超出預算或資源權限的決策，但不替各單位判定專業事實。",
+      "scene": "主管看著目前的包裝圖及各單位意見：「客戶能接受嗎？工廠做得出來嗎？運輸呢？這些要我猜嗎？」他同意處理超出預算或資源權限的決策，但不替各單位判定專業事實。",
       "choices": [
         {
           "text": "先請各單位界定必要條件及查證責任，再整理需要授權的取捨。",
@@ -209,7 +209,7 @@
           "drop": []
         },
         {
-          "text": "把三款樣品及現有設備資料拿來共同檢視。",
+          "text": "把現有包裝、初步試作樣品及設備資料拿來共同檢視。",
           "next": "sample",
           "minutes": 160,
           "feedback": "樣品可用來確認未知事項。",
@@ -226,7 +226,7 @@
     },
     "sample": {
       "title": "樣品不是正式設計",
-      "scene": "A 的質感受到肯定，B 的組裝看似簡單，C 的折線很漂亮。製造問機器是否相容，品質問受潮後會怎樣。沒有測試，大家只能輪流說「我覺得」。",
+      "scene": "現有包裝樣品的外觀仍有意見，工程試作了簡化結構與不同材料的小樣。製造問機器是否相容，品質問受潮後會怎樣。沒有測試，大家只能輪流說「我覺得」。",
       "choices": [
         {
           "text": "把樣品疑慮轉成可測量的問題，再共同確認驗收條件。",
@@ -274,7 +274,7 @@
     },
     "vote": {
       "title": "票數贏了，盒子還沒過關",
-      "scene": "外觀投票有了第一名。品質窗口拿起盒子：「我們是要讓票數保護產品嗎？」製造也未確認工時及設備。",
+      "scene": "初步修改方向投票有了第一名。品質窗口拿起盒子：「我們是要讓票數保護產品嗎？」製造也未確認工時及設備。",
       "choices": [
         {
           "text": "保留偏好結果，但先建立必要條件與待查證問題。",
@@ -322,7 +322,7 @@
     },
     "moremeeting": {
       "title": "第五次會議的邀請已寄出",
-      "scene": "Teams 上新增兩張設計圖，採購再問一次目標價格。每個人都很忙，沒有人知道這場會議需要決定哪一件事。",
+      "scene": "Teams 上新增了幾項修改建議，採購再問一次目標價格。每個人都很忙，沒有人知道這場會議需要決定哪一件事。",
       "choices": [
         {
           "text": "取消無明確議題的會議，逐項整理決策問題與查證窗口。",
@@ -418,7 +418,7 @@
     },
     "criteria": {
       "title": "到底要決定什麼？",
-      "scene": "業務確認客戶接受簡潔或高質感外觀，但產品資訊與品牌識別不可缺。現有專案要求：單件包裝成本不超過22元、工時不超過35秒、現有設備可使用、按核准程序通過運輸保護驗證。超出預算或設備變更需正式授權。大家終於有可比較的條件。",
+      "scene": "業務確認客戶接受簡潔或高質感外觀，但產品資訊與品牌識別不可缺。現有專案要求：單件包裝成本不超過22元、工時不超過35秒、現有設備可使用、按核准程序通過運輸保護驗證。超出預算或設備變更需正式授權。各窗口提出保留外觀、降低成本及設備相容三個改版方向，準備以共同條件查證。",
       "choices": [
         {
           "text": "以必要條件和偏好建立比較表，指定各窗口查證客戶、製造、成本及物流品質資料。",
@@ -486,7 +486,7 @@
     },
     "rank": {
       "title": "分數很高，證據很少",
-      "scene": "A 的外觀分數最高，B 的估價最低，C 的創意分數最高。機器相容性及運輸測試欄位都是空白。總分算到小數點第二位，也無法填補空白。",
+      "scene": "有人依外觀評分，有人依估價排名。機器相容性及運輸測試欄位都是空白。總分算到小數點第二位，也無法填補空白。",
       "choices": [
         {
           "text": "重新區分必要條件與偏好，確認共同查證項目及責任。",
@@ -506,7 +506,7 @@
           "drop": []
         },
         {
-          "text": "先把三款未知事項及負責窗口列出，依序查證。",
+          "text": "先把各項未知事項及負責窗口列出，依序查證。",
           "next": "serial",
           "minutes": 120,
           "feedback": "共同查證清單成立。",
@@ -543,7 +543,7 @@
       "scene": "製造測的是試作圖，採購估的是另一版材料，品質還沒有物流條件。大家各自交出了資料，卻不能放在同一張比較表上。",
       "choices": [
         {
-          "text": "統一三款樣品版本與查證條件，指定各方責任並平行執行。",
+          "text": "統一試作樣品版本與查證條件，指定各方責任並平行執行。",
           "next": "parallel",
           "minutes": 110,
           "feedback": "查證基準與責任對齊。",
@@ -815,8 +815,8 @@
       ]
     },
     "results": {
-      "title": "三款盒子，三種取捨",
-      "scene": "同一版樣品與核准測試條件下：A 每件24元、42秒、現有機器不相容，運輸驗證通過；B 每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 每件20元、31秒、設備相容，運輸驗證通過，但外觀需業務確認。A 可重新設計；B 可加強結構與防潮；C 可調整視覺。",
+      "title": "三個改版方向，真正的取捨",
+      "scene": "各窗口依同一產品、相同驗證條件提出三個改版方向的初步試作資料：A 保留原外觀、調整結構，每件24元、42秒、現有機器不相容，運輸驗證通過；B 簡化結構降低成本，每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 採設備相容結構、調整視覺，每件20元、31秒，運輸驗證通過，但外觀仍需業務確認。接下來要決定優先改善哪個方向。",
       "choices": [
         {
           "text": "排除原版 A、B 的硬性缺口，以 C 為基礎調整視覺並確認客戶。",
@@ -884,7 +884,7 @@
     },
     "resultsAlt": {
       "title": "資料齊了，別再回到感覺",
-      "scene": "同一版樣品與核准測試條件下：A 每件24元、42秒、現有機器不相容，運輸驗證通過；B 每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 每件20元、31秒、設備相容，運輸驗證通過，但外觀需業務確認。A 可重新設計；B 可加強結構與防潮；C 可調整視覺。",
+      "scene": "各窗口依同一產品、相同驗證條件提出三個改版方向的初步試作資料：A 保留原外觀、調整結構，每件24元、42秒、現有機器不相容，運輸驗證通過；B 簡化結構降低成本，每件16元、24秒、設備相容，但受潮與摔落後出現皺褶及保護失效；C 採設備相容結構、調整視覺，每件20元、31秒，運輸驗證通過，但外觀仍需業務確認。接下來要決定優先改善哪個方向。",
       "choices": [
         {
           "text": "以符合製造及運輸條件的 C 為基礎，處理客戶外觀回饋。",
@@ -1071,8 +1071,8 @@
       ]
     },
     "routeA": {
-      "title": "質感型 A：保留質感，重做結構",
-      "scene": "工程提出簡化折疊結構、調整材料但保留品牌視覺。預估可降至21元、33秒，使用現有設備；改版後必須重新完成客戶、製造、成本及運輸驗證。",
+      "title": "方向 A：保留外觀，改善製造",
+      "scene": "工程提出簡化折疊結構、調整材料但保留原有品牌視覺。預估可降至21元、33秒，使用現有設備；改版後必須重新完成客戶、製造、成本及運輸驗證。",
       "choices": [
         {
           "text": "核准範圍內完成改版打樣及全項重驗，核對正式報價。",
@@ -1123,7 +1123,7 @@
       ]
     },
     "routeB": {
-      "title": "實用型 B：便宜不是省略防護",
+      "title": "方向 B：降低成本，補足防護",
       "scene": "工程提出加強內襯及防潮設計。預估19元、29秒，仍可使用現有設備。改版需確認外觀、客戶、製造及完整運輸測試。",
       "choices": [
         {
@@ -1175,8 +1175,8 @@
       ]
     },
     "routeC": {
-      "title": "創意型 C：好看也要客戶買單",
-      "scene": "C 原版已符合成本、工時、設備與運輸條件，但業務回饋希望視覺更清楚。設計提出調整印刷圖案、不改結構，預估20元、31秒。",
+      "title": "方向 C：設備相容，調整視覺",
+      "scene": "C 的初步試作已符合成本、工時、設備與運輸條件，但業務回饋希望視覺更清楚。工程與設計提出調整印刷圖案、不改結構，預估20元、31秒。",
       "choices": [
         {
           "text": "完成改版樣品客戶確認，核對同版正式報價、製造及運輸驗證。",
@@ -1736,7 +1736,8 @@
     "extremeStrategy": {
       "result": "pressure",
       "steps": 16
-    }
+    },
+    "narrativeRevision": "V1.4.1 changes narrative and choice wording only; transition targets, effects, grants, time and thresholds unchanged."
   }
 };
 window.CHAPTER_DATA=window.CHAPTER06;</script><script>(function(root){"use strict";
