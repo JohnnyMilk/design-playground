@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-12-11",
   "status": "CONFIRMED",
   "scope": "全章節及共用引擎",
@@ -28,84 +28,98 @@
       ],
       "implementation": {
         "status": "IMPLEMENTED",
-        "version": "1.0",
+        "version": "1.1",
         "engine": "task-engine.js",
         "chapters": [
           {
             "id": "CH01",
             "validation": {
-              "method": "reachable unique states (stage, anger, time, evidence), not route count",
-              "states": 15856,
-              "winStates": 5496,
-              "lossStates": 463,
-              "highAngerWinStates": 2272,
-              "loopWinTransitions": 10119,
-              "stages": 5,
-              "loopNodes": 5,
-              "allPositiveStages": 1,
-              "terminalTypes": [
-                "anger",
-                "win",
-                "deadline"
-              ]
+              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+              "states": 27933,
+              "stages": 30,
+              "winStates": 3744,
+              "lossStates": 850,
+              "highAngerWinStates": 1489,
+              "terminal": {
+                "anger": 850,
+                "win": 3744
+              },
+              "mainStages": 5,
+              "distinctNarrativeBranches": 25,
+              "mergedContinuationScenes": 11,
+              "unusedPhaseNodesRemoved": 0
             }
           },
           {
             "id": "CH02",
             "validation": {
-              "method": "reachable unique states (stage, anger, time, evidence), not route count",
-              "states": 18639,
-              "winStates": 5689,
-              "lossStates": 586,
-              "highAngerWinStates": 2903,
-              "loopWinTransitions": 9190,
-              "stages": 6,
-              "loopNodes": 6,
-              "allPositiveStages": 2,
-              "terminalTypes": [
-                "anger",
-                "win"
-              ]
+              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+              "states": 40482,
+              "stages": 34,
+              "winStates": 4984,
+              "lossStates": 1791,
+              "highAngerWinStates": 2456,
+              "terminal": {
+                "anger": 1791,
+                "win": 4984
+              },
+              "mainStages": 6,
+              "distinctNarrativeBranches": 29,
+              "mergedContinuationScenes": 15,
+              "unusedPhaseNodesRemoved": 1
             }
           },
           {
             "id": "CH03",
             "validation": {
-              "method": "reachable unique states (stage, anger, time, evidence), not route count",
-              "states": 36575,
-              "winStates": 9599,
-              "lossStates": 1224,
-              "highAngerWinStates": 5863,
-              "loopWinTransitions": 17336,
-              "stages": 6,
-              "loopNodes": 6,
-              "allPositiveStages": 1,
-              "terminalTypes": [
-                "anger",
-                "win"
-              ]
+              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+              "states": 59611,
+              "stages": 38,
+              "winStates": 6548,
+              "lossStates": 2547,
+              "highAngerWinStates": 3597,
+              "terminal": {
+                "anger": 2547,
+                "win": 6548
+              },
+              "mainStages": 6,
+              "distinctNarrativeBranches": 32,
+              "mergedContinuationScenes": 12,
+              "unusedPhaseNodesRemoved": 0
             }
           },
           {
             "id": "CH04",
             "validation": {
-              "method": "reachable unique states (stage, anger, time, evidence), not route count",
-              "states": 16930,
-              "winStates": 6042,
-              "lossStates": 967,
-              "highAngerWinStates": 4992,
-              "loopWinTransitions": 10314,
-              "stages": 6,
-              "loopNodes": 6,
-              "allPositiveStages": 5,
-              "terminalTypes": [
-                "anger",
-                "win"
-              ]
+              "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
+              "states": 28111,
+              "stages": 38,
+              "winStates": 5678,
+              "lossStates": 2713,
+              "highAngerWinStates": 4698,
+              "terminal": {
+                "anger": 2713,
+                "win": 5678
+              },
+              "mainStages": 6,
+              "distinctNarrativeBranches": 32,
+              "mergedContinuationScenes": 12,
+              "unusedPhaseNodesRemoved": 0
             }
           }
         ],
-        "note": "任務成果旗標、獨立累積怒氣、重工迴圈與時間記錄已實作。既有四章開場、角色、任務與教育精神保留。新增情境時限為遊戲設計參數，待真人試玩。"
+        "note": "任務因果、成果旗標、時間、怒氣及有事件的補救迴圈已實作；真人試玩待驗證。"
+      }
+    },
+    {
+      "id": "GAME-002",
+      "status": "CONFIRMED",
+      "date": "2026-12-11",
+      "title": "完整故事與因果分支",
+      "principle": "每章是完整故事，保留開場、人物、任務及核心教育精神；每個選項應帶來具體且不同的後續情境或結局。錯誤選項進入有因果的問題與補救分支，不以停留原題代替劇情。重工可以回到相容階段，但應交代新事件與累積後果。正向路徑可合流於相同工作狀態，避免無意義的繼續按鈕或過度複雜的支線。",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "version": "1.1"
       }
     }
   ]
