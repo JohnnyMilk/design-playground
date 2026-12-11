@@ -2,7 +2,7 @@
   "id": "CH04",
   "num": "04",
   "title": "這個風險為什麼現在才說？",
-  "version": "1.1",
+  "version": "1.3",
   "status": "IMPLEMENTED",
   "initialAnger": 50,
   "deadline": 7200,
@@ -42,7 +42,8 @@
     "MGR-014",
     "MGR-015",
     "MGR-016",
-    "GAME-001"
+    "GAME-001",
+    "GAME-003"
   ],
   "legacyVersion": "0.9.1",
   "evidence": {
@@ -66,7 +67,7 @@
   "stages": {
     "start": {
       "title": "核對趨勢",
-      "scene": "五批各200件，首次不合格2、3、5、8、12件（1%、1.5%、2.5%、4%、6%）；平均處理時間8升至11小時。首次檢驗不等於最終放行。",
+      "scene": "五批各200件，首次不合格2、3、5、8、12件（1%、1.5%、2.5%、4%、6%）；平均處理時間8升至11小時。首次檢驗不等於最終放行。\n\n最後檢驗看似過關，返工時間卻默默把帳算了回來。",
       "choices": [
         {
           "text": "核對各批條件、檢驗方法與首次不合格定義，逐批比較。",
@@ -77,7 +78,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "先按產品條件分層，再核對檢驗一致性與處理時間。",
@@ -88,7 +95,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "先以五批平均3%評估是否異常。",
@@ -97,7 +110,13 @@
           "next": "start_path3",
           "feedback": "平均掩蓋近期4%與6%的趨勢，仍須逐批查證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "先查返工工時及最終處置，再回查首次檢驗數據。",
@@ -108,7 +127,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 28
+          }
         }
       ]
     },
@@ -125,7 +150,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "先確認受影響範圍及最壞情況，同步與品質窗口完成分級。",
@@ -136,7 +167,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 15
+          }
         },
         {
           "text": "先等下一批數據，確認是否連續第三批惡化。",
@@ -145,7 +182,13 @@
           "next": "risk_path3",
           "feedback": "預警已觸發，等待延誤控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "將所有單件異常都列為重大事件，請主管逐項判斷。",
@@ -154,7 +197,13 @@
           "next": "risk_path4",
           "feedback": "分級未完成，也未依權限控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -171,7 +220,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "先確認受影響範圍及最壞情況，同步與品質窗口完成分級。",
@@ -182,7 +237,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 15
+          }
         },
         {
           "text": "先等下一批數據，確認是否連續第三批惡化。",
@@ -191,7 +252,13 @@
           "next": "risk_path3",
           "feedback": "預警已觸發，等待延誤控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "將所有單件異常都列為重大事件，請主管逐項判斷。",
@@ -200,13 +267,19 @@
           "next": "risk_path4",
           "feedback": "分級未完成，也未依權限控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
     "start_path3": {
       "title": "平均3%的錯覺",
-      "scene": "平均值看似不高，但品質窗口指出最近兩批已達4%、6%，需要逐批核對。",
+      "scene": "平均值看似不高，但品質窗口指出最近兩批已達4%、6%，需要逐批核對。\n\n平均值很會安慰人，最近兩批數據可不這麼想。",
       "choices": [
         {
           "text": "重新核對各批條件及首次檢驗定義。",
@@ -217,7 +290,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "按條件分層並核對時間與檢驗紀錄。",
@@ -228,7 +307,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "仍以平均值判斷。",
@@ -237,7 +322,13 @@
           "next": "start_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "只看最終檢驗結果。",
@@ -246,7 +337,13 @@
           "next": "start_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -263,7 +360,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -4,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "按條件分層並核對時間與檢驗紀錄。",
@@ -274,7 +377,13 @@
           "grant": [
             "data"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 3,
+            "confidence": 31
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -283,7 +392,13 @@
           "next": "start_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -300,7 +415,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "先確認受影響範圍及最壞情況，同步與品質窗口完成分級。",
@@ -311,7 +432,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 15
+          }
         },
         {
           "text": "先等下一批數據，確認是否連續第三批惡化。",
@@ -320,7 +447,13 @@
           "next": "risk_path3",
           "feedback": "預警已觸發，等待延誤控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "將所有單件異常都列為重大事件，請主管逐項判斷。",
@@ -329,7 +462,13 @@
           "next": "risk_path4",
           "feedback": "分級未完成，也未依權限控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -346,7 +485,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "先確認受影響範圍及最壞情況，同步與品質窗口完成分級。",
@@ -357,7 +502,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 12,
+            "confidence": 15
+          }
         },
         {
           "text": "先等下一批數據，確認是否連續第三批惡化。",
@@ -366,7 +517,13 @@
           "next": "risk_path3",
           "feedback": "預警已觸發，等待延誤控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "將所有單件異常都列為重大事件，請主管逐項判斷。",
@@ -375,7 +532,13 @@
           "next": "risk_path4",
           "feedback": "分級未完成，也未依權限控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -392,7 +555,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "由品質窗口確認適用隔離範圍，你同步安排受控調查及產能應對。",
@@ -403,7 +572,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "先完成根因調查，再決定是否隔離受影響批次。",
@@ -412,7 +587,13 @@
           "next": "contain_path3",
           "feedback": "根因未知不代表能延後必要控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "把風險數據交主管，等待他逐項指示再處理。",
@@ -421,7 +602,13 @@
           "next": "contain_path4",
           "feedback": "權限內及程序要求的控制尚未執行。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -438,7 +625,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "由品質窗口確認適用隔離範圍，你同步安排受控調查及產能應對。",
@@ -449,7 +642,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "先完成根因調查，再決定是否隔離受影響批次。",
@@ -458,7 +657,13 @@
           "next": "contain_path3",
           "feedback": "根因未知不代表能延後必要控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "把風險數據交主管，等待他逐項指示再處理。",
@@ -467,7 +672,13 @@
           "next": "contain_path4",
           "feedback": "權限內及程序要求的控制尚未執行。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -484,7 +695,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "確認受影響範圍，與品質窗口啟動控制。",
@@ -495,7 +712,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "繼續等更多趨勢資料。",
@@ -504,7 +727,13 @@
           "next": "risk_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 20,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "只記錄下一批觀察計畫。",
@@ -513,7 +742,13 @@
           "next": "risk_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -530,7 +765,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "確認受影響範圍，與品質窗口啟動控制。",
@@ -541,7 +782,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -550,13 +797,19 @@
           "next": "risk_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
     "risk_path4": {
       "title": "主管收到一堆單件訊息",
-      "scene": "主管問：「你判斷的風險等級是什麼？」逐件訊息未形成影響評估。",
+      "scene": "主管問：「你判斷的風險等級是什麼？」逐件訊息未形成影響評估。\n\nTeams 熱鬧得像在直播，風險分級卻還沒完成。",
       "choices": [
         {
           "text": "量化批次趨勢與影響，依程序分級。",
@@ -567,7 +820,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質窗口確認範圍及必要通報。",
@@ -578,7 +837,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "仍請主管逐件決定。",
@@ -587,7 +852,13 @@
           "next": "risk_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -20,
+            "confidence": -4
+          }
         },
         {
           "text": "只增加異常通知頻率。",
@@ -596,7 +867,13 @@
           "next": "risk_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -613,7 +890,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質窗口確認範圍及必要通報。",
@@ -624,7 +907,13 @@
           "grant": [
             "risk"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 8,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -633,7 +922,13 @@
           "next": "risk_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -650,7 +945,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "由品質窗口確認適用隔離範圍，你同步安排受控調查及產能應對。",
@@ -661,7 +962,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "先完成根因調查，再決定是否隔離受影響批次。",
@@ -670,7 +977,13 @@
           "next": "contain_path3",
           "feedback": "根因未知不代表能延後必要控制。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "把風險數據交主管，等待他逐項指示再處理。",
@@ -679,7 +992,13 @@
           "next": "contain_path4",
           "feedback": "權限內及程序要求的控制尚未執行。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -20,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -697,7 +1016,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先用歷史分層資料排除部分假設，再安排受控驗證及批次處置。",
@@ -709,7 +1034,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先選最可能的因素，未經完整評估便建議變更製程。",
@@ -718,7 +1049,13 @@
           "next": "investigate_path3",
           "feedback": "品質窗口未核准，必須補足證據。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "若測試資源不足，帶量化影響及兩個方案取得必要決策，再執行核准調查與處置。",
@@ -730,7 +1067,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 35
+          }
         }
       ]
     },
@@ -748,7 +1091,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先用歷史分層資料排除部分假設，再安排受控驗證及批次處置。",
@@ -760,7 +1109,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先選最可能的因素，未經完整評估便建議變更製程。",
@@ -769,7 +1124,13 @@
           "next": "investigate_path3",
           "feedback": "品質窗口未核准，必須補足證據。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "若測試資源不足，帶量化影響及兩個方案取得必要決策，再執行核准調查與處置。",
@@ -781,7 +1142,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 35
+          }
         }
       ]
     },
@@ -798,7 +1165,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "由品質窗口確認範圍，同步安排調查。",
@@ -809,7 +1182,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "繼續等待根因結論。",
@@ -818,7 +1197,13 @@
           "next": "contain_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 23,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "只做調查紀錄，暫不控制。",
@@ -827,7 +1212,13 @@
           "next": "contain_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 35,
+            "pressure": 26,
+            "collaboration": -4,
+            "confidence": -9
+          }
         }
       ]
     },
@@ -844,7 +1235,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "由品質窗口確認範圍，同步安排調查。",
@@ -855,7 +1252,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 19,
+            "confidence": 12
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -864,13 +1267,19 @@
           "next": "contain_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
     "contain_path4": {
       "title": "主管不是控制流程的入口",
-      "scene": "主管確認你已有程序及權限，要求不要等待他逐項指示。受影響批次仍需處置。",
+      "scene": "主管確認你已有程序及權限，要求不要等待他逐項指示。受影響批次仍需處置。\n\n主管不是每一筆異常的客服窗口。",
       "choices": [
         {
           "text": "立即執行程序內控制與必要通報。",
@@ -881,7 +1290,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "與品質窗口確認控制範圍並落實。",
@@ -892,7 +1307,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "繼續等主管指派每項工作。",
@@ -901,7 +1322,13 @@
           "next": "contain_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 17,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "再提交一份風險圖表。",
@@ -910,7 +1337,13 @@
           "next": "contain_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -927,7 +1360,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 4,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "與品質窗口確認控制範圍並落實。",
@@ -938,7 +1377,13 @@
           "grant": [
             "contain"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -9,
+            "collaboration": 15,
+            "confidence": 12
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -947,7 +1392,13 @@
           "next": "contain_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -965,7 +1416,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先用歷史分層資料排除部分假設，再安排受控驗證及批次處置。",
@@ -977,7 +1434,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先選最可能的因素，未經完整評估便建議變更製程。",
@@ -986,7 +1449,13 @@
           "next": "investigate_path3",
           "feedback": "品質窗口未核准，必須補足證據。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "若測試資源不足，帶量化影響及兩個方案取得必要決策，再執行核准調查與處置。",
@@ -998,7 +1467,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 5,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 35
+          }
         }
       ]
     },
@@ -1015,7 +1490,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "先調查時間仍偏高的原因，依程序補充控制後重新完成三批驗證。",
@@ -1026,7 +1507,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "第一批改善就宣告風險解除。",
@@ -1035,7 +1522,13 @@
           "next": "verify_path3",
           "feedback": "樣本不足，時間指標尚未改善。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "增加抽樣但只看首次不合格率，不追處理時間。",
@@ -1044,7 +1537,13 @@
           "next": "verify_path4",
           "feedback": "仍缺產能影響的完整驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -1061,7 +1560,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "先調查時間仍偏高的原因，依程序補充控制後重新完成三批驗證。",
@@ -1072,7 +1577,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "第一批改善就宣告風險解除。",
@@ -1081,7 +1592,13 @@
           "next": "verify_path3",
           "feedback": "樣本不足，時間指標尚未改善。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "增加抽樣但只看首次不合格率，不追處理時間。",
@@ -1090,7 +1607,13 @@
           "next": "verify_path4",
           "feedback": "仍缺產能影響的完整驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -1108,7 +1631,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先用分層資料排除假設，再完成核准驗證。",
@@ -1120,7 +1649,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "仍以最可能因素提出相同變更。",
@@ -1129,7 +1664,13 @@
           "next": "investigate_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "再詢問同事的直覺判斷。",
@@ -1138,7 +1679,13 @@
           "next": "investigate_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 29,
+            "pressure": 21,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1156,7 +1703,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "先用分層資料排除假設，再完成核准驗證。",
@@ -1168,7 +1721,13 @@
             "investigate",
             "dispose"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -13,
+            "collaboration": 15,
+            "confidence": 38
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1177,7 +1736,13 @@
           "next": "investigate_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1194,7 +1759,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "先調查時間仍偏高的原因，依程序補充控制後重新完成三批驗證。",
@@ -1205,7 +1776,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "第一批改善就宣告風險解除。",
@@ -1214,7 +1791,13 @@
           "next": "verify_path3",
           "feedback": "樣本不足，時間指標尚未改善。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "增加抽樣但只看首次不合格率，不追處理時間。",
@@ -1223,7 +1806,13 @@
           "next": "verify_path4",
           "feedback": "仍缺產能影響的完整驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -1240,7 +1829,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "先調查時間仍偏高的原因，依程序補充控制後重新完成三批驗證。",
@@ -1251,7 +1846,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "第一批改善就宣告風險解除。",
@@ -1260,7 +1861,13 @@
           "next": "verify_path3",
           "feedback": "樣本不足，時間指標尚未改善。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "增加抽樣但只看首次不合格率，不追處理時間。",
@@ -1269,7 +1876,13 @@
           "next": "verify_path4",
           "feedback": "仍缺產能影響的完整驗證。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -22
+          }
         }
       ]
     },
@@ -1287,7 +1900,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。"
+          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質及製程窗口確認後續監測分工、異常觸發條件與正式紀錄。",
@@ -1299,7 +1918,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。"
+          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "只展示最新良率，將風險標為永久消除。",
@@ -1308,7 +1933,13 @@
           "next": "monitor_path3",
           "feedback": "過度結論且缺乏監測安排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "把後續每一筆異常都交給主管判斷。",
@@ -1317,7 +1948,13 @@
           "next": "monitor_path4",
           "feedback": "未建立自主監測與必要升級條件。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1335,7 +1972,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。"
+          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質及製程窗口確認後續監測分工、異常觸發條件與正式紀錄。",
@@ -1347,7 +1990,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。"
+          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "只展示最新良率，將風險標為永久消除。",
@@ -1356,7 +2005,13 @@
           "next": "monitor_path3",
           "feedback": "過度結論且缺乏監測安排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "把後續每一筆異常都交給主管判斷。",
@@ -1365,13 +2020,19 @@
           "next": "monitor_path4",
           "feedback": "未建立自主監測與必要升級條件。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
     "verify_path3": {
       "title": "第一批好轉仍不足",
-      "scene": "第一批2%較好，但11小時處理時間未改善。品質窗口不接受永久解除風險的結論。",
+      "scene": "第一批2%較好，但11小時處理時間未改善。品質窗口不接受永久解除風險的結論。\n\n一批改善值得高興，但還不到開香檳的時候。",
       "choices": [
         {
           "text": "完成代表性多批驗證，核對品質及時間。",
@@ -1382,7 +2043,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "調查時間瓶頸，補充控制後完整重測。",
@@ -1393,7 +2060,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 40
+          }
         },
         {
           "text": "仍以第一批結果結案。",
@@ -1402,7 +2075,13 @@
           "next": "verify_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -25
+          }
         },
         {
           "text": "只重畫首次不合格率圖。",
@@ -1411,7 +2090,13 @@
           "next": "verify_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 29,
+            "pressure": 21,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1428,7 +2113,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "調查時間瓶頸，補充控制後完整重測。",
@@ -1439,7 +2130,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 40
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1448,7 +2145,13 @@
           "next": "verify_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1465,7 +2168,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "依程序分析時間瓶頸後重新驗證。",
@@ -1476,7 +2185,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "繼續只增加品質抽樣。",
@@ -1485,7 +2200,13 @@
           "next": "verify_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "以抽樣量增加作為控制成功證明。",
@@ -1494,7 +2215,13 @@
           "next": "verify_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1511,7 +2238,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "依程序分析時間瓶頸後重新驗證。",
@@ -1522,7 +2255,13 @@
           "grant": [
             "verify"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 3,
+            "pressure": -4,
+            "collaboration": 4,
+            "confidence": 43
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1531,7 +2270,13 @@
           "next": "verify_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1549,7 +2294,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。"
+          "ending": "剩餘風險、監測頻率、責任人與再升級條件均已記錄，例會完成成果交付。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質及製程窗口確認後續監測分工、異常觸發條件與正式紀錄。",
@@ -1561,7 +2312,13 @@
             "monitor"
           ],
           "drop": [],
-          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。"
+          "ending": "品質與製程窗口確認分工及觸發條件，控制結果及剩餘風險正式交接。",
+          "effects": {
+            "anger": 0,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "只展示最新良率，將風險標為永久消除。",
@@ -1570,7 +2327,13 @@
           "next": "monitor_path3",
           "feedback": "過度結論且缺乏監測安排。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "把後續每一筆異常都交給主管判斷。",
@@ -1579,7 +2342,13 @@
           "next": "monitor_path4",
           "feedback": "未建立自主監測與必要升級條件。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1596,7 +2365,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與專業窗口確認觸發條件及正式紀錄。",
@@ -1607,7 +2382,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "仍將風險標為永久消除。",
@@ -1616,7 +2397,13 @@
           "next": "monitor_path3_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -22
+          }
         },
         {
           "text": "只補一張最新良率圖。",
@@ -1625,7 +2412,13 @@
           "next": "monitor_path3_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 18,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1642,7 +2435,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與專業窗口確認觸發條件及正式紀錄。",
@@ -1653,7 +2452,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1662,7 +2467,13 @@
           "next": "monitor_path3",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     },
@@ -1679,7 +2490,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質及製程窗口確認監測分工。",
@@ -1690,7 +2507,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "繼續將每筆異常交主管判斷。",
@@ -1699,7 +2522,13 @@
           "next": "monitor_path4_again",
           "feedback": "未解除目前的工作障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 17,
+            "pressure": 12,
+            "collaboration": -4,
+            "confidence": -4
+          }
         },
         {
           "text": "只設定每日向主管報告。",
@@ -1708,7 +2537,13 @@
           "next": "monitor_path4_again",
           "feedback": "問題仍未解決，時間持續流失。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 21,
+            "pressure": 15,
+            "collaboration": -4,
+            "confidence": -4
+          }
         }
       ]
     },
@@ -1725,7 +2560,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 1,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "與品質及製程窗口確認監測分工。",
@@ -1736,7 +2577,13 @@
           "grant": [
             "monitor"
           ],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 2,
+            "pressure": -9,
+            "collaboration": 25,
+            "confidence": 15
+          }
         },
         {
           "text": "延續原做法，暫不處理剩餘缺口。",
@@ -1745,27 +2592,61 @@
           "next": "monitor_path4",
           "feedback": "再一次遇到相同障礙。",
           "grant": [],
-          "drop": []
+          "drop": [],
+          "effects": {
+            "anger": 25,
+            "pressure": 19,
+            "collaboration": -9,
+            "confidence": -14
+          }
         }
       ]
     }
   },
   "validation": {
-    "method": "reachable unique states (node, anger, elapsed time, evidence), not player routes",
-    "states": 28111,
-    "stages": 38,
-    "winStates": 5678,
-    "lossStates": 2713,
-    "highAngerWinStates": 4698,
-    "terminal": {
-      "anger": 2713,
-      "win": 5678
+    "method": "bounded breadth-first state exploration using equivalent transition logic; not exhaustive if capped",
+    "testedStates": 100000,
+    "exhaustive": false,
+    "reachedNodes": 38,
+    "totalNodes": 38,
+    "outcomes": {
+      "win": 10244,
+      "conditional": 7835
     },
-    "mainStages": 6,
-    "distinctNarrativeBranches": 32,
-    "mergedContinuationScenes": 12,
-    "unusedPhaseNodesRemoved": 0
+    "examples": {
+      "win": {
+        "metrics": {
+          "anger": 56,
+          "pressure": 32,
+          "collaboration": 78,
+          "confidence": 91
+        },
+        "flags": 7
+      },
+      "conditional": {
+        "metrics": {
+          "anger": 66,
+          "pressure": 41,
+          "collaboration": 75,
+          "confidence": 74
+        },
+        "flags": 7
+      }
+    },
+    "storyGraphPreserved": true
   },
   "narrativeRule": "每個工作選項進入獨立情境；錯誤有實際後果及補救支線，僅在工作狀態一致時合流。",
-  "endingText": "受影響批次依程序處置，三批代表性驗證支持初步控制有效；剩餘風險、監測責任與必要升級條件已正式交接。"
+  "endingText": "受影響批次依程序處置，三批代表性驗證支持初步控制有效；剩餘風險、監測責任與必要升級條件已正式交接。",
+  "initialMetrics": {
+    "anger": 50,
+    "pressure": 58,
+    "collaboration": 48,
+    "confidence": 38
+  },
+  "thresholds": {
+    "anger": 100,
+    "pressure": 100,
+    "collaboration": 60,
+    "confidence": 80
+  }
 }
