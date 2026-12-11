@@ -1,5 +1,5 @@
 {
-  "version": "2.7",
+  "version": "2.8",
   "date": "2026-12-10",
   "status": "PROPOSED",
   "purpose": "後續關卡可重用的去識別化情境題庫；SC 編號是素材識別碼，不是章節順序。第一至五章已實作，其餘尚待選用。初始怒氣為提案，null 表示待定。",
@@ -490,14 +490,26 @@
       "id": "SC-008",
       "title": "數據都有了，然後呢？",
       "focus": "分析能力、第一性原理與決策價值",
-      "background": "提供大量數字卻沒有分析目的、重要發現或可執行建議。",
-      "goal": "釐清決策需求，驗證數據並交付有依據的分析及建議。",
+      "background": "主管上星期例行會議交辦分析近六個月工廠生產表現及改善方向。玩家收集製造、品質、工程、生管資料，製作二十多頁表格圖表；例行會議上主管問：「所以，你從這些數字看到了什麼？」玩家逐一解釋數字，主管再問：「這些數字我自己也會看。我想知道的是，現在有什麼問題？接下來我們應該做什麼？」",
+      "goal": "釐清分析目的、驗證口徑與可比性、辨識趨勢及相互關係、區分已知事實與待驗證原因、量化影響、比較改善策略、形成明確結論與可執行建議及驗證安排。",
       "initialAnger": 30,
       "status": "PROPOSED",
-      "chapter": null,
+      "chapter": "CH08",
       "ruleIds": [
         "MGR-012"
-      ]
+      ],
+      "proposal": "chapter-08-proposal.json",
+      "playerGoal": "星期五前，完成工廠生產表現分析報告。",
+      "initialMetricsProposal": {
+        "anger": 30,
+        "pressure": 40,
+        "collaboration": 50,
+        "confidence": 35
+      },
+      "confirmedTheme": {
+        "status": "CONFIRMED",
+        "principle": "量化不是只提供數字；應從數據產生分析、趨勢、策略與結論。"
+      }
     },
     {
       "id": "SC-009",
