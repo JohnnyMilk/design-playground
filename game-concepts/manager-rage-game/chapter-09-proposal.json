@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "status": "PROPOSED",
+  "chapter": "CH09",
+  "scenario": "提前量產；五天交付10000件，現有有效日產1600件，品質驗證70%；材料、設備與客戶實際需求待查證。",
+  "goal": "星期五下班前完成經授權、各部門承諾且具品質放行條件的量產執行計畫。",
+  "initialMetrics": {
+    "anger": 20,
+    "pressure": 55,
+    "collaboration": 50,
+    "confidence": 55
+  },
+  "stages": [
+    "發現落差",
+    "查證現況",
+    "理解決策目的",
+    "量化比較",
+    "提出異議與取得決策",
+    "驗證並交付計畫"
+  ],
+  "trophies": [
+    {
+      "name": "忠言不必逆耳",
+      "description": "真正有力量的意見，不需要提高音量。",
+      "condition": "及時揭露風險並以查證數據提出建設性異議"
+    },
+    {
+      "name": "另一半的拼圖",
+      "description": "你所看見的事實，並不是故事的全部。",
+      "condition": "確認主管商業目的與客戶真實需求，整合現場證據"
+    },
+    {
+      "name": "第三條路",
+      "description": "當所有人都以為只能二選一，你找到了另一個答案。",
+      "condition": "比較至少三種可行方案，提出並取得替代執行方案授權"
+    }
+  ],
+  "trophyGate": "Happy Ending only; settlement only",
+  "penalties": "依情節處理盲從隱匿、無據否定、越權、捏造數據；合理異議不罰。數值待定。"
+}
