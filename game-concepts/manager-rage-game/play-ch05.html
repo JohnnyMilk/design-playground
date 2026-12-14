@@ -2114,7 +2114,9 @@ const catalog={
       }
     }
   ]
-},titles={"CH01":"消失的工作進度","CH02":"永遠等不到的回覆","CH03":"你確定已經完成了嗎？","CH04":"這個風險為什麼現在才說？","CH05":"到底誰在負責？","CH06":"討論了半天，沒有結論","CH07":"主管不在就不會做事？","CH08":"數據都有了，然後呢？"},key="design-playground.workplace-decision.achievements.v1",format="workplace-decision-achievements",schema=1;
+,
+"CH09":[{"id":"CH09-candor","name":"忠言不必逆耳","description":"真正有力量的意見，不需要提高音量。","rule":{"mode":"all","visits":["early","facts","matrix"],"avoid":["hide","fabricate"]}},{"id":"CH09-context","name":"另一半的拼圖","description":"你所看見的事實，並不是故事的全部。","rule":{"mode":"all","visits":["business","purpose"],"avoid":[]}},{"id":"CH09-third","name":"第三條路","description":"當所有人都以為只能二選一，你找到了另一個答案。","rule":{"mode":"all","visits":["matrix","approvedSplit"],"avoid":["overreach"]}}]
+},titles={"CH09":"主管的決策有問題","CH01":"消失的工作進度","CH02":"永遠等不到的回覆","CH03":"你確定已經完成了嗎？","CH04":"這個風險為什麼現在才說？","CH05":"到底誰在負責？","CH06":"討論了半天，沒有結論","CH07":"主管不在就不會做事？","CH08":"數據都有了，然後呢？"},key="design-playground.workplace-decision.achievements.v1",format="workplace-decision-achievements",schema=1;
 const valid=new Set(Object.values(catalog).flat().map(x=>x.id));
 function evaluate(d,s){if(!s||s.result!=="win"||!d.required.every(f=>s.flags.includes(f)))return [];const path=new Set(s.history.map(h=>h.next));return (catalog[d.id]||[]).filter(a=>!a.rule.avoid.some(x=>path.has(x))&&(a.rule.mode==="all"?a.rule.visits.every(x=>path.has(x)):a.rule.visits.some(x=>path.has(x)))).map(a=>a.id);}
 function normalize(obj){if(!obj||obj.format!==format||obj.schema!==schema||!Array.isArray(obj.unlocked)||obj.unlocked.length>10000||obj.unlocked.some(x=>typeof x!=="string"||!valid.has(x)))throw Error("不支援的成就存檔格式或獎盃編號。");return [...new Set(obj.unlocked)].sort();}

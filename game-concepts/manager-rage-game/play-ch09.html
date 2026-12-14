@@ -1,0 +1,577 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你會怎麼做？｜第九章｜主管的決策有問題</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:#a5bac8}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7be6d1;outline-offset:4px}header{border-bottom:1px solid #30404d;background:#15212c}header div{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{font-size:13px;text-decoration:none}main{width:min(900px,calc(100% - 32px));margin:32px auto 60px}.eyebrow{font-size:12px;letter-spacing:2px;color:#7be6d1;font-weight:750}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0}h2{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:10px 0 16px}p{margin:10px 0}.muted{color:#a5bac8;font-size:14px}.panel{background:#1b2936;border:1px solid #344553;border-radius:18px;padding:clamp(18px,4vw,30px);margin:18px 0}.meterhead{display:flex;align-items:end;justify-content:space-between;gap:14px}.value{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--heat,#eeb05a)}.bar{height:15px;background:#0e1720;border-radius:20px;overflow:hidden;margin:12px 0}.bar span{display:block;width:50%;background:var(--heat,#eeb05a);height:100%;border-radius:20px;transition:width .35s ease,background .35s ease}.scale{display:flex;justify-content:space-between;color:#a5bac8;font-size:12px}.scene{font-size:18px;white-space:pre-line;line-height:1.9}.options{display:grid;gap:10px;margin-top:24px}.choice{display:flex;align-items:center;gap:14px;text-align:left;color:#edf2f5;background:#223443;border:1px solid #465968;border-radius:12px;padding:15px;min-height:60px;width:100%;transition:background .15s,border-color .15s}.choice:hover{background:#2b4651;border-color:#7be6d1}.choice b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #667c89;border-radius:8px;color:#b6eee4}.primary{border:0;background:#7be6d1;color:#142b2c;font-weight:750;border-radius:10px;padding:13px 23px;min-height:48px}.secondary{color:#dce6eb;background:transparent;border:1px solid #607584;border-radius:10px;padding:10px 16px}.feedback{border-left:3px solid var(--heat,#7be6d1);padding:10px 16px;background:#14222d;border-radius:0 8px 8px 0;margin-top:18px}.delta{font-weight:800;font-variant-numeric:tabular-nums}.up{color:#ff9e91}.down{color:#7be6d1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spaced{display:flex;justify-content:space-between;align-items:center;gap:12px}.history{padding-left:22px}.history li{margin:10px 0}.history small{display:block;color:#a5bac8}.ending{border-color:#7be6d1}.failure{border-color:#ff8277}.hero{padding:40px 0 10px}.hero p{max-width:650px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.rules div{background:#14222d;border:1px solid #344553;border-radius:12px;padding:16px}.rules strong{display:block;font-size:22px;color:#7be6d1}.tag{color:#a5bac8;font-size:12px;letter-spacing:.05em}.danger{color:#ff9e91}.hidden,[hidden]{display:none!important}footer{color:#a5bac8;font-size:12px;text-align:center;padding:15px} @media(max-width:600px){header div{padding:12px 16px}main{margin-top:18px}.rules{grid-template-columns:1fr}.rules div{padding:10px 14px}.scene{font-size:16px}.value{font-size:38px}.choice{font-size:15px}.hero{padding-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.taskmeta{display:flex;gap:20px;flex-wrap:wrap}.taskmeta strong{display:block;font-size:18px}.checklist{margin:8px 0;padding-left:20px}.checklist li{font-size:14px}.scene{white-space:pre-line}:root{color-scheme:dark}header div{padding:8px 12px}main{width:min(760px,calc(100% - 20px));margin:10px auto 20px}.hero{padding:12px 0 0}.hero p{max-width:none}h1{font-size:clamp(22px,5vw,34px);margin:7px 0}h2{font-size:clamp(18px,4.4vw,24px);margin:5px 0 8px}p{margin:6px 0}.panel{padding:10px 12px;margin:8px 0;border-radius:10px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.metric{min-width:0;position:relative}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;line-height:1.25;color:#b4c7d2;gap:3px}.metric-label strong{font-size:13px;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}.metric-bar,.taskbar{height:5px;background:#293b48;border-radius:8px;overflow:hidden;margin-top:3px}.metric-bar i,.taskbar i{display:block;height:100%;width:0;background:var(--m,#7be6d1);border-radius:8px;transition:width .45s cubic-bezier(.2,.7,.3,1)}.metric-delta{position:absolute;right:28px;top:-4px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;background:#101820;padding:0 3px;border-radius:3px}.metric-delta.good{color:#7be6d1}.metric-delta.bad{color:#ff8d7c}.metric-delta.pop{animation:delta-pop 1.4s ease-out both}@keyframes delta-pop{0%{opacity:0;transform:translateY(5px)}15%,55%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-12px)}}.taskline{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a5bac8;margin-top:6px}.taskline b{color:#7be6d1}.taskbar{height:4px}.mini-details{margin:5px 0;font-size:12px;color:#a5bac8}.mini-details summary{cursor:pointer}.checklist{margin:5px 0}.spaced h2{font-size:14px}.secondary{padding:5px 9px;font-size:12px}.scene{font-size:15px;line-height:1.55;margin:6px 0;white-space:pre-line}.options{gap:6px;margin-top:10px}.choice{min-height:44px;padding:8px 9px;gap:9px;font-size:14px;line-height:1.4;border-radius:8px}.choice b{flex-basis:24px;height:24px;font-size:12px}.feedback{margin-top:7px;padding:6px 8px;font-size:12px;line-height:1.4;border-left-width:2px}.eyebrow{font-size:10px;letter-spacing:1px}.history{font-size:13px}.result-reasons{padding-left:18px;color:#f1c78d;font-size:14px}footer{padding:5px 0;font-size:10px}.primary{min-height:44px;padding:9px 15px}#resultText,#lesson{font-size:14px}#decision{margin-top:6px}@media(max-width:400px){main{width:calc(100% - 16px);margin-top:6px}.panel{padding:8px 9px;margin:6px 0}.metric-grid{gap:4px 9px}.scene{font-size:14px;line-height:1.5}.choice{font-size:13px;padding:7px 8px;min-height:44px}.feedback{font-size:11px}.spaced{gap:4px}}@media(prefers-reduced-motion:reduce){.metric-bar i,.taskbar i{transition:none}.metric-delta.pop{animation:none;opacity:1;transform:none}}.review-section{border-top:1px solid #344553;padding-top:10px;margin-top:12px}.review-section h3{font-size:15px;margin:5px 0;color:#7be6d1}.review-section p{font-size:14px;line-height:1.65}.review-item{border:1px solid #344553;border-radius:8px;padding:9px;margin:7px 0;background:#15212c}.review-item strong{display:block;font-size:13px;color:#7be6d1}.review-item p{font-size:13px;margin:4px 0}.review-link{border:0;background:none;color:#7be6d1;text-decoration:underline;cursor:pointer;font-size:12px;padding:5px 0}.history li{padding:8px 0;scroll-margin-top:12px}.history li:target,.history li:focus{outline:2px solid #7be6d1;outline-offset:3px}.history small{display:block;white-space:pre-line}.review-cost strong{color:#f1c78d}.review-end strong{color:#f47765}.trophy-section{border-top:1px solid #344553;margin:13px 0;padding-top:10px}.trophy-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.trophy-heading h3{font-size:16px;margin:4px 0;color:#e6bd65}.trophy-heading strong{color:#e6bd65}.trophy-card{display:flex;align-items:center;gap:12px;border:1px solid #344553;border-radius:10px;background:#192530;padding:10px;margin:7px 0}.trophy-card .trophy-icon{width:32px;height:32px;flex:0 0 32px;color:#697785}.trophy-card.earned{background:#302b20;border-color:#947b42}.trophy-card.earned .trophy-icon,.trophy-card.earned strong{color:#e6bd65}.trophy-card.collected:not(.earned){border-color:#6f6747}.trophy-card.collected .trophy-icon{color:#c6a45d}.trophy-card strong{display:block;color:#d7e0e7;font-size:14px}.trophy-card p{font-size:12px;color:#b4c7d2;margin:2px 0;line-height:1.5}.trophy-card small{font-size:11px;color:#a5bac8}.trophy-card.earned small{color:#e6bd65}.trophy-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.trophy-actions a{color:#7be6d1;font-size:13px}.trophy-note{font-size:12px;color:#a5bac8;line-height:1.5}.trophy-warning{color:#f1c78d}</style></head><body><header><div><a href="./play.html">← 返回章節選單</a><span class="tag">CHAPTER 09 · V1.9</span></div></header><main><div id="intro"><div class="hero"><div class="eyebrow">WORKPLACE DECISION SIMULATOR</div><h1>第九章｜主管的決策有問題</h1><p>主管上星期例行會議決定提前量產，五天交付10,000件。各部門當時沒有提出異議。星期一，你發現現有產能、品質驗證及材料均有限制。小 A 說：「到時候做不到再說。」小 B 說：「直接跟主管說不可能就好了。」</p></div><section class="panel"><h2>任務目標</h2><p>星期五下班前，完成經授權且可執行的提前量產計畫。</p><button class="primary" id="start">開始挑戰 →</button></section></div><div id="game" hidden><div class="spaced"><h2>主管的決策有問題</h2><button class="secondary" id="restart">重新開始</button></div><section class="panel" id="meter"><div class="metric-grid"><div class="metric" style="--m:#f47765"><div class="metric-label"><span>怒氣值</span><strong id="num-anger"></strong></div><span id="delta-anger" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="怒氣值" aria-valuemin="0" aria-valuemax="100" id="bar-anger"><i id="fill-anger"></i></div></div><div class="metric" style="--m:#e8a54c"><div class="metric-label"><span>專案壓力</span><strong id="num-pressure"></strong></div><span id="delta-pressure" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="專案壓力" aria-valuemin="0" aria-valuemax="100" id="bar-pressure"><i id="fill-pressure"></i></div></div><div class="metric" style="--m:#74a9ec"><div class="metric-label"><span>團隊協作</span><strong id="num-collaboration"></strong></div><span id="delta-collaboration" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="團隊協作" aria-valuemin="0" aria-valuemax="100" id="bar-collaboration"><i id="fill-collaboration"></i></div></div><div class="metric" style="--m:#72d6a4"><div class="metric-label"><span>成果可信度</span><strong id="num-confidence"></strong></div><span id="delta-confidence" class="metric-delta" aria-hidden="true"></span><div class="metric-bar" role="progressbar" aria-label="成果可信度" aria-valuemin="0" aria-valuemax="100" id="bar-confidence"><i id="fill-confidence"></i></div></div></div><div class="taskline"><span>任務成果 <b id="progress"></b></span><span id="time"></span></div><div class="taskbar"><i id="task-fill"></i></div><details class="mini-details"><summary>成果清單</summary><ul class="checklist" id="evidence"></ul></details><div id="feedback" class="feedback" aria-live="polite" hidden></div></section><section class="panel" id="decision"><div class="eyebrow" id="round"></div><h2 id="title" tabindex="-1"></h2><p class="scene" id="scene"></p><div class="options" id="options"></div></section><section class="panel" id="result" hidden><div class="eyebrow" id="resultTag"></div><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><ul class="result-reasons" id="resultReasons"></ul><section class="trophy-section" id="chapterAchievements" hidden aria-label="章節成就"></section><div class="review-section"><h3>本章專屬評語</h3><p id="chapterReview"></p><h3>你的決策回顧</h3><p id="reviewSummary"></p><div id="reviewHighlights"></div><h3>下次可以怎麼做</h3><p id="reviewNext"></p><button type="button" class="secondary" id="showHistory">查看完整工作紀錄 ↓</button></div><p class="muted" id="lesson"></p><div class="row"><button class="primary" id="again">再玩一次 →</button><a href="./play.html">返回章節選單</a></div></section><details class="panel" id="historyBox"><summary>工作紀錄</summary><ol class="history" id="history"></ol></details></div></main><footer>V1.9 · 虛構職場情境 · 不收集個人資料</footer><script>window.CHAPTER_DATA={"id":"CH09","num":"09","title":"主管的決策有問題","version":"1.9","status":"IMPLEMENTED","initialMetrics":{"anger":20,"pressure":55,"collaboration":50,"confidence":55},"deadline":6240,"playerGoal":"星期五下班前，完成經授權且可執行的提前量產計畫。","opening":"主管上星期例行會議決定提前量產，五天交付10,000件。各部門當時沒有提出異議。星期一，你發現現有產能、品質驗證及材料均有限制。小 A 說：「到時候做不到再說。」小 B 說：「直接跟主管說不可能就好了。」","evidence":{"risk":"及時揭露風險","facts":"現場數據及品質限制","purpose":"商業目的及客戶需求","compare":"量化方案比較","approval":"正式決策與授權","ready":"跨部門承諾及放行條件","deliver":"正式交付執行計畫"},"stages":{"start":{"title":"大家都沒有反對","scene":"主管要求五天交付10,000件。製造初估每日1,600件，品質驗證70%，材料到貨未確認。","choices":[{"text":"先向主管說明已知風險與待查證事項，同時安排查核。","next":"early","minutes":30,"feedback":"主管要求今天先確認影響。","effects":{"anger":-10,"pressure":5,"collaboration":5,"confidence":20},"grant":["risk"],"drop":[]},{"text":"先照原計畫回報，等真的出問題再說。","next":"hide","minutes":240,"feedback":"其他部門以為計畫沒有風險。","effects":{"anger":30,"pressure":15,"collaboration":-10,"confidence":-25},"grant":[],"drop":[]},{"text":"直接告訴主管以前沒做過，不可能。","next":"deny","minutes":60,"feedback":"主管問：依據是什麼？","effects":{"anger":10,"pressure":5,"collaboration":0,"confidence":-10},"grant":[],"drop":[]},{"text":"先找各部門核對初步資料，今天內回報。","next":"check","minutes":90,"feedback":"取得查證窗口。","effects":{"anger":0,"pressure":3,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"hide":{"title":"沉默也是一種承諾","scene":"生管已依你的回報保留時段，品質窗口發現驗證尚未完成。","choices":[{"text":"更正回報並說明目前未知項目。","next":"check","minutes":60,"feedback":"主管收到更正，但需要重建信任。","effects":{"anger":5,"pressure":5,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"繼續等到所有資料齊全才說。","next":"hide","minutes":480,"feedback":"延誤使其他安排愈來愈難調整。","effects":{"anger":30,"pressure":30,"collaboration":-15,"confidence":-20},"grant":[],"drop":[]}]},"deny":{"title":"做不到的依據呢？","scene":"主管說：「我不是要你保證，我要知道差多少。」","choices":[{"text":"承認尚未查證，安排各窗口確認。","next":"check","minutes":60,"feedback":"開始建立證據。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"請同事一起抱怨目標不合理。","next":"hide","minutes":120,"feedback":"團隊沒有得到可執行方向。","effects":{"anger":15,"pressure":10,"collaboration":-20,"confidence":-15},"grant":[],"drop":[]}]},"early":{"title":"先揭露，再查證","scene":"主管說：「有重大風險先告訴我，數字確認後再討論。」","choices":[{"text":"與製造、生管及品質核對有效產能。","next":"capacity","minutes":120,"feedback":"取得產能紀錄。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"先確認材料與驗證排程，再核對產能。","next":"quality","minutes":120,"feedback":"取得品質及材料窗口。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"check":{"title":"先把事實說清楚","scene":"你已有初步警訊，不能把未確認的數字當結論。","choices":[{"text":"即時回報警訊並安排產能查證。","next":"capacity","minutes":120,"feedback":"主管知道目前限制與未知。","effects":{"anger":-5,"pressure":5,"collaboration":5,"confidence":15},"grant":["risk"],"drop":[]},{"text":"回報警訊並先查品質及材料。","next":"quality","minutes":120,"feedback":"必要通報已完成。","effects":{"anger":-5,"pressure":5,"collaboration":5,"confidence":15},"grant":["risk"],"drop":[]}]},"capacity":{"title":"產能不是設備銘牌","scene":"製造核對停機、換線與良率後，確認每日有效產能1,600件；五天8,000件，差2,000件。","choices":[{"text":"再核對材料、品質放行及設備時段。","next":"quality","minutes":120,"feedback":"產能數字有來源。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"只拿8,000件去要求取消提前量產。","next":"partial","minutes":90,"feedback":"主管仍不知道其他限制。","effects":{"anger":10,"pressure":8,"collaboration":-5,"confidence":-10},"grant":[],"drop":[]}]},"quality":{"title":"70%不是放行率","scene":"品質確認剩餘驗證須在量產前完成；採購確認原材料可於開工前到齊，生管確認原時段每天可產1,600件。","choices":[{"text":"整合產能紀錄與品質、材料、排程證據。","next":"facts","minutes":150,"feedback":"確認五天8,000件是放行條件成立後的基準。","effects":{"anger":-5,"pressure":-5,"collaboration":15,"confidence":25},"grant":["facts"],"drop":[]},{"text":"把70%當成可以先出貨的比例。","next":"partial","minutes":60,"feedback":"品質拒絕未經放行的出貨。","effects":{"anger":20,"pressure":15,"collaboration":-10,"confidence":-20},"grant":[],"drop":[]}]},"partial":{"title":"數字不完整","scene":"缺少必要條件的數字不能支持決策。","choices":[{"text":"補齊各窗口證據。","next":"quality","minutes":180,"feedback":"重新查證。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"用估算數字填補空白，先讓報告好看。","next":"fabricate","minutes":90,"feedback":"數字與原始紀錄不符。","effects":{"anger":50,"pressure":20,"collaboration":-20,"confidence":-40},"grant":[],"drop":[]}]},"fabricate":{"title":"數據被退回","scene":"主管要求提供原始紀錄，團隊發現你填入未驗證數字。","choices":[{"text":"撤回錯誤資料，據實重做。","next":"quality","minutes":240,"feedback":"修正資料但信任受損。","effects":{"anger":10,"pressure":10,"collaboration":-5,"confidence":-5},"grant":[],"drop":[]},{"text":"繼續堅稱數字正確。","next":"fabricate","minutes":180,"feedback":"可信度持續崩解。","effects":{"anger":60,"pressure":30,"collaboration":-20,"confidence":-40},"grant":[],"drop":[]}]},"facts":{"title":"差距已確認","scene":"五天8,000件對比目標10,000件，缺口2,000件；需提升25%有效產能。","choices":[{"text":"詢問主管提前交付的商業目的。","next":"business","minutes":60,"feedback":"主管說客戶有組裝時程壓力。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"直接找業務確認客戶實際需求，再向主管核對。","next":"customer","minutes":90,"feedback":"業務開始確認交付窗口。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"business":{"title":"主管也有另一半資訊","scene":"主管說客戶可能更換供應商，提前交付關係下一筆訂單，但他不知道產能差距。","choices":[{"text":"與業務確認客戶首批需求及可接受交期。","next":"customer","minutes":90,"feedback":"開始核實需求。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"customer":{"title":"真正的交付需求","scene":"業務確認客戶第五天需6,000件，其餘4,000件可於第七天交付，但須正式同意；主管確認商業目的。","choices":[{"text":"將客戶需求與現場限制整合。","next":"purpose","minutes":60,"feedback":"共同目標不再只是原始數字。","effects":{"anger":-5,"pressure":-10,"collaboration":10,"confidence":20},"grant":["purpose"],"drop":[]}]},"purpose":{"title":"比較而非否定","scene":"現有資源五天8,000件、七天可完成10,000件。增資源預估五天10,500件；調排程預估10,000件但影響其他訂單。","choices":[{"text":"比較原資源、增資源、分批與調排程的成本、風險及驗證條件。","next":"matrix","minutes":180,"feedback":"四案比較完成。","effects":{"anger":-10,"pressure":-15,"collaboration":15,"confidence":25},"grant":["compare"],"drop":[]},{"text":"只推薦分批，先不比較其他方案。","next":"single","minutes":90,"feedback":"主管需要知道為何不選其他方案。","effects":{"anger":5,"pressure":5,"collaboration":0,"confidence":-5},"grant":[],"drop":[]}]},"single":{"title":"推薦不等於比較","scene":"主管問：增資源或調排程的代價是多少？","choices":[{"text":"補做四案比較。","next":"matrix","minutes":180,"feedback":"方案比較完成。","effects":{"anger":-10,"pressure":-10,"collaboration":10,"confidence":20},"grant":["compare"],"drop":[]},{"text":"自行通知客戶改期。","next":"overreach","minutes":120,"feedback":"未取得授權造成資訊衝突。","effects":{"anger":25,"pressure":15,"collaboration":-15,"confidence":-20},"grant":[],"drop":[]}]},"overreach":{"title":"誰同意改期？","scene":"業務收到不同交期，主管尚未授權。","choices":[{"text":"撤回未授權承諾，回到方案比較。","next":"purpose","minutes":120,"feedback":"修復溝通。","effects":{"anger":5,"pressure":5,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"matrix":{"title":"帶著證據討論","scene":"四案均不得省略品質放行。分批需客戶同意；增資源需試作驗證；調排程需其他訂單負責人同意。","choices":[{"text":"建議分批交付，取得主管與業務授權。","next":"split","minutes":90,"feedback":"主管同意以客戶確認為前提。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"建議增加資源，保留原交期並取得預算授權。","next":"extra","minutes":120,"feedback":"主管同意驗證增產方案。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]},{"text":"建議調整排程，取得跨訂單協調授權。","next":"schedule","minutes":120,"feedback":"主管同意評估其他訂單影響。","effects":{"anger":0,"pressure":0,"collaboration":0,"confidence":0},"grant":[],"drop":[]}]},"split":{"title":"第三條路","scene":"業務取得客戶正式同意：第五天6,000件，第七天累計10,000件。","choices":[{"text":"確認主管核准分批方案並記錄承諾。","next":"approvedSplit","minutes":60,"feedback":"交付方案正式核准。","effects":{"anger":-10,"pressure":-10,"collaboration":10,"confidence":15},"grant":["approval"],"drop":[]}]},"extra":{"title":"原目標也可能成立","scene":"試作與資源窗口確認有效日產2,100件，預算獲准；品質放行條件不變。","choices":[{"text":"確認主管核准增資源方案。","next":"approvedExtra","minutes":120,"feedback":"原交期在新條件下可行。","effects":{"anger":-10,"pressure":-10,"collaboration":10,"confidence":15},"grant":["approval"],"drop":[]}]},"schedule":{"title":"取捨需要授權","scene":"生管確認調整後有效日產2,000件，其他訂單客戶接受調整，主管核准資源配置。","choices":[{"text":"記錄各方同意與新排程。","next":"approvedSchedule","minutes":120,"feedback":"排程方案獲准。","effects":{"anger":-10,"pressure":-10,"collaboration":10,"confidence":15},"grant":["approval"],"drop":[]}]},"approvedSplit":{"title":"分批交付計畫","scene":"第五天6,000件，第七天累計10,000件。","choices":[{"text":"與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。","next":"ready","minutes":180,"feedback":"各部門確認計畫及放行門檻。","effects":{"anger":-10,"pressure":-15,"collaboration":20,"confidence":20},"grant":["ready"],"drop":[]},{"text":"先把核准日期填入報告，不再確認執行細節。","next":"gap","minutes":60,"feedback":"計畫仍缺執行承諾。","effects":{"anger":10,"pressure":10,"collaboration":-10,"confidence":-10},"grant":[],"drop":[]}]},"approvedExtra":{"title":"增資源計畫","scene":"五天有效產能10,500件，預算與人力已確認。","choices":[{"text":"與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。","next":"ready","minutes":180,"feedback":"各部門確認計畫及放行門檻。","effects":{"anger":-10,"pressure":-15,"collaboration":20,"confidence":20},"grant":["ready"],"drop":[]},{"text":"先把核准日期填入報告，不再確認執行細節。","next":"gap","minutes":60,"feedback":"計畫仍缺執行承諾。","effects":{"anger":10,"pressure":10,"collaboration":-10,"confidence":-10},"grant":[],"drop":[]}]},"approvedSchedule":{"title":"調整排程計畫","scene":"五天有效產能10,000件，其他訂單調整已獲同意。","choices":[{"text":"與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。","next":"ready","minutes":180,"feedback":"各部門確認計畫及放行門檻。","effects":{"anger":-10,"pressure":-15,"collaboration":20,"confidence":20},"grant":["ready"],"drop":[]},{"text":"先把核准日期填入報告，不再確認執行細節。","next":"gap","minutes":60,"feedback":"計畫仍缺執行承諾。","effects":{"anger":10,"pressure":10,"collaboration":-10,"confidence":-10},"grant":[],"drop":[]}]},"gap":{"title":"核准不代表準備完成","scene":"品質與製造仍需要明確的責任、放行及備援條件。","choices":[{"text":"補齊各部門承諾與驗收條件。","next":"ready","minutes":180,"feedback":"執行計畫補齊。","effects":{"anger":-5,"pressure":-10,"collaboration":15,"confidence":15},"grant":["ready"],"drop":[]}]},"ready":{"title":"最後一次覆核","scene":"正式計畫包含數據來源、主管決策、客戶承諾、各部門責任、品質放行與異常通報。","choices":[{"text":"逐項覆核並正式交付主管及各窗口。","next":"done","minutes":90,"feedback":"計畫完成，後續量產仍須依放行條件執行。","effects":{"anger":-15,"pressure":-15,"collaboration":15,"confidence":20},"grant":["deliver"],"drop":[]},{"text":"只交主管摘要，略過各窗口確認。","next":"handoff","minutes":60,"feedback":"交接不完整。","effects":{"anger":10,"pressure":10,"collaboration":-15,"confidence":-10},"grant":[],"drop":[]}]},"handoff":{"title":"交接還差一步","scene":"各窗口需要一致的正式版本。","choices":[{"text":"補發正式版本並確認接收與責任。","next":"done","minutes":120,"feedback":"正式交付完成。","effects":{"anger":-5,"pressure":-5,"collaboration":5,"confidence":10},"grant":["deliver"],"drop":[]}]}},"endingText":"你完成了經授權的量產執行計畫，而不是以未驗證的產量承諾代替成果。","required":["risk","facts","purpose","compare","approval","ready","deliver"]};</script><script>(function(root){"use strict";
+const keys=["anger","pressure","collaboration","confidence"],clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+function change(x,r){if(!r)return x;return clamp(x+(r>0?Math.max(1,Math.round((100-x)*r/100)):-Math.max(1,Math.round(x*(-r)/100))));}
+function initial(d){return {stage:"start",...d.initialMetrics,minutes:0,flags:[],history:[],result:null,qualified:false,reasons:[]};}
+function assess(s){const reasons=[];if(s.collaboration<60)reasons.push("團隊協作值低於60%：你完成了這次任務，但團隊尚未具備共同承接下一個專案的條件。");if(s.confidence<80)reasons.push("成果可信度低於80%：主管尚無足夠信心再次交付專案給你。");return reasons;}
+function step(d,s,i){if(s.result)throw Error("ended");const c=d.stages[s.stage].choices[i];if(!c)throw Error("invalid choice");const flags=new Set(s.flags);for(const f of c.drop||[])flags.delete(f);const fresh=c.grant.filter(f=>!flags.has(f));for(const f of c.grant)flags.add(f);const metrics={},delta={};for(const k of keys){let r=c.effects[k];if(!fresh.length&&((k==="anger"||k==="pressure")?r<0:r>0))r=0;metrics[k]=change(s[k],r);delta[k]=metrics[k]-s[k];}const minutes=s.minutes+c.minutes;let result=null,reasons=[],qualified=false;if(metrics.anger>=100&&metrics.pressure>=100)result="both";else if(metrics.anger>=100)result="anger";else if(metrics.pressure>=100)result="pressure";else if(minutes>d.deadline)result="deadline";else if(c.next==="done"){if(!d.required.every(f=>flags.has(f)))throw Error("incomplete win");reasons=assess(metrics);qualified=!reasons.length;result=qualified?"win":"conditional";}const history=[...s.history,{stage:s.stage,choiceIndex:i,choice:c.text,delta,metrics,minutes:c.minutes,totalMinutes:minutes,feedback:c.feedback,next:c.next,gained:fresh,lost:(c.drop||[]).filter(f=>s.flags.includes(f)&&!flags.has(f))}];return {stage:c.next,...metrics,minutes,flags:[...flags],history,result,qualified,reasons};}
+function ending(s,d){const complete=s.result==="win"||s.result==="conditional",lowTeam=s.collaboration<60,lowTrust=s.confidence<80;const title=complete?(lowTeam&&lowTrust?"專案結束了，團隊與信任卻付出了代價":lowTeam?"事情做完了，但團隊向心力也散了":lowTrust?"事情做完了，但信任沒有跟上":"事情做好了，團隊也成長了"):({anger:"主管決定換人接手",pressure:"事情還沒做完，專案已經失控",both:"專案失控，信任也耗盡了",deadline:"時間到了，事情卻還沒完成"})[s.result];const reasons=[];if(complete){if(lowTeam)reasons.push("團隊協作值 "+s.collaboration+"%（未達60%）：任務雖已完成，但合作關係受到損耗，團隊尚未具備共同承接下一項專案的條件。");if(lowTrust)reasons.push("成果可信度 "+s.confidence+"%（未達80%）：成果雖已交付，累積的處理方式仍讓主管對成果的可靠性與再次授權有所保留。");if(!lowTeam&&!lowTrust)reasons.push("必要成果已取得，團隊協作與成果可信度均達要求。");if(s.anger>=80)reasons.push("主管怒氣值 "+s.anger+"%：雖然任務完成，處理過程已使主管高度不滿，後續仍需修復管理信任。");if(s.pressure>=80)reasons.push("專案壓力值 "+s.pressure+"%：雖然完成交付，過程中的風險與重工已使專案接近失控。");}else{if(s.anger>=100)reasons.push("主管怒氣值達100%：主管已收回處理權。");if(s.pressure>=100)reasons.push("專案壓力值達100%：累積風險已超出遊戲可控制範圍。");if(s.minutes>d.deadline)reasons.push("已超出約定的任務期限。");const missing=d.required.filter(f=>!s.flags.includes(f));if(missing.length)reasons.push("尚未取得："+missing.map(f=>d.evidence[f]).join("、")+"。");if(lowTeam)reasons.push("團隊協作值 "+s.collaboration+"%：合作關係仍待改善。");if(lowTrust)reasons.push("成果可信度 "+s.confidence+"%：仍缺足夠的可信成果或處理紀錄。");}return {title,reasons};}
+root.TaskEngine={initial,step,change,assess,ending,keys};
+})(typeof window!=="undefined"?window:globalThis);</script><script>window.ReviewProfiles = {
+  "version": "1.7",
+  "profiles":{"CH09":{"subject":"提前量產計畫","win":"你讓完整資訊與數據支持決策，並完成可執行計畫。","team":"計畫完成，但跨部門合作仍需修復。","trust":"計畫完成，但資訊品質與信任仍待改善。","failure":"主管不是萬能；隱匿資訊或只口頭反對都無法解決問題。","next":"及時揭露風險，查證差距，理解目的，提出方案並取得授權。"},
+    "CH01": {
+      "subject": "部門彙總報告",
+      "win": "你把分散的章節、資料來源與交付時程整合成會議可使用的報告。真正的價值不只是交件，而是整份內容有人負責。",
+      "team": "報告交出去了，但這次彙整過程消耗了同事之間的合作關係。下一次共同交付前，需要重新建立分工、支援與交接的默契。",
+      "trust": "報告已交付，但處理過程留下的可信度損耗，使主管仍需要額外確認資料來源與審閱紀錄。",
+      "failure": "報告彙整不能只看個別章節或排版；會議需要的是可使用的整體成果。",
+      "next": "先掌握整份報告的缺口與相依時程，協調作者修正，再覆核正式交付版本。"
+    },
+    "CH02": {
+      "subject": "內部申請流程上線確認",
+      "win": "你把跨部門的回覆轉化為測試、時段與人力的實際確認，而不是將寄信或收到訊息當成結案。",
+      "team": "上線準備已有結論，但跨部門協調過程留下合作損耗；下次需要重建三方對共同時段與責任的信任。",
+      "trust": "準備結果已交付，但先前的確認方式讓主管仍需額外核對測試、時段及人力證據。",
+      "failure": "寄出訊息不代表依賴已解除；上線準備仍要由實際測試與資源確認支撐。",
+      "next": "直接確認實際卡點、責任與回覆期限，將測試、時段及支援人力整合成可用結論。"
+    },
+    "CH03": {
+      "subject": "內部物品領用流程改善",
+      "win": "你把流程改版轉化為使用者實際能操作、時間與錯誤均獲改善的成果，沒有把文件或單一數字當成結案。",
+      "team": "流程改善已完成，但推動過程消耗了使用者與團隊的合作關係；後續仍需要重建共同改善的默契。",
+      "trust": "改善已交付，但先前處理過程的可信度損耗，使主管仍需確認操作與前後量測證據。",
+      "failure": "發布新版不是改善完成；使用者能否操作、效率與錯誤是否改善才是關鍵。",
+      "next": "從現場障礙出發，保留代表性前後數據與獨立操作驗證，避免用單一指標代替整體成果。"
+    },
+    "CH04": {
+      "subject": "製程品質與產能風險管理",
+      "win": "你將批次趨勢轉化為風險分級、受控處置與驗證，並交付後續監測責任，而非只把異常轉交主管。",
+      "team": "風險處理已有成果，但跨專業窗口的合作受到損耗；後續監測與必要升級仍需重新建立共同責任。",
+      "trust": "風險處理已交付，但先前的查證與判斷方式留下可信度損耗，主管仍需確認控制證據與剩餘風險。",
+      "failure": "風險不會因平均值、單批改善或通知主管而消失，必須依程序控制並驗證。",
+      "next": "核對可比較趨勢、量化影響、依程序控制與驗證；必要通報不能省略。"
+    },
+    "CH05": {
+      "subject": "新產品量產準備審查",
+      "win": "你讓研發、製造、品質與供應鏈的成果對齊同一量產準備目標，完成共同審查，而不是四份個別完成報告。",
+      "team": "量產準備審查完成了，但各部門的合作關係在過程中受到損耗，尚未形成足以支持下一項共同任務的向心力。",
+      "trust": "量產準備審查已交付，但先前的版本、資源或驗收處理方式使主管仍需額外確認整體成果的可靠性。",
+      "failure": "個別部門的完成率不能代替共同量產準備，版本、規格、資源及驗收必須相容。",
+      "next": "從共同驗收條件倒推各方輸出、接收責任及相依順序，驗證整體準備而非個別完成率。"
+    },
+    "CH06": {
+      "subject": "新產品包裝設計定案",
+      "win": "你把各部門的問題收斂成有效決策點，以客戶、成本、工時、設備及運輸證據支持包裝定案。",
+      "team": "包裝終於定案，但這次決策過程消耗了各部門的合作意願；下一次需要讓不同專業意見有明確處理方式。",
+      "trust": "包裝設計已定案，但先前的決策過程留下可信度損耗，主管仍需核對同版試作與驗證依據。",
+      "failure": "會議、票數與偏好不能替代有效決策點；包裝必須有可比較的必要條件與驗證結果。",
+      "next": "將疑慮分類成必要條件、待查證事實與可取捨項目，再形成有權限、有證據的正式結論。"
+    },
+    "CH07": {
+      "subject": "新產品試產準備",
+      "win": "你讓可自主協調的準備持續推進，並對需要資源決策的事項取得正式確認，沒有讓主管成為所有工作的入口。",
+      "team": "試產準備完成了，但協調方式消耗了窗口之間的合作關係；團隊仍需建立足以支持自主運作的信任。",
+      "trust": "試產準備已交付，但先前的安排方式留下可信度損耗，主管仍需核對權限、資源及準備證據。",
+      "failure": "主管不在不代表所有工作都要停下；自主也不能以擅自改動既有生產承諾為代價。",
+      "next": "區分可自主推進與需授權的事項，先核實資源、替代方案及影響，再取得必要決策。"
+    },
+    "CH08": {
+      "subject": "工廠生產表現分析",
+      "win": "你把六個月的生產數字轉化為可查證的趨勢、原因判斷與有優先順序的改善策略，讓主管能據以決策。",
+      "team": "分析報告已交付，但跨部門查證與形成策略的過程消耗了合作關係；下次應讓各窗口共同確認資料與改善責任。",
+      "trust": "分析報告已交付，但先前的數據口徑、歸因或策略推論使主管仍需額外核對分析的可信度。",
+      "failure": "數字和圖表不是分析的終點；需要把趨勢、原因證據與策略取捨連結成可用結論。",
+      "next": "先確認決策問題與可比口徑，再量化趨勢、查證原因、比較策略及預期效益，明確交代結論與追蹤方式。"
+    }
+  },
+  "topics":{"CH09":{"risk":"及時揭露風險","facts":"現場數據及品質限制","purpose":"商業目的及客戶需求","compare":"量化方案比較","approval":"正式決策與授權","ready":"跨部門承諾及放行條件","deliver":"正式交付執行計畫"},
+    "CH01": {
+      "inventory": "報告缺口盤點",
+      "schedule": "補件時程與責任安排",
+      "team": "共同交付協調",
+      "correct": "錯誤數據查證修正",
+      "receive": "章節補齊或正式範圍調整",
+      "review": "整份報告交叉覆核",
+      "deliver": "正式報告交接"
+    },
+    "CH02": {
+      "scope": "上線範圍釐清",
+      "dependencies": "三方依賴查證",
+      "authority": "授權及資源安排",
+      "test": "實際測試驗收",
+      "time": "上線時段確認",
+      "people": "支援人力確認",
+      "deliver": "完整準備結果交付"
+    },
+    "CH03": {
+      "observe": "現場操作觀察",
+      "repair": "流程缺陷修正",
+      "adopt": "使用者獨立操作驗收",
+      "measure": "代表性效益量測",
+      "improve": "時間與品質改善",
+      "deliver": "完整驗收交付"
+    },
+    "CH04": {
+      "data": "批次趨勢核對",
+      "risk": "風險分級",
+      "contain": "暫時控制與必要通報",
+      "investigate": "受控根因查證",
+      "dispose": "受影響批次處置",
+      "verify": "多批控制驗證",
+      "monitor": "剩餘風險監測交付"
+    },
+    "CH05": {
+      "goal": "共同量產目標對齊",
+      "owners": "交接責任確認",
+      "tech": "正式製程核准",
+      "quality": "品質規格核准",
+      "resources": "資源相容確認",
+      "pilot": "代表性試產驗收",
+      "deliver": "共同審查交付"
+    },
+    "CH06": {
+      "criteria": "共同決策條件",
+      "owners": "查證責任與期限",
+      "facts": "包裝試作與比較證據",
+      "decision": "設計方向及取捨",
+      "validated": "同版改良驗證",
+      "deliver": "包裝正式定案交接"
+    },
+    "CH07": {
+      "scope": "自主與授權界線",
+      "owners": "各窗口分工",
+      "prep": "獨立準備推進",
+      "facts": "資源及影響查證",
+      "decision": "正式排程或必要授權",
+      "verify": "完整準備覆核",
+      "deliver": "正式交接"
+    },
+    "CH08": {
+      "purpose": "分析目的與統計口徑",
+      "trend": "可比較的趨勢分析",
+      "cause": "效率損失來源查證",
+      "impact": "量化影響與改善機會",
+      "strategy": "可行策略及取捨",
+      "measure": "責任、時程與效果驗證計畫",
+      "deliver": "分析結論及建議正式交付"
+    }
+  }
+};
+</script><script>(function(root){"use strict";
+const labels={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"},keys=Object.keys(labels);
+const adverse=(h,k)=>(k==="anger"||k==="pressure"?1:-1)*(h.delta[k]||0);
+function review(s,d){const p=root.ReviewProfiles.profiles[d.id],topics=root.ReviewProfiles.topics[d.id],complete=s.result==="win"||s.result==="conditional",lowTeam=s.collaboration<60,lowTrust=s.confidence<80;const chapter=complete?(s.result==="win"?p.win:[lowTeam?p.team:"",lowTrust?p.trust:""].filter(Boolean).join(" ")):p.failure;let seen=new Set();const rows=s.history.map((h,i)=>{const choice=d.stages[h.stage].choices[h.choiceIndex]||d.stages[h.stage].choices.find(c=>c.text===h.choice&&c.next===h.next);const gained=h.gained||[];const lost=h.lost||[];const issue=keys.filter(k=>adverse(h,k)>0),benefit=keys.filter(k=>adverse(h,k)<0);const next=d.stages[h.next];const signature=h.stage+"|"+h.choice;const repeated=seen.has(signature);seen.add(signature);return {round:i+1,stage:d.stages[h.stage].title,choice:h.choice,feedback:h.feedback,next:next?next.title:h.next==="done"?"正式交付":h.next,minutes:h.minutes,totalMinutes:h.totalMinutes,delta:h.delta,metrics:h.metrics,gained:gained.map(f=>topics[f]||d.evidence[f]||f),lost:lost.map(f=>topics[f]||d.evidence[f]||f),issue,benefit,repeated,weight:issue.reduce((a,k)=>a+adverse(h,k),0),goodWeight:benefit.reduce((a,k)=>a-adverse(h,k),0)+gained.length*4};});
+const target=complete?[...(lowTeam?["collaboration"]:[]),...(lowTrust?["confidence"]:[]),...(s.anger>=80?["anger"]:[]),...(s.pressure>=80?["pressure"]:[])]:[...(s.anger>=100?["anger"]:[]),...(s.pressure>=100?["pressure"]:[])];const highlights=[];const used=new Set();const add=(r,kind,why)=>{if(!r||used.has(r.round))return;used.add(r.round);highlights.push({round:r.round,kind,why,choice:r.choice,feedback:r.feedback,stage:r.stage,delta:r.delta,gained:r.gained});};
+for(const k of target){const candidates=rows.filter(r=>adverse(r,k)>0).sort((a,b)=>adverse(b,k)-adverse(a,k)||a.round-b.round);add(candidates[0],"cost",labels[k]+"的主要損耗");}
+if(s.result==="deadline"||(!complete&&s.minutes>d.deadline)){const last=rows.at(-1);add(last,"cost","超出期限的最後一次決策");}
+const negatives=rows.filter(r=>r.weight>0).sort((a,b)=>b.weight-a.weight||a.round-b.round);if(!highlights.some(x=>x.kind==="cost"))add(negatives[0],"cost","處理過程的主要代價");const repeat=rows.find(r=>r.repeated&&r.weight>0);add(repeat,"cost","重複遇到的阻礙");const good=rows.filter(r=>r.gained.length||r.goodWeight>0).sort((a,b)=>b.goodWeight-a.goodWeight||a.round-b.round);add(good[0],"gain","推進任務的關鍵行動");if(highlights.length<4)add(good.find(r=>!used.has(r.round)),"gain","另一項有效進展");if(!complete)add(rows.at(-1),"end","任務終止時的決策");highlights.sort((a,b)=>a.round-b.round);
+const totals=Object.fromEntries(keys.map(k=>[k,rows.reduce((a,r)=>a+(r.delta[k]||0),0)]));const costs=rows.filter(r=>r.weight>0),gains=rows.filter(r=>r.gained.length>0);const summary="這次"+p.subject+"共經歷 "+rows.length+" 次決策；其中 "+costs.length+" 次出現至少一項指標損耗，"+gains.length+" 次取得新的必要成果。"+(rows.some(r=>r.repeated)?"過程中也曾重複選擇相同處理方式。":"");const missing=d.required.filter(f=>!s.flags.includes(f)).map(f=>topics[f]||d.evidence[f]);return{chapter,summary,highlights,rows,totals,missing,next:p.next};}
+root.DecisionReview={review,labels};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(root){"use strict";
+const catalog={
+  "CH01": [
+    {
+      "id": "CH01-detective",
+      "name": "名偵探報告",
+      "description": "真正的答案，藏在每一筆數字的來源裡。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "fix_path2"
+        ],
+        "avoid": [
+          "fix_path3",
+          "fix_path3_again"
+        ]
+      }
+    },
+    {
+      "id": "CH01-team",
+      "name": "一個都不能少",
+      "description": "最早完成自己工作的人，也能成為團隊最後成功的關鍵。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "plan_path2",
+          "fix_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH01-review",
+      "name": "最後一道防線",
+      "description": "在報告抵達會議室之前，沒有任何章節逃過你的眼睛。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "review_path1",
+          "review_path2"
+        ],
+        "avoid": [
+          "review_path3",
+          "review_path3_again",
+          "review_path4",
+          "review_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH02": [
+    {
+      "id": "CH02-call",
+      "name": "不再等待",
+      "description": "有時候，解決問題只需要從另一種溝通方式開始。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "start_path1"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH02-sync",
+      "name": "三方同步",
+      "description": "每個人的時間都很寶貴，找到彼此能夠配合的交集。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "dependency_path1",
+          "verify_path1"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH02-alternative",
+      "name": "柳暗花明",
+      "description": "原本的路走不通，不代表目的地無法抵達。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "authority_path2"
+        ],
+        "avoid": []
+      }
+    }
+  ],
+  "CH03": [
+    {
+      "id": "CH03-adoption",
+      "name": "人人都會用",
+      "description": "真正好用的流程，不需要設計者一直站在旁邊。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "adopt_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH03-numbers",
+      "name": "數字會說話",
+      "description": "改善前與改善後，留下的不只是兩張不同的畫面。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "measure_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH03-improvement",
+      "name": "沒有最好，只有更好",
+      "description": "第一次改善的結果，也可能是下一次改善的起點。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "improve_path1",
+          "improve_path2"
+        ],
+        "avoid": [
+          "improve_path3",
+          "improve_path3_again",
+          "improve_path4",
+          "improve_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH04": [
+    {
+      "id": "CH04-trend",
+      "name": "見微知著",
+      "description": "別人看到的是一批產品，你看到的是正在形成的趨勢。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "start_path1",
+          "start_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH04-control",
+      "name": "防患未然",
+      "description": "不必等到所有答案都找到，才能阻止問題繼續擴大。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "contain_path1",
+          "contain_path2"
+        ],
+        "avoid": [
+          "risk_path3",
+          "risk_path3_again",
+          "contain_path3",
+          "contain_path3_again",
+          "contain_path4",
+          "contain_path4_again"
+        ]
+      }
+    },
+    {
+      "id": "CH04-watch",
+      "name": "風險守門員",
+      "description": "一次好轉令人安心，持續受控才值得信任。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "verify_path2"
+        ],
+        "avoid": [
+          "monitor_path3",
+          "monitor_path3_again",
+          "monitor_path4",
+          "monitor_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH05": [
+    {
+      "id": "CH05-goal",
+      "name": "同一個終點",
+      "description": "四個部門不需要四種成功，只需要一個共同的成果。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "gap"
+        ],
+        "avoid": [
+          "calendar",
+          "waiting"
+        ]
+      }
+    },
+    {
+      "id": "CH05-handoff",
+      "name": "無縫接力",
+      "description": "交棒的價值，在於下一個人真的接得住。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "aligned"
+        ],
+        "avoid": [
+          "mismatch",
+          "prematerial",
+          "qualityreject"
+        ]
+      }
+    },
+    {
+      "id": "CH05-pilot",
+      "name": "紙上談兵終結者",
+      "description": "所有文件上的勾選，最終都要接受現場的考驗。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "passdetail"
+        ],
+        "avoid": [
+          "unverified",
+          "partialpilot"
+        ]
+      }
+    }
+  ],
+  "CH06": [
+    {
+      "id": "CH06-meeting",
+      "name": "會議終結者",
+      "description": "真正有效的會議，結束時不只留下下一次會議的時間。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "criteria",
+          "parallel"
+        ],
+        "avoid": [
+          "moremeeting",
+          "reopen",
+          "reopenAgain"
+        ]
+      }
+    },
+    {
+      "id": "CH06-evidence",
+      "name": "不靠感覺",
+      "description": "一個盒子的價值，不能只用眼睛衡量。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "results"
+        ],
+        "avoid": [
+          "missing",
+          "missingFactory",
+          "factorygap"
+        ]
+      }
+    },
+    {
+      "id": "CH06-tradeoff",
+      "name": "求同存異",
+      "description": "不必讓所有人喜歡同一個答案，也能找到大家可以執行的結論。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "routeA",
+          "routeB"
+        ],
+        "avoid": [
+          "vote",
+          "reopen",
+          "reopenAgain"
+        ]
+      }
+    }
+  ],
+  "CH07": [
+    {
+      "id": "CH07-autonomy",
+      "name": "無人駕駛",
+      "description": "主管的行事曆排滿了，團隊的工作卻沒有停下來。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "parallel",
+          "options"
+        ],
+        "avoid": [
+          "wait",
+          "waitAgain",
+          "scopeWait",
+          "delegateAgain",
+          "prepGap"
+        ]
+      }
+    },
+    {
+      "id": "CH07-authority",
+      "name": "借力使力",
+      "description": "真正的授權，是在需要的時候找對人，決定對的事。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "approvedSlot"
+        ],
+        "avoid": [
+          "overreach",
+          "conflict",
+          "lateConflict"
+        ]
+      }
+    },
+    {
+      "id": "CH07-alternative",
+      "name": "另闢蹊徑",
+      "description": "不必搶走別人的道路，也能抵達自己的目的地。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "slot"
+        ],
+        "avoid": [
+          "overreach",
+          "conflict",
+          "lateConflict"
+        ]
+      }
+    }
+  ],
+  "CH08": [
+    {
+      "id": "CH08-insight",
+      "name": "看穿數字",
+      "description": "當所有人都在慶祝成長，你卻看見了另一個方向。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "cause",
+          "causeAlt"
+        ],
+        "avoid": [
+          "outputOnly",
+          "average"
+        ]
+      }
+    },
+    {
+      "id": "CH08-root",
+      "name": "追根究柢",
+      "description": "兩個數字一起變動，不代表其中一個就是答案。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "impactAlt"
+        ],
+        "avoid": [
+          "assumption",
+          "generic"
+        ]
+      }
+    },
+    {
+      "id": "CH08-action",
+      "name": "從數字到行動",
+      "description": "最有價值的報告，是讀完之後知道下一步該做什麼。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "finalA",
+          "finalB",
+          "finalC"
+        ],
+        "avoid": [
+          "priorityGap",
+          "overclaim",
+          "verifyA",
+          "verifyB",
+          "verifyC",
+          "handoffA",
+          "handoffB",
+          "handoffC"
+        ]
+      }
+    }
+  ]
+,
+"CH09":[{"id":"CH09-candor","name":"忠言不必逆耳","description":"真正有力量的意見，不需要提高音量。","rule":{"mode":"all","visits":["early","facts","matrix"],"avoid":["hide","fabricate"]}},{"id":"CH09-context","name":"另一半的拼圖","description":"你所看見的事實，並不是故事的全部。","rule":{"mode":"all","visits":["business","purpose"],"avoid":[]}},{"id":"CH09-third","name":"第三條路","description":"當所有人都以為只能二選一，你找到了另一個答案。","rule":{"mode":"all","visits":["matrix","approvedSplit"],"avoid":["overreach"]}}]
+},titles={"CH09":"主管的決策有問題","CH01":"消失的工作進度","CH02":"永遠等不到的回覆","CH03":"你確定已經完成了嗎？","CH04":"這個風險為什麼現在才說？","CH05":"到底誰在負責？","CH06":"討論了半天，沒有結論","CH07":"主管不在就不會做事？","CH08":"數據都有了，然後呢？"},key="design-playground.workplace-decision.achievements.v1",format="workplace-decision-achievements",schema=1;
+const valid=new Set(Object.values(catalog).flat().map(x=>x.id));
+function evaluate(d,s){if(!s||s.result!=="win"||!d.required.every(f=>s.flags.includes(f)))return [];const path=new Set(s.history.map(h=>h.next));return (catalog[d.id]||[]).filter(a=>!a.rule.avoid.some(x=>path.has(x))&&(a.rule.mode==="all"?a.rule.visits.every(x=>path.has(x)):a.rule.visits.some(x=>path.has(x)))).map(a=>a.id);}
+function normalize(obj){if(!obj||obj.format!==format||obj.schema!==schema||!Array.isArray(obj.unlocked)||obj.unlocked.length>10000||obj.unlocked.some(x=>typeof x!=="string"||!valid.has(x)))throw Error("不支援的成就存檔格式或獎盃編號。");return [...new Set(obj.unlocked)].sort();}
+let memory=[];function read(){try{const raw=root.localStorage.getItem(key);if(raw===null)return {ids:memory.slice(),persistent:true};const ids=normalize(JSON.parse(raw));memory=[...new Set([...memory,...ids])].sort();return {ids:memory.slice(),persistent:true};}catch(e){return {ids:memory.slice(),persistent:false};}}
+function merge(ids){const before=read();memory=[...new Set([...before.ids,...ids.filter(x=>valid.has(x))])].sort();try{root.localStorage.setItem(key,JSON.stringify({format,schema,unlocked:memory}));return {ids:memory.slice(),persistent:true};}catch(e){return {ids:memory.slice(),persistent:false};}}
+function award(d,s){const before=read(),earned=evaluate(d,s),after=earned.length?merge(earned):before;return {earned,newly:earned.filter(x=>!before.ids.includes(x)),collected:after.ids,persistent:after.persistent};}
+function exportSave(){return JSON.stringify({format,schema,unlocked:read().ids},null,2);}
+function importSave(raw){if(typeof raw!=="string"||raw.length>100000)throw Error("存檔太大或格式錯誤。");return merge(normalize(JSON.parse(raw)));}
+root.Achievements={catalog,titles,evaluate,read,award,exportSave,importSave,key};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(root){"use strict";const A=root.Achievements,ns="http://www.w3.org/2000/svg";function icon(){const s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","trophy-icon");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.6");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.setAttribute("aria-hidden","true");for(const d of ["M8 3h8v6a4 4 0 0 1-8 0V3Z","M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v5M8 21v-2h8v2M6 21h12"]){const p=document.createElementNS(ns,"path");p.setAttribute("d",d);s.append(p)}return s}function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}function card(a,earned,collected,newly,collectionOnly=false){const got=earned.includes(a.id),have=collected.includes(a.id),fresh=newly.includes(a.id);const row=el("div",undefined,"trophy-card"+(got?" earned":"")+(have?" collected":""));const body=el("div");body.append(el("strong",a.name),el("p",a.description),el("small",collectionOnly?(have?"已收藏":"尚未取得"):got?(fresh?"本次首次取得":"本次再次取得"):have?"歷史已收藏 · 本次未取得":"尚未取得"));row.append(icon(),body);return row}function ending(target,d,state){target.hidden=state.result!=="win";if(target.hidden){target.replaceChildren();return;}const result=A.award(d,state),items=A.catalog[d.id]||[];target.replaceChildren();const heading=el("div",undefined,"trophy-heading");heading.append(el("h3","章節成就"),el("strong",result.earned.length+" / "+items.length));target.append(heading,el("p",state.result==="win"?"本次完整通關 · 依實際決策判定成就":"本次未完整通關，無法取得新成就；歷史收藏仍保留。","trophy-note"));for(const a of items)target.append(card(a,result.earned,result.collected,result.newly));target.append(el("p","歷史收藏 "+items.filter(a=>result.collected.includes(a.id)).length+" / "+items.length,"trophy-note"));if(!result.persistent)target.append(el("p","本機儲存不可用，目前收藏可能於關閉頁面後消失。","trophy-note trophy-warning"));const links=el("div",undefined,"trophy-actions"),link=el("a","前往成就收藏室 →");link.href="./achievements.html?v=1.9";links.append(link);target.append(links);}root.AchievementView={ending,card,el};})(window);</script><script>(function(){"use strict";
+const $=id=>document.getElementById(id),data=window.CHAPTER_DATA,E=window.TaskEngine,keys=E.keys,names={anger:"怒氣值",pressure:"專案壓力",collaboration:"團隊協作",confidence:"成果可信度"};let state;
+const fmt=m=>Math.floor(m/60)+"時"+String(m%60).padStart(2,"0")+"分";
+function start(){state=E.initial(data);$("intro").hidden=true;$("game").hidden=false;$("result").hidden=true;$("decision").hidden=false;$("feedback").hidden=true;$("historyBox").open=false;render();window.scrollTo(0,0)}
+function animate(k,d){const el=$("delta-"+k);el.textContent=d?(d>0?"+":"")+d:"";el.className="metric-delta";if(d){el.classList.add((k==="anger"||k==="pressure")?(d>0?"bad":"good"):(d>0?"good":"bad"));void el.offsetWidth;el.classList.add("pop");}}
+function render(previous){for(const k of keys){const v=state[k];$("num-"+k).textContent=v+"%";$("fill-"+k).style.width=v+"%";$("bar-"+k).setAttribute("aria-valuenow",v);if(previous)animate(k,v-previous[k]);else $("delta-"+k).textContent="";}
+$("time").textContent=fmt(state.minutes)+" / "+fmt(data.deadline);$("progress").textContent=state.flags.length+"/"+data.required.length;$("task-fill").style.width=(100*state.flags.length/data.required.length)+"%";$("evidence").replaceChildren();for(const f of data.required){const li=document.createElement("li");li.textContent=(state.flags.includes(f)?"✓ ":"○ ")+data.evidence[f];$("evidence").append(li)}$("history").replaceChildren();const detail=DecisionReview.review(state,data);for(const h of detail.rows){const li=document.createElement("li");li.id="decision-"+h.round;li.tabIndex=-1;li.textContent="第 "+h.round+" 次｜"+h.stage+"｜"+h.choice;const sm=document.createElement("small");sm.textContent="實際後果："+h.feedback+"\n後續情境："+h.next+"｜耗時 "+fmt(h.minutes)+"（累計 "+fmt(h.totalMinutes)+"）\n"+keys.map(k=>names[k]+" "+(h.metrics[k]-h.delta[k])+"% → "+h.metrics[k]+"%（"+(h.delta[k]>0?"+":"")+h.delta[k]+"）").join(" · ")+(h.gained.length?"\n新增成果："+h.gained.join("、"):"")+(h.lost.length?"\n失去成果："+h.lost.join("、"):"")+(h.repeated?"\n曾重複採取相同行動。":"");li.append(sm);$("history").append(li)}
+if(state.result){$("decision").hidden=true;$("result").hidden=false;const complete=state.result==="win"||state.result==="conditional";$("resultTag").textContent=state.result==="win"?"MISSION COMPLETE · 完整通關":state.result==="conditional"?"MISSION COMPLETE · 有條件完成":"GAME OVER";const evaluation=E.ending(state,data);$("resultTitle").textContent=evaluation.title;$("resultText").textContent=complete?data.endingText+" "+(data.stages[state.history.at(-1).stage].choices[state.history.at(-1).choiceIndex].ending||""):({anger:"主管對你的處理方式已失去信任，決定改由其他人接手。",pressure:"累積的工作延誤、資源或品質風險已超出可控制範圍。",both:"工作風險與管理信任同時到達極限。",deadline:"即使仍有補救方法，約定的任務時限已經過去。"})[state.result];AchievementView.ending($("chapterAchievements"),data,state);$("resultReasons").replaceChildren();for(const reason of evaluation.reasons){const li=document.createElement("li");li.textContent=reason;$("resultReasons").append(li)}$("chapterReview").textContent=detail.chapter;$("reviewSummary").textContent=detail.summary;$("reviewNext").textContent=detail.next;$("reviewHighlights").replaceChildren();for(const h of detail.highlights){const item=document.createElement("div");item.className="review-item review-"+h.kind;const title=document.createElement("strong");title.textContent="第 "+h.round+" 次決策｜"+h.why;const choice=document.createElement("p");choice.textContent=h.stage+"：你選擇「"+h.choice+"」";const impact=document.createElement("p");impact.textContent=h.feedback+"；"+keys.filter(k=>h.delta[k]!==0).map(k=>names[k]+(h.delta[k]>0?"+":"")+h.delta[k]+"百分點").join("、")+(h.gained.length?"；取得："+h.gained.join("、"):"");const link=document.createElement("button");link.type="button";link.className="review-link";link.textContent="對照第 "+h.round+" 次工作紀錄";link.onclick=()=>{$("historyBox").open=true;const row=$("decision-"+h.round);row.scrollIntoView({block:"center"});row.focus({preventScroll:true})};item.append(title,choice,impact,link);$("reviewHighlights").append(item)}$("historyBox").open=true;$("showHistory").onclick=()=>{$("historyBox").open=true;$("historyBox").scrollIntoView({block:"start"})};$("lesson").textContent=keys.map(k=>names[k]+" "+state[k]+"%").join("｜")+"｜經過 "+fmt(state.minutes)+"｜"+state.history.length+" 次決策。數值不是總分，成果也不能靠分數代替。";$("resultTitle").focus({preventScroll:true});return}
+const st=data.stages[state.stage];$("round").textContent="第 "+(state.history.length+1)+" 次決策";$("title").textContent=st.title;$("scene").textContent=st.scene;$("options").replaceChildren();st.choices.forEach((c,i)=>{const b=document.createElement("button");b.className="choice";const l=document.createElement("b"),t=document.createElement("span");l.textContent=String.fromCharCode(65+i);t.textContent=c.text;b.append(l,t);b.onclick=()=>{const before=state;state=E.step(data,state,i);$("feedback").textContent=c.ending||state.history.at(-1).feedback;$("feedback").hidden=false;render(before);window.scrollTo({top:0,behavior:"auto"});};$("options").append(b)});$("title").focus({preventScroll:true})}
+$("start").onclick=start;$("again").onclick=start;$("restart").onclick=()=>{if(confirm("重新開始本章？"))start()};})();</script></body></html>

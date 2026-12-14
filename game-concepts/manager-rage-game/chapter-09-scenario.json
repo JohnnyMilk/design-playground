@@ -1,0 +1,849 @@
+{
+  "id": "CH09",
+  "num": "09",
+  "title": "主管的決策有問題",
+  "version": "1.9",
+  "status": "IMPLEMENTED",
+  "initialMetrics": {
+    "anger": 20,
+    "pressure": 55,
+    "collaboration": 50,
+    "confidence": 55
+  },
+  "deadline": 6240,
+  "playerGoal": "星期五下班前，完成經授權且可執行的提前量產計畫。",
+  "opening": "主管上星期例行會議決定提前量產，五天交付10,000件。各部門當時沒有提出異議。星期一，你發現現有產能、品質驗證及材料均有限制。小 A 說：「到時候做不到再說。」小 B 說：「直接跟主管說不可能就好了。」",
+  "evidence": {
+    "risk": "及時揭露風險",
+    "facts": "現場數據及品質限制",
+    "purpose": "商業目的及客戶需求",
+    "compare": "量化方案比較",
+    "approval": "正式決策與授權",
+    "ready": "跨部門承諾及放行條件",
+    "deliver": "正式交付執行計畫"
+  },
+  "stages": {
+    "start": {
+      "title": "大家都沒有反對",
+      "scene": "主管要求五天交付10,000件。製造初估每日1,600件，品質驗證70%，材料到貨未確認。",
+      "choices": [
+        {
+          "text": "先向主管說明已知風險與待查證事項，同時安排查核。",
+          "next": "early",
+          "minutes": 30,
+          "feedback": "主管要求今天先確認影響。",
+          "effects": {
+            "anger": -10,
+            "pressure": 5,
+            "collaboration": 5,
+            "confidence": 20
+          },
+          "grant": [
+            "risk"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先照原計畫回報，等真的出問題再說。",
+          "next": "hide",
+          "minutes": 240,
+          "feedback": "其他部門以為計畫沒有風險。",
+          "effects": {
+            "anger": 30,
+            "pressure": 15,
+            "collaboration": -10,
+            "confidence": -25
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "直接告訴主管以前沒做過，不可能。",
+          "next": "deny",
+          "minutes": 60,
+          "feedback": "主管問：依據是什麼？",
+          "effects": {
+            "anger": 10,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先找各部門核對初步資料，今天內回報。",
+          "next": "check",
+          "minutes": 90,
+          "feedback": "取得查證窗口。",
+          "effects": {
+            "anger": 0,
+            "pressure": 3,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "hide": {
+      "title": "沉默也是一種承諾",
+      "scene": "生管已依你的回報保留時段，品質窗口發現驗證尚未完成。",
+      "choices": [
+        {
+          "text": "更正回報並說明目前未知項目。",
+          "next": "check",
+          "minutes": 60,
+          "feedback": "主管收到更正，但需要重建信任。",
+          "effects": {
+            "anger": 5,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "繼續等到所有資料齊全才說。",
+          "next": "hide",
+          "minutes": 480,
+          "feedback": "延誤使其他安排愈來愈難調整。",
+          "effects": {
+            "anger": 30,
+            "pressure": 30,
+            "collaboration": -15,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "deny": {
+      "title": "做不到的依據呢？",
+      "scene": "主管說：「我不是要你保證，我要知道差多少。」",
+      "choices": [
+        {
+          "text": "承認尚未查證，安排各窗口確認。",
+          "next": "check",
+          "minutes": 60,
+          "feedback": "開始建立證據。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "請同事一起抱怨目標不合理。",
+          "next": "hide",
+          "minutes": 120,
+          "feedback": "團隊沒有得到可執行方向。",
+          "effects": {
+            "anger": 15,
+            "pressure": 10,
+            "collaboration": -20,
+            "confidence": -15
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "early": {
+      "title": "先揭露，再查證",
+      "scene": "主管說：「有重大風險先告訴我，數字確認後再討論。」",
+      "choices": [
+        {
+          "text": "與製造、生管及品質核對有效產能。",
+          "next": "capacity",
+          "minutes": 120,
+          "feedback": "取得產能紀錄。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "先確認材料與驗證排程，再核對產能。",
+          "next": "quality",
+          "minutes": 120,
+          "feedback": "取得品質及材料窗口。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "check": {
+      "title": "先把事實說清楚",
+      "scene": "你已有初步警訊，不能把未確認的數字當結論。",
+      "choices": [
+        {
+          "text": "即時回報警訊並安排產能查證。",
+          "next": "capacity",
+          "minutes": 120,
+          "feedback": "主管知道目前限制與未知。",
+          "effects": {
+            "anger": -5,
+            "pressure": 5,
+            "collaboration": 5,
+            "confidence": 15
+          },
+          "grant": [
+            "risk"
+          ],
+          "drop": []
+        },
+        {
+          "text": "回報警訊並先查品質及材料。",
+          "next": "quality",
+          "minutes": 120,
+          "feedback": "必要通報已完成。",
+          "effects": {
+            "anger": -5,
+            "pressure": 5,
+            "collaboration": 5,
+            "confidence": 15
+          },
+          "grant": [
+            "risk"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "capacity": {
+      "title": "產能不是設備銘牌",
+      "scene": "製造核對停機、換線與良率後，確認每日有效產能1,600件；五天8,000件，差2,000件。",
+      "choices": [
+        {
+          "text": "再核對材料、品質放行及設備時段。",
+          "next": "quality",
+          "minutes": 120,
+          "feedback": "產能數字有來源。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "只拿8,000件去要求取消提前量產。",
+          "next": "partial",
+          "minutes": 90,
+          "feedback": "主管仍不知道其他限制。",
+          "effects": {
+            "anger": 10,
+            "pressure": 8,
+            "collaboration": -5,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "quality": {
+      "title": "70%不是放行率",
+      "scene": "品質確認剩餘驗證須在量產前完成；採購確認原材料可於開工前到齊，生管確認原時段每天可產1,600件。",
+      "choices": [
+        {
+          "text": "整合產能紀錄與品質、材料、排程證據。",
+          "next": "facts",
+          "minutes": 150,
+          "feedback": "確認五天8,000件是放行條件成立後的基準。",
+          "effects": {
+            "anger": -5,
+            "pressure": -5,
+            "collaboration": 15,
+            "confidence": 25
+          },
+          "grant": [
+            "facts"
+          ],
+          "drop": []
+        },
+        {
+          "text": "把70%當成可以先出貨的比例。",
+          "next": "partial",
+          "minutes": 60,
+          "feedback": "品質拒絕未經放行的出貨。",
+          "effects": {
+            "anger": 20,
+            "pressure": 15,
+            "collaboration": -10,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "partial": {
+      "title": "數字不完整",
+      "scene": "缺少必要條件的數字不能支持決策。",
+      "choices": [
+        {
+          "text": "補齊各窗口證據。",
+          "next": "quality",
+          "minutes": 180,
+          "feedback": "重新查證。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "用估算數字填補空白，先讓報告好看。",
+          "next": "fabricate",
+          "minutes": 90,
+          "feedback": "數字與原始紀錄不符。",
+          "effects": {
+            "anger": 50,
+            "pressure": 20,
+            "collaboration": -20,
+            "confidence": -40
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "fabricate": {
+      "title": "數據被退回",
+      "scene": "主管要求提供原始紀錄，團隊發現你填入未驗證數字。",
+      "choices": [
+        {
+          "text": "撤回錯誤資料，據實重做。",
+          "next": "quality",
+          "minutes": 240,
+          "feedback": "修正資料但信任受損。",
+          "effects": {
+            "anger": 10,
+            "pressure": 10,
+            "collaboration": -5,
+            "confidence": -5
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "繼續堅稱數字正確。",
+          "next": "fabricate",
+          "minutes": 180,
+          "feedback": "可信度持續崩解。",
+          "effects": {
+            "anger": 60,
+            "pressure": 30,
+            "collaboration": -20,
+            "confidence": -40
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "facts": {
+      "title": "差距已確認",
+      "scene": "五天8,000件對比目標10,000件，缺口2,000件；需提升25%有效產能。",
+      "choices": [
+        {
+          "text": "詢問主管提前交付的商業目的。",
+          "next": "business",
+          "minutes": 60,
+          "feedback": "主管說客戶有組裝時程壓力。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "直接找業務確認客戶實際需求，再向主管核對。",
+          "next": "customer",
+          "minutes": 90,
+          "feedback": "業務開始確認交付窗口。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "business": {
+      "title": "主管也有另一半資訊",
+      "scene": "主管說客戶可能更換供應商，提前交付關係下一筆訂單，但他不知道產能差距。",
+      "choices": [
+        {
+          "text": "與業務確認客戶首批需求及可接受交期。",
+          "next": "customer",
+          "minutes": 90,
+          "feedback": "開始核實需求。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "customer": {
+      "title": "真正的交付需求",
+      "scene": "業務確認客戶第五天需6,000件，其餘4,000件可於第七天交付，但須正式同意；主管確認商業目的。",
+      "choices": [
+        {
+          "text": "將客戶需求與現場限制整合。",
+          "next": "purpose",
+          "minutes": 60,
+          "feedback": "共同目標不再只是原始數字。",
+          "effects": {
+            "anger": -5,
+            "pressure": -10,
+            "collaboration": 10,
+            "confidence": 20
+          },
+          "grant": [
+            "purpose"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "purpose": {
+      "title": "比較而非否定",
+      "scene": "現有資源五天8,000件、七天可完成10,000件。增資源預估五天10,500件；調排程預估10,000件但影響其他訂單。",
+      "choices": [
+        {
+          "text": "比較原資源、增資源、分批與調排程的成本、風險及驗證條件。",
+          "next": "matrix",
+          "minutes": 180,
+          "feedback": "四案比較完成。",
+          "effects": {
+            "anger": -10,
+            "pressure": -15,
+            "collaboration": 15,
+            "confidence": 25
+          },
+          "grant": [
+            "compare"
+          ],
+          "drop": []
+        },
+        {
+          "text": "只推薦分批，先不比較其他方案。",
+          "next": "single",
+          "minutes": 90,
+          "feedback": "主管需要知道為何不選其他方案。",
+          "effects": {
+            "anger": 5,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": -5
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "single": {
+      "title": "推薦不等於比較",
+      "scene": "主管問：增資源或調排程的代價是多少？",
+      "choices": [
+        {
+          "text": "補做四案比較。",
+          "next": "matrix",
+          "minutes": 180,
+          "feedback": "方案比較完成。",
+          "effects": {
+            "anger": -10,
+            "pressure": -10,
+            "collaboration": 10,
+            "confidence": 20
+          },
+          "grant": [
+            "compare"
+          ],
+          "drop": []
+        },
+        {
+          "text": "自行通知客戶改期。",
+          "next": "overreach",
+          "minutes": 120,
+          "feedback": "未取得授權造成資訊衝突。",
+          "effects": {
+            "anger": 25,
+            "pressure": 15,
+            "collaboration": -15,
+            "confidence": -20
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "overreach": {
+      "title": "誰同意改期？",
+      "scene": "業務收到不同交期，主管尚未授權。",
+      "choices": [
+        {
+          "text": "撤回未授權承諾，回到方案比較。",
+          "next": "purpose",
+          "minutes": 120,
+          "feedback": "修復溝通。",
+          "effects": {
+            "anger": 5,
+            "pressure": 5,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "matrix": {
+      "title": "帶著證據討論",
+      "scene": "四案均不得省略品質放行。分批需客戶同意；增資源需試作驗證；調排程需其他訂單負責人同意。",
+      "choices": [
+        {
+          "text": "建議分批交付，取得主管與業務授權。",
+          "next": "split",
+          "minutes": 90,
+          "feedback": "主管同意以客戶確認為前提。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "建議增加資源，保留原交期並取得預算授權。",
+          "next": "extra",
+          "minutes": 120,
+          "feedback": "主管同意驗證增產方案。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        },
+        {
+          "text": "建議調整排程，取得跨訂單協調授權。",
+          "next": "schedule",
+          "minutes": 120,
+          "feedback": "主管同意評估其他訂單影響。",
+          "effects": {
+            "anger": 0,
+            "pressure": 0,
+            "collaboration": 0,
+            "confidence": 0
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "split": {
+      "title": "第三條路",
+      "scene": "業務取得客戶正式同意：第五天6,000件，第七天累計10,000件。",
+      "choices": [
+        {
+          "text": "確認主管核准分批方案並記錄承諾。",
+          "next": "approvedSplit",
+          "minutes": 60,
+          "feedback": "交付方案正式核准。",
+          "effects": {
+            "anger": -10,
+            "pressure": -10,
+            "collaboration": 10,
+            "confidence": 15
+          },
+          "grant": [
+            "approval"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "extra": {
+      "title": "原目標也可能成立",
+      "scene": "試作與資源窗口確認有效日產2,100件，預算獲准；品質放行條件不變。",
+      "choices": [
+        {
+          "text": "確認主管核准增資源方案。",
+          "next": "approvedExtra",
+          "minutes": 120,
+          "feedback": "原交期在新條件下可行。",
+          "effects": {
+            "anger": -10,
+            "pressure": -10,
+            "collaboration": 10,
+            "confidence": 15
+          },
+          "grant": [
+            "approval"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "schedule": {
+      "title": "取捨需要授權",
+      "scene": "生管確認調整後有效日產2,000件，其他訂單客戶接受調整，主管核准資源配置。",
+      "choices": [
+        {
+          "text": "記錄各方同意與新排程。",
+          "next": "approvedSchedule",
+          "minutes": 120,
+          "feedback": "排程方案獲准。",
+          "effects": {
+            "anger": -10,
+            "pressure": -10,
+            "collaboration": 10,
+            "confidence": 15
+          },
+          "grant": [
+            "approval"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "approvedSplit": {
+      "title": "分批交付計畫",
+      "scene": "第五天6,000件，第七天累計10,000件。",
+      "choices": [
+        {
+          "text": "與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。",
+          "next": "ready",
+          "minutes": 180,
+          "feedback": "各部門確認計畫及放行門檻。",
+          "effects": {
+            "anger": -10,
+            "pressure": -15,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "ready"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先把核准日期填入報告，不再確認執行細節。",
+          "next": "gap",
+          "minutes": 60,
+          "feedback": "計畫仍缺執行承諾。",
+          "effects": {
+            "anger": 10,
+            "pressure": 10,
+            "collaboration": -10,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "approvedExtra": {
+      "title": "增資源計畫",
+      "scene": "五天有效產能10,500件，預算與人力已確認。",
+      "choices": [
+        {
+          "text": "與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。",
+          "next": "ready",
+          "minutes": 180,
+          "feedback": "各部門確認計畫及放行門檻。",
+          "effects": {
+            "anger": -10,
+            "pressure": -15,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "ready"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先把核准日期填入報告，不再確認執行細節。",
+          "next": "gap",
+          "minutes": 60,
+          "feedback": "計畫仍缺執行承諾。",
+          "effects": {
+            "anger": 10,
+            "pressure": 10,
+            "collaboration": -10,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "approvedSchedule": {
+      "title": "調整排程計畫",
+      "scene": "五天有效產能10,000件，其他訂單調整已獲同意。",
+      "choices": [
+        {
+          "text": "與各部門確認責任、材料、設備、品質放行及未達條件時的停止與通報機制。",
+          "next": "ready",
+          "minutes": 180,
+          "feedback": "各部門確認計畫及放行門檻。",
+          "effects": {
+            "anger": -10,
+            "pressure": -15,
+            "collaboration": 20,
+            "confidence": 20
+          },
+          "grant": [
+            "ready"
+          ],
+          "drop": []
+        },
+        {
+          "text": "先把核准日期填入報告，不再確認執行細節。",
+          "next": "gap",
+          "minutes": 60,
+          "feedback": "計畫仍缺執行承諾。",
+          "effects": {
+            "anger": 10,
+            "pressure": 10,
+            "collaboration": -10,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "gap": {
+      "title": "核准不代表準備完成",
+      "scene": "品質與製造仍需要明確的責任、放行及備援條件。",
+      "choices": [
+        {
+          "text": "補齊各部門承諾與驗收條件。",
+          "next": "ready",
+          "minutes": 180,
+          "feedback": "執行計畫補齊。",
+          "effects": {
+            "anger": -5,
+            "pressure": -10,
+            "collaboration": 15,
+            "confidence": 15
+          },
+          "grant": [
+            "ready"
+          ],
+          "drop": []
+        }
+      ]
+    },
+    "ready": {
+      "title": "最後一次覆核",
+      "scene": "正式計畫包含數據來源、主管決策、客戶承諾、各部門責任、品質放行與異常通報。",
+      "choices": [
+        {
+          "text": "逐項覆核並正式交付主管及各窗口。",
+          "next": "done",
+          "minutes": 90,
+          "feedback": "計畫完成，後續量產仍須依放行條件執行。",
+          "effects": {
+            "anger": -15,
+            "pressure": -15,
+            "collaboration": 15,
+            "confidence": 20
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        },
+        {
+          "text": "只交主管摘要，略過各窗口確認。",
+          "next": "handoff",
+          "minutes": 60,
+          "feedback": "交接不完整。",
+          "effects": {
+            "anger": 10,
+            "pressure": 10,
+            "collaboration": -15,
+            "confidence": -10
+          },
+          "grant": [],
+          "drop": []
+        }
+      ]
+    },
+    "handoff": {
+      "title": "交接還差一步",
+      "scene": "各窗口需要一致的正式版本。",
+      "choices": [
+        {
+          "text": "補發正式版本並確認接收與責任。",
+          "next": "done",
+          "minutes": 120,
+          "feedback": "正式交付完成。",
+          "effects": {
+            "anger": -5,
+            "pressure": -5,
+            "collaboration": 5,
+            "confidence": 10
+          },
+          "grant": [
+            "deliver"
+          ],
+          "drop": []
+        }
+      ]
+    }
+  },
+  "endingText": "你完成了經授權的量產執行計畫，而不是以未驗證的產量承諾代替成果。",
+  "required": [
+    "risk",
+    "facts",
+    "purpose",
+    "compare",
+    "approval",
+    "ready",
+    "deliver"
+  ]
+}

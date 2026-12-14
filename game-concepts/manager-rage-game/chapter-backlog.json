@@ -647,8 +647,8 @@
       "background": "員工發現既有決策可能與事實或限制不符。",
       "goal": "提出可驗證證據、替代方案與風險，取得必要決策並完成任務。",
       "initialAnger": null,
-      "status": "PROPOSED",
-      "chapter": null,
+      "status": "IMPLEMENTED",
+      "chapter": "CH09",
       "ruleIds": [
         "MGR-011",
         "MGR-018"
@@ -698,6 +698,32 @@
         ],
         "trophyGate": "Happy Ending only; settlement only",
         "penalties": "依情節處理盲從隱匿、無據否定、越權、捏造數據；合理異議不罰。數值待定。"
+      },
+      "initialMetrics": {
+        "anger": 20,
+        "pressure": 55,
+        "collaboration": 50,
+        "confidence": 55
+      },
+      "implementation": {
+        "version": "1.9",
+        "path": "play-ch09.html",
+        "validation": {
+          "routes": 6000,
+          "outcomes": {
+            "win": 1530,
+            "conditional": 3689,
+            "anger": 731,
+            "pressure": 44,
+            "both": 6
+          },
+          "reached": 25,
+          "trophies": [
+            "CH09-candor",
+            "CH09-context",
+            "CH09-third"
+          ]
+        }
       }
     },
     {
