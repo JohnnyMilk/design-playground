@@ -1,0 +1,408 @@
+{
+  "version": "1.8",
+  "date": "2026-12-14",
+  "method": "actual engine seeded terminal simulations, not exhaustive",
+  "totalRoutes": 28000,
+  "chapters": {
+    "CH01": {
+      "routes": 3500,
+      "win": 3143,
+      "non": 357,
+      "hits": {
+        "CH01-detective": 997,
+        "CH01-team": 314,
+        "CH01-review": 2786
+      },
+      "masks": {
+        "100": 73,
+        "101": 610,
+        "110": 29,
+        "111": 285,
+        "001": 1891,
+        "000": 255
+      },
+      "witness": {
+        "CH01-review": [
+          "start:3",
+          "start_path4:3",
+          "plan_path4:0",
+          "fix_path1:1",
+          "review_path2:0"
+        ],
+        "CH01-detective": [
+          "start:0",
+          "start_path1:3",
+          "plan_path4:1",
+          "fix_path2:0",
+          "review_path1:1"
+        ],
+        "CH01-team": [
+          "start:1",
+          "start_path2:1",
+          "plan_path2:1",
+          "fix_path2:1",
+          "review_path2:0"
+        ]
+      }
+    },
+    "CH02": {
+      "routes": 3500,
+      "win": 3169,
+      "non": 331,
+      "hits": {
+        "CH02-call": 963,
+        "CH02-sync": 340,
+        "CH02-alternative": 1028
+      },
+      "masks": {
+        "100": 565,
+        "101": 290,
+        "110": 66,
+        "111": 42,
+        "000": 1352,
+        "010": 158,
+        "001": 622,
+        "011": 74
+      },
+      "witness": {
+        "CH02-sync": [
+          "start:1",
+          "start_path2:0",
+          "dependency_path1:2",
+          "authority_path3:0",
+          "verify_path1:0"
+        ],
+        "CH02-call": [
+          "start:0",
+          "start_path1:3",
+          "dependency_path4:2",
+          "authority_path3:1",
+          "verify_path2:1"
+        ],
+        "CH02-alternative": [
+          "start:0",
+          "start_path1:3",
+          "dependency_path4:1",
+          "authority_path2:3",
+          "verify_path4:1",
+          "handoffPeople_path2:1"
+        ]
+      }
+    },
+    "CH03": {
+      "routes": 3500,
+      "win": 3053,
+      "non": 447,
+      "hits": {
+        "CH03-adoption": 1362,
+        "CH03-numbers": 952,
+        "CH03-improvement": 2767
+      },
+      "masks": {
+        "100": 60,
+        "101": 881,
+        "110": 20,
+        "111": 401,
+        "001": 1020,
+        "000": 140,
+        "011": 465,
+        "010": 66
+      },
+      "witness": {
+        "CH03-improvement": [
+          "start:3",
+          "start_path4:0",
+          "repair_path1:0",
+          "adopt_path1:0",
+          "measure_path1:1",
+          "improve_path2:1"
+        ],
+        "CH03-adoption": [
+          "start:1",
+          "start_path2:1",
+          "repair_path2:1",
+          "adopt_path2:1",
+          "measure_path2:0",
+          "improve_path1:1"
+        ],
+        "CH03-numbers": [
+          "start:1",
+          "start_path2:1",
+          "repair_path2:1",
+          "adopt_path2:1",
+          "measure_path2:0",
+          "improve_path1:1"
+        ]
+      }
+    },
+    "CH04": {
+      "routes": 3500,
+      "win": 2815,
+      "non": 685,
+      "hits": {
+        "CH04-trend": 1803,
+        "CH04-control": 2526,
+        "CH04-watch": 1303
+      },
+      "masks": {
+        "100": 107,
+        "101": 49,
+        "110": 864,
+        "111": 783,
+        "011": 421,
+        "010": 458,
+        "000": 83,
+        "001": 50
+      },
+      "witness": {
+        "CH04-trend": [
+          "start:0",
+          "start_path1:1",
+          "risk_path2:0",
+          "contain_path1:1",
+          "investigate_path2:0",
+          "verify_path1:0"
+        ],
+        "CH04-control": [
+          "start:0",
+          "start_path1:1",
+          "risk_path2:0",
+          "contain_path1:1",
+          "investigate_path2:0",
+          "verify_path1:0"
+        ],
+        "CH04-watch": [
+          "start:3",
+          "start_path4:0",
+          "risk_path1:0",
+          "contain_path1:1",
+          "investigate_path2:1",
+          "verify_path2:1"
+        ]
+      }
+    },
+    "CH05": {
+      "routes": 3500,
+      "win": 3086,
+      "non": 414,
+      "hits": {
+        "CH05-goal": 756,
+        "CH05-handoff": 1054,
+        "CH05-pilot": 1332
+      },
+      "masks": {
+        "100": 314,
+        "101": 216,
+        "110": 136,
+        "111": 90,
+        "000": 883,
+        "001": 619,
+        "011": 407,
+        "010": 421
+      },
+      "witness": {
+        "CH05-pilot": [
+          "start:0",
+          "lists:1",
+          "map:3",
+          "approved:1",
+          "rescheck:1",
+          "passdetail:1"
+        ],
+        "CH05-handoff": [
+          "start:3",
+          "calendar:2",
+          "reviewmap:1",
+          "qualitywait:0",
+          "aligned:1",
+          "rescheck:1",
+          "passdetail:0"
+        ],
+        "CH05-goal": [
+          "start:1",
+          "gap:0",
+          "map:3",
+          "approved:1",
+          "rescheck:2",
+          "unverified:1",
+          "passdetail:1"
+        ]
+      }
+    },
+    "CH06": {
+      "routes": 3500,
+      "win": 2877,
+      "non": 623,
+      "hits": {
+        "CH06-meeting": 1044,
+        "CH06-evidence": 1122,
+        "CH06-tradeoff": 1247
+      },
+      "masks": {
+        "100": 305,
+        "101": 305,
+        "110": 204,
+        "111": 230,
+        "001": 436,
+        "010": 412,
+        "000": 709,
+        "011": 276
+      },
+      "witness": {
+        "CH06-tradeoff": [
+          "start:2",
+          "boss:2",
+          "sample:1",
+          "factorygap:0",
+          "criteria:3",
+          "silos:1",
+          "serial:2",
+          "missing:2",
+          "missingFactory:2",
+          "missing:2",
+          "missingFactory:0",
+          "resultsAlt:2",
+          "routeA:0",
+          "finalA:1"
+        ],
+        "CH06-evidence": [
+          "start:2",
+          "boss:1",
+          "vote:2",
+          "sample:0",
+          "criteria:1",
+          "serial:0",
+          "results:0",
+          "routeC:0",
+          "finalC:1"
+        ],
+        "CH06-meeting": [
+          "start:1",
+          "criteria:0",
+          "parallel:0",
+          "results:2",
+          "routeA:1",
+          "finalA:0"
+        ]
+      }
+    },
+    "CH07": {
+      "routes": 3500,
+      "win": 2689,
+      "non": 811,
+      "hits": {
+        "CH07-autonomy": 389,
+        "CH07-authority": 29,
+        "CH07-alternative": 1599
+      },
+      "masks": {
+        "100": 174,
+        "101": 213,
+        "110": 2,
+        "001": 1386,
+        "000": 887,
+        "010": 27
+      },
+      "witness": {
+        "CH07-alternative": [
+          "start:3",
+          "delegate:0",
+          "scope:1",
+          "serial:0",
+          "options:0",
+          "slot:0",
+          "readyslot:1"
+        ],
+        "CH07-autonomy": [
+          "start:2",
+          "overreach:2",
+          "conflict:2",
+          "overreach:0",
+          "scope:0",
+          "parallel:0",
+          "options:0",
+          "slot:1",
+          "readyAltslot:1"
+        ],
+        "CH07-authority": [
+          "start:0",
+          "wait:0",
+          "scope:0",
+          "parallel:0",
+          "options:3",
+          "lateWait:1",
+          "approval:0",
+          "approvedSlot:0",
+          "readyapprovedSlot:0"
+        ]
+      }
+    },
+    "CH08": {
+      "routes": 3500,
+      "win": 2780,
+      "non": 720,
+      "hits": {
+        "CH08-insight": 2573,
+        "CH08-root": 1328,
+        "CH08-action": 2590
+      },
+      "masks": {
+        "100": 76,
+        "101": 1225,
+        "110": 29,
+        "111": 1243,
+        "000": 64,
+        "001": 87,
+        "011": 35,
+        "010": 21
+      },
+      "witness": {
+        "CH08-insight": [
+          "start:0",
+          "summary:2",
+          "department:2",
+          "blame:0",
+          "scope:0",
+          "trend:0",
+          "cause:1",
+          "impactAlt:1",
+          "strategyAlt:1",
+          "routeB:1",
+          "finalB:1"
+        ],
+        "CH08-root": [
+          "start:0",
+          "summary:2",
+          "department:2",
+          "blame:0",
+          "scope:0",
+          "trend:0",
+          "cause:1",
+          "impactAlt:1",
+          "strategyAlt:1",
+          "routeB:1",
+          "finalB:1"
+        ],
+        "CH08-action": [
+          "start:0",
+          "summary:2",
+          "department:2",
+          "blame:0",
+          "scope:0",
+          "trend:0",
+          "cause:1",
+          "impactAlt:1",
+          "strategyAlt:1",
+          "routeB:1",
+          "finalB:1"
+        ]
+      }
+    }
+  },
+  "storageTests": [
+    "merge",
+    "invalid import no mutation",
+    "reload",
+    "blocked storage fallback"
+  ]
+}
