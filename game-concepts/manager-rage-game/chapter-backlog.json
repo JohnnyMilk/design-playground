@@ -651,7 +651,28 @@
       "chapter": null,
       "ruleIds": [
         "MGR-011"
-      ]
+      ],
+      "plannedChapter": "CH09",
+      "confirmedTheme": {
+        "status": "CONFIRMED",
+        "date": "2026-12-14",
+        "principle": "主管不是萬能，決策品質仰賴下屬提供完整、真實、及時的資訊；不得隱匿現況。發現指示與實際條件或共同目標不符時，應主動提出意見；不能只口頭說做不到，須以可驗證數據比較目標與現況、差距、限制及替代方案，協助主管重新判斷。"
+      },
+      "draft": {
+        "status": "DRAFT",
+        "background": "新產品提前量產執行計畫；尚待使用者確認",
+        "initialMetrics": {
+          "anger": 20,
+          "pressure": 55,
+          "collaboration": 50,
+          "confidence": 55
+        },
+        "trophies": [
+          "忠言不必逆耳",
+          "另一半的拼圖",
+          "第三條路"
+        ]
+      }
     },
     {
       "id": "SC-015",
