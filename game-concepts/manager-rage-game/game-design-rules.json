@@ -1,6 +1,6 @@
 {
-  "version": "1.6",
-  "date": "2026-12-11",
+  "version": "1.8",
+  "date": "2026-12-14",
   "status": "CONFIRMED",
   "scope": "全章節及共用引擎",
   "rules": [
@@ -808,6 +808,39 @@
             "steps": 14
           }
         }
+      }
+    },
+    {
+      "id": "GAME-007",
+      "status": "CONFIRMED",
+      "date": "2026-12-14",
+      "title": "情境成就獎盃與本機收藏",
+      "principle": "每章三個有名稱與暗示性描述的獎盃，僅完整通關且全部必要成果取得時，依故事路線及實際決策判定。不可只使用怒氣、協作等數值門檻，不鼓勵故意製造問題。結局展示本次取得及歷史收藏；本機保存、JSON 匯出及合併匯入。",
+      "implementation": {
+        "status": "IMPLEMENTED",
+        "version": "1.8",
+        "chapters": [
+          "CH01",
+          "CH02",
+          "CH03",
+          "CH04",
+          "CH05",
+          "CH06",
+          "CH07",
+          "CH08"
+        ],
+        "files": [
+          "achievements.js",
+          "achievement-view.js",
+          "achievements.html",
+          "achievement-validation.json"
+        ],
+        "validation": {
+          "trophies": 24,
+          "routes": 28000,
+          "method": "actual engine seeded terminal simulations; all trophies reachable; non-win zero award; storage tests with mock storage; not exhaustive or real browser test"
+        },
+        "storage": "LocalStorage schema 1; stable IDs; imported records validated, deduplicated and merged; no server sync or authenticated proof; unavailable storage uses in-memory fallback."
       }
     }
   ],
