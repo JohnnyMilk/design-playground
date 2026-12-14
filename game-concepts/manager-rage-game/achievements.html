@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>職場成就收藏室</title><style>*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f5;font:15px/1.6 system-ui,-apple-system,sans-serif}main,header>div{width:min(960px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid #344553;padding:14px 0}header>div{display:flex;justify-content:space-between;align-items:center}a{color:#7be6d1}main{padding:24px 0 50px}h1{font-size:clamp(25px,5vw,40px);margin:6px 0}h2{font-size:17px;margin:0 0 10px}.eyebrow{color:#7be6d1;letter-spacing:2px;font-size:11px;font-weight:700}.panel{border:1px solid #344553;border-radius:13px;padding:16px;background:#15212c;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .panel{margin:0}.count{color:#e6bd65;font-size:30px;font-weight:700}.bar{height:9px;border-radius:8px;background:#344553;overflow:hidden}.bar i{display:block;height:100%;background:#e6bd65}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}button{font:inherit;cursor:pointer;border:1px solid #647788;border-radius:8px;background:#263947;color:#edf2f5;padding:10px 14px;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid #7be6d1;outline-offset:3px}.muted{color:#a5bac8;font-size:13px}.message{min-height:1.6em;color:#e6bd65;font-size:13px}.chapter-link{display:inline-block;margin-top:5px;font-size:13px}@media(max-width:650px){.grid{grid-template-columns:1fr}}.trophy-section{border-top:1px solid #344553;margin:13px 0;padding-top:10px}.trophy-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.trophy-heading h3{font-size:16px;margin:4px 0;color:#e6bd65}.trophy-heading strong{color:#e6bd65}.trophy-card{display:flex;align-items:center;gap:12px;border:1px solid #344553;border-radius:10px;background:#192530;padding:10px;margin:7px 0}.trophy-card .trophy-icon{width:32px;height:32px;flex:0 0 32px;color:#697785}.trophy-card.earned{background:#302b20;border-color:#947b42}.trophy-card.earned .trophy-icon,.trophy-card.earned strong{color:#e6bd65}.trophy-card.collected:not(.earned){border-color:#6f6747}.trophy-card.collected .trophy-icon{color:#c6a45d}.trophy-card strong{display:block;color:#d7e0e7;font-size:14px}.trophy-card p{font-size:12px;color:#b4c7d2;margin:2px 0;line-height:1.5}.trophy-card small{font-size:11px;color:#a5bac8}.trophy-card.earned small{color:#e6bd65}.trophy-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.trophy-actions a{color:#7be6d1;font-size:13px}.trophy-note{font-size:12px;color:#a5bac8;line-height:1.5}.trophy-warning{color:#f1c78d}</style></head><body><header><div><a href="./play.html?v=1.8">← 章節選單</a><span class="muted">V1.8</span></div></header><main><div class="eyebrow">ACHIEVEMENT COLLECTION</div><h1>職場成就收藏室</h1><p class="muted">通關是完成任務，成就是展現能力。透過不同的完整通關路線，探索每章的三個成就。</p><section class="panel"><div class="count" id="count"></div><div class="bar" role="progressbar" aria-label="收藏進度" aria-valuemin="0" id="progress"><i id="fill"></i></div><div class="actions"><button id="export">匯出成就存檔</button><button id="import">匯入成就存檔</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="muted">收藏僅儲存在此瀏覽器。更換裝置或清除網站資料前請匯出備份；匯入會合併收藏，不會刪除既有獎盃。存檔是可自行管理的本機資料，不是伺服器驗證的證書。</p><p id="storage" class="muted"></p><p class="message" id="message" role="status"></p></section><div id="chapters" class="grid"></div></main><script>(function(root){"use strict";
+const catalog={
+  "CH01": [
+    {
+      "id": "CH01-detective",
+      "name": "名偵探報告",
+      "description": "真正的答案，藏在每一筆數字的來源裡。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "fix_path2"
+        ],
+        "avoid": [
+          "fix_path3",
+          "fix_path3_again"
+        ]
+      }
+    },
+    {
+      "id": "CH01-team",
+      "name": "一個都不能少",
+      "description": "最早完成自己工作的人，也能成為團隊最後成功的關鍵。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "plan_path2",
+          "fix_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH01-review",
+      "name": "最後一道防線",
+      "description": "在報告抵達會議室之前，沒有任何章節逃過你的眼睛。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "review_path1",
+          "review_path2"
+        ],
+        "avoid": [
+          "review_path3",
+          "review_path3_again",
+          "review_path4",
+          "review_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH02": [
+    {
+      "id": "CH02-call",
+      "name": "不再等待",
+      "description": "有時候，解決問題只需要從另一種溝通方式開始。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "start_path1"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH02-sync",
+      "name": "三方同步",
+      "description": "每個人的時間都很寶貴，找到彼此能夠配合的交集。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "dependency_path1",
+          "verify_path1"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH02-alternative",
+      "name": "柳暗花明",
+      "description": "原本的路走不通，不代表目的地無法抵達。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "authority_path2"
+        ],
+        "avoid": []
+      }
+    }
+  ],
+  "CH03": [
+    {
+      "id": "CH03-adoption",
+      "name": "人人都會用",
+      "description": "真正好用的流程，不需要設計者一直站在旁邊。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "adopt_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH03-numbers",
+      "name": "數字會說話",
+      "description": "改善前與改善後，留下的不只是兩張不同的畫面。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "measure_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH03-improvement",
+      "name": "沒有最好，只有更好",
+      "description": "第一次改善的結果，也可能是下一次改善的起點。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "improve_path1",
+          "improve_path2"
+        ],
+        "avoid": [
+          "improve_path3",
+          "improve_path3_again",
+          "improve_path4",
+          "improve_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH04": [
+    {
+      "id": "CH04-trend",
+      "name": "見微知著",
+      "description": "別人看到的是一批產品，你看到的是正在形成的趨勢。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "start_path1",
+          "start_path2"
+        ],
+        "avoid": []
+      }
+    },
+    {
+      "id": "CH04-control",
+      "name": "防患未然",
+      "description": "不必等到所有答案都找到，才能阻止問題繼續擴大。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "contain_path1",
+          "contain_path2"
+        ],
+        "avoid": [
+          "risk_path3",
+          "risk_path3_again",
+          "contain_path3",
+          "contain_path3_again",
+          "contain_path4",
+          "contain_path4_again"
+        ]
+      }
+    },
+    {
+      "id": "CH04-watch",
+      "name": "風險守門員",
+      "description": "一次好轉令人安心，持續受控才值得信任。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "verify_path2"
+        ],
+        "avoid": [
+          "monitor_path3",
+          "monitor_path3_again",
+          "monitor_path4",
+          "monitor_path4_again"
+        ]
+      }
+    }
+  ],
+  "CH05": [
+    {
+      "id": "CH05-goal",
+      "name": "同一個終點",
+      "description": "四個部門不需要四種成功，只需要一個共同的成果。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "gap"
+        ],
+        "avoid": [
+          "calendar",
+          "waiting"
+        ]
+      }
+    },
+    {
+      "id": "CH05-handoff",
+      "name": "無縫接力",
+      "description": "交棒的價值，在於下一個人真的接得住。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "aligned"
+        ],
+        "avoid": [
+          "mismatch",
+          "prematerial",
+          "qualityreject"
+        ]
+      }
+    },
+    {
+      "id": "CH05-pilot",
+      "name": "紙上談兵終結者",
+      "description": "所有文件上的勾選，最終都要接受現場的考驗。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "passdetail"
+        ],
+        "avoid": [
+          "unverified",
+          "partialpilot"
+        ]
+      }
+    }
+  ],
+  "CH06": [
+    {
+      "id": "CH06-meeting",
+      "name": "會議終結者",
+      "description": "真正有效的會議，結束時不只留下下一次會議的時間。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "criteria",
+          "parallel"
+        ],
+        "avoid": [
+          "moremeeting",
+          "reopen",
+          "reopenAgain"
+        ]
+      }
+    },
+    {
+      "id": "CH06-evidence",
+      "name": "不靠感覺",
+      "description": "一個盒子的價值，不能只用眼睛衡量。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "results"
+        ],
+        "avoid": [
+          "missing",
+          "missingFactory",
+          "factorygap"
+        ]
+      }
+    },
+    {
+      "id": "CH06-tradeoff",
+      "name": "求同存異",
+      "description": "不必讓所有人喜歡同一個答案，也能找到大家可以執行的結論。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "routeA",
+          "routeB"
+        ],
+        "avoid": [
+          "vote",
+          "reopen",
+          "reopenAgain"
+        ]
+      }
+    }
+  ],
+  "CH07": [
+    {
+      "id": "CH07-autonomy",
+      "name": "無人駕駛",
+      "description": "主管的行事曆排滿了，團隊的工作卻沒有停下來。",
+      "rule": {
+        "mode": "all",
+        "visits": [
+          "parallel",
+          "options"
+        ],
+        "avoid": [
+          "wait",
+          "waitAgain",
+          "scopeWait",
+          "delegateAgain",
+          "prepGap"
+        ]
+      }
+    },
+    {
+      "id": "CH07-authority",
+      "name": "借力使力",
+      "description": "真正的授權，是在需要的時候找對人，決定對的事。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "approvedSlot"
+        ],
+        "avoid": [
+          "overreach",
+          "conflict",
+          "lateConflict"
+        ]
+      }
+    },
+    {
+      "id": "CH07-alternative",
+      "name": "另闢蹊徑",
+      "description": "不必搶走別人的道路，也能抵達自己的目的地。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "slot"
+        ],
+        "avoid": [
+          "overreach",
+          "conflict",
+          "lateConflict"
+        ]
+      }
+    }
+  ],
+  "CH08": [
+    {
+      "id": "CH08-insight",
+      "name": "看穿數字",
+      "description": "當所有人都在慶祝成長，你卻看見了另一個方向。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "cause",
+          "causeAlt"
+        ],
+        "avoid": [
+          "outputOnly",
+          "average"
+        ]
+      }
+    },
+    {
+      "id": "CH08-root",
+      "name": "追根究柢",
+      "description": "兩個數字一起變動，不代表其中一個就是答案。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "impactAlt"
+        ],
+        "avoid": [
+          "assumption",
+          "generic"
+        ]
+      }
+    },
+    {
+      "id": "CH08-action",
+      "name": "從數字到行動",
+      "description": "最有價值的報告，是讀完之後知道下一步該做什麼。",
+      "rule": {
+        "mode": "any",
+        "visits": [
+          "finalA",
+          "finalB",
+          "finalC"
+        ],
+        "avoid": [
+          "priorityGap",
+          "overclaim",
+          "verifyA",
+          "verifyB",
+          "verifyC",
+          "handoffA",
+          "handoffB",
+          "handoffC"
+        ]
+      }
+    }
+  ]
+},titles={"CH01":"消失的工作進度","CH02":"永遠等不到的回覆","CH03":"你確定已經完成了嗎？","CH04":"這個風險為什麼現在才說？","CH05":"到底誰在負責？","CH06":"討論了半天，沒有結論","CH07":"主管不在就不會做事？","CH08":"數據都有了，然後呢？"},key="design-playground.workplace-decision.achievements.v1",format="workplace-decision-achievements",schema=1;
+const valid=new Set(Object.values(catalog).flat().map(x=>x.id));
+function evaluate(d,s){if(!s||s.result!=="win"||!d.required.every(f=>s.flags.includes(f)))return [];const path=new Set(s.history.map(h=>h.next));return (catalog[d.id]||[]).filter(a=>!a.rule.avoid.some(x=>path.has(x))&&(a.rule.mode==="all"?a.rule.visits.every(x=>path.has(x)):a.rule.visits.some(x=>path.has(x)))).map(a=>a.id);}
+function normalize(obj){if(!obj||obj.format!==format||obj.schema!==schema||!Array.isArray(obj.unlocked)||obj.unlocked.length>10000||obj.unlocked.some(x=>typeof x!=="string"||!valid.has(x)))throw Error("不支援的成就存檔格式或獎盃編號。");return [...new Set(obj.unlocked)].sort();}
+let memory=[];function read(){try{const raw=root.localStorage.getItem(key);if(raw===null)return {ids:memory.slice(),persistent:true};const ids=normalize(JSON.parse(raw));memory=[...new Set([...memory,...ids])].sort();return {ids:memory.slice(),persistent:true};}catch(e){return {ids:memory.slice(),persistent:false};}}
+function merge(ids){const before=read();memory=[...new Set([...before.ids,...ids.filter(x=>valid.has(x))])].sort();try{root.localStorage.setItem(key,JSON.stringify({format,schema,unlocked:memory}));return {ids:memory.slice(),persistent:true};}catch(e){return {ids:memory.slice(),persistent:false};}}
+function award(d,s){const before=read(),earned=evaluate(d,s),after=earned.length?merge(earned):before;return {earned,newly:earned.filter(x=>!before.ids.includes(x)),collected:after.ids,persistent:after.persistent};}
+function exportSave(){return JSON.stringify({format,schema,unlocked:read().ids},null,2);}
+function importSave(raw){if(typeof raw!=="string"||raw.length>100000)throw Error("存檔太大或格式錯誤。");return merge(normalize(JSON.parse(raw)));}
+root.Achievements={catalog,titles,evaluate,read,award,exportSave,importSave,key};
+})(typeof window!=="undefined"?window:globalThis);</script><script>(function(root){"use strict";const A=root.Achievements,ns="http://www.w3.org/2000/svg";function icon(){const s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","trophy-icon");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.6");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.setAttribute("aria-hidden","true");for(const d of ["M8 3h8v6a4 4 0 0 1-8 0V3Z","M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v5M8 21v-2h8v2M6 21h12"]){const p=document.createElementNS(ns,"path");p.setAttribute("d",d);s.append(p)}return s}function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}function card(a,earned,collected,newly,collectionOnly=false){const got=earned.includes(a.id),have=collected.includes(a.id),fresh=newly.includes(a.id);const row=el("div",undefined,"trophy-card"+(got?" earned":"")+(have?" collected":""));const body=el("div");body.append(el("strong",a.name),el("p",a.description),el("small",collectionOnly?(have?"已收藏":"尚未取得"):got?(fresh?"本次首次取得":"本次再次取得"):have?"歷史已收藏 · 本次未取得":"尚未取得"));row.append(icon(),body);return row}function ending(target,d,state){const result=A.award(d,state),items=A.catalog[d.id]||[];target.replaceChildren();const heading=el("div",undefined,"trophy-heading");heading.append(el("h3","章節成就"),el("strong",result.earned.length+" / "+items.length));target.append(heading,el("p",state.result==="win"?"本次完整通關 · 依實際決策判定成就":"本次未完整通關，無法取得新成就；歷史收藏仍保留。","trophy-note"));for(const a of items)target.append(card(a,result.earned,result.collected,result.newly));target.append(el("p","歷史收藏 "+items.filter(a=>result.collected.includes(a.id)).length+" / "+items.length,"trophy-note"));if(!result.persistent)target.append(el("p","本機儲存不可用，目前收藏可能於關閉頁面後消失。","trophy-note trophy-warning"));const links=el("div",undefined,"trophy-actions"),link=el("a","前往成就收藏室 →");link.href="./achievements.html?v=1.8";links.append(link);target.append(links);}root.AchievementView={ending,card,el};})(window);</script><script>(function(){"use strict";const A=window.Achievements,V=window.AchievementView,$=id=>document.getElementById(id);function render(){const s=A.read(),total=Object.values(A.catalog).flat().length;$("count").textContent=s.ids.length+" / "+total;$("fill").style.width=(100*s.ids.length/total)+"%";$("progress").setAttribute("aria-valuemax",total);$("progress").setAttribute("aria-valuenow",s.ids.length);$("storage").textContent=s.persistent?"本機收藏已啟用。":"本機儲存無法使用，請匯出備份避免紀錄遺失。";$("chapters").replaceChildren();for(const [ch,items] of Object.entries(A.catalog)){const panel=V.el("section",undefined,"panel");panel.append(V.el("h2",ch+"｜"+A.titles[ch]+" · "+items.filter(a=>s.ids.includes(a.id)).length+"/3"));for(const a of items)panel.append(V.card(a,[],s.ids,[],true));const link=V.el("a","挑戰本章 →","chapter-link");link.href="./play-ch"+ch.slice(2)+".html?v=1.8";panel.append(link);$("chapters").append(panel)}}$("export").onclick=()=>{try{const url=URL.createObjectURL(new Blob([A.exportSave()],{type:"application/json"}));const link=document.createElement("a");link.href=url;link.download="workplace-achievements.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("message").textContent="已啟動存檔匯出。";}catch(e){$("message").textContent="匯出失敗："+e.message;}};$("import").onclick=()=>$("file").click();$("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{if(file.size>100000)throw Error("存檔太大。");const old=A.read().ids.length,s=A.importSave(await file.text());render();$("message").textContent="匯入完成，新增 "+(s.ids.length-old)+" 個收藏。"+(s.persistent?"":" 本機儲存不可用，請保留備份。");}catch(e){$("message").textContent="匯入失敗："+e.message;}finally{$("file").value="";}};window.addEventListener("storage",render);window.addEventListener("pageshow",render);render()})();</script></body></html>
